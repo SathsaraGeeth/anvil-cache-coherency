@@ -4,6 +4,19 @@ This repository contains a two-client MESI-style coherence controller in
 SystemVerilog and Anvil, its SVA/formal/UVM environments, matching simulator
 regressions, generated Anvil RTL, and the accompanying reports.
 
+## Download options
+
+| What the recipient wants to do | Download required | What works |
+|---|---:|---|
+| Read RTL, reports, PDFs, and saved logs only | about 5--10 MiB | Source inspection only; no tools or regressions |
+| Run the default open-source regression | about 710 MiB | `./run_all.sh`: SV and Anvil simulation, SymbiYosys safety checks, and covers |
+| Run the optional HWC liveness route | about 1.1 GiB to build the Docker image, plus Docker base/OS packages | HWC Properties 8--10, as well as all default checks |
+
+The first option does not download any tool binary. The second downloads only
+the 4 MiB Anvil compiler and the 700 MiB OSS CAD Suite. The third additionally
+downloads the HWC/Pono/Spot LFS payloads. A prebuilt exported Docker image can
+also be shared instead of building that third option locally.
+
 ## One-command open-source regression
 
 From the repository root, run:
