@@ -11,6 +11,7 @@
 \usepackage{graphicx}
 \usepackage{cleveref}
 \usepackage{titlesec}
+\usepackage{balance}
 
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 
@@ -332,11 +333,6 @@ Environmental assumptions and formal harnesses are kept alongside those reduced
 models. Assertions and cover properties are under \texttt{properties/}. The
 exact filenames for each property are listed in the formal README.
 For complete reproduction details, see this README~\cite{formal_readme}.
-
-
-\newpage
-
-
 \subsection{Safety Specification and Fault Experiments}
 
 Four representative safety properties from~\cite{full_formal} are summarized
@@ -558,7 +554,9 @@ made an explicit process input instead of being inferred. Asynchronous reset is
 more difficult because it is not synchronized to the normal process event and
 therefore requires explicit language and lowering support.
 
-
+% Keep the reference list together and balance its final two-column page.
+\clearpage
+\balance
 \begin{thebibliography}{10}
 \raggedright
 
