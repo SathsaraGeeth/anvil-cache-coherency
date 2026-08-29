@@ -49,7 +49,7 @@ The checked environment used the following versions:
 | Git LFS | 3.4.1 |
 | Anvil binary | SHA-256 `0d59e68d03a05e5edd6f5785c6554ee8c9876f6b634b6b8577d3158c5270aeab` |
 
-## Native prerequisites
+## Native prerequisites for the default regression
 
 The one-command run needs the tools listed above. The validated baseline is
 Bash 5.2.21, GNU Make 4.3, GCC/G++ 11.5.0, Python 3.13.9, Verilator 5.036,
@@ -57,8 +57,9 @@ Cocotb 2.0.1, OSS CAD Suite `20260724` (including `sby`, Yosys,
 `read_slang`, and Boolector 3.2.4), and Git LFS 3.4.1. Newer compatible
 versions may work, but these are the versions used for the recorded results.
 
-Git LFS is required because the bundled Anvil/HWC/Pono/Spot binaries are LFS
-objects.
+Git LFS is required because the bundled Anvil compiler and the optional
+HWC/Pono/Spot tools are LFS objects. The default regression uses Anvil to
+regenerate the Anvil RTL; it does not invoke HWC, Pono, or Spot.
 
 After cloning, fetch those binaries:
 
@@ -73,11 +74,18 @@ at an existing OSS CAD Suite installation:
 OSS_CAD_BIN=/path/to/oss-cad-suite/bin ./run_all.sh
 ```
 
-## Optional Docker flow
+## Optional HWC liveness route via Docker
 
-Docker is optional. Use it when you do not want to install the native tools or
-need a reproducible Linux environment. The project-specific tools are obtained
-by `git lfs pull`; the large OSS CAD Suite is **not** stored in this repository.
+The Docker image is the delivery mechanism for the optional, non-open-source
+HWC route. It packages HWC together with Pono, Spot, Anvil, and the pinned OSS
+CAD Suite. It is not required for `./run_all.sh`, which is the native
+open-source regression described above.
+
+Use this image when running the HWC-only unbounded liveness properties:
+request-arbitration fairness (Property 8), request-type fairness (Property 9),
+and request/response progress (Property 10). The project-specific HWC tools
+are obtained by `git lfs pull`; the large OSS CAD Suite is **not** stored in
+this repository.
 
 The Docker build uses an existing suite or archive when supplied. If neither is
 supplied, it downloads the pinned official OSS CAD Suite archive during the
@@ -95,12 +103,16 @@ OSS_CAD_SUITE_ARCHIVE=/path/to/oss-cad-suite-linux-x64.tgz \
   tools/docker/build-image.sh
 ```
 
-Run the same complete open-source suite inside the resulting image:
+For example, run an HWC-only liveness property inside the resulting image:
 
 ```sh
 docker run --rm -v "$PWD:/work" -w /work \
-  memory-subsystem-tools:local shell /work/run_all.sh
+  memory-subsystem-tools:local formal fairness FORMAL_TOOL=hwc \
+  BREAK_FAIRNESS=0
 ```
+
+The image can also run `shell /work/run_all.sh`, but Docker is not a
+requirement for that default open-source suite.
 
 ## Layout
 
@@ -109,5 +121,5 @@ docker run --rm -v "$PWD:/work" -w /work \
 - `verification/simulation/`: shared Cocotb/Verilator simulator.
 - `verification/formal/cache/`: HWC and SymbiYosys formal properties.
 - `verification/formal/channels/`: channel-modeling formal exercises.
-- `tools/docker/`: optional reproducible tool environment.
+- `tools/docker/`: Docker packaging for the optional HWC route.
 - `docs/`: assignment, formal rationale, and report.
