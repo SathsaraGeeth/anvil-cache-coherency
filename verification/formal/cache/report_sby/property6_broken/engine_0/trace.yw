@@ -1,0 +1,33 @@
+{
+  "format": "Yosys Witness Trace",
+  "generator": "smtbmc",
+  "clocks": [
+    {"path": ["\\i_clk"], "edge": "posedge", "offset": 0}
+  ],
+  "signals": [
+    {"path": ["\\f_line_valid"], "width": 1, "offset": 0, "init_only": false},
+    {"path": ["\\f_stage_ready"], "width": 1, "offset": 0, "init_only": false},
+    {"path": ["\\f_upstream_addr"], "width": 64, "offset": 0, "init_only": false},
+    {"path": ["\\f_upstream_requester"], "width": 1, "offset": 0, "init_only": false},
+    {"path": ["\\f_upstream_trans_id"], "width": 4, "offset": 0, "init_only": false},
+    {"path": ["\\f_upstream_valid"], "width": 1, "offset": 0, "init_only": false},
+    {"path": ["\\i_clk"], "width": 1, "offset": 0, "init_only": false},
+    {"path": ["\\i_rst_n"], "width": 1, "offset": 0, "init_only": false},
+    {"path": ["\\_witness_", "\\anyinit_past_32"], "width": 1, "offset": 0, "init_only": true},
+    {"path": ["\\_witness_", "\\anyinit_past_37"], "width": 1, "offset": 0, "init_only": true},
+    {"path": ["\\_witness_", "\\anyinit_past_41"], "width": 64, "offset": 0, "init_only": true},
+    {"path": ["\\_witness_", "\\anyinit_past_45"], "width": 1, "offset": 0, "init_only": true},
+    {"path": ["\\_witness_", "\\anyinit_past_49"], "width": 4, "offset": 0, "init_only": true},
+    {"path": ["\\f_stage_addr"], "width": 64, "offset": 0, "init_only": true},
+    {"path": ["\\f_stage_requester"], "width": 1, "offset": 0, "init_only": true},
+    {"path": ["\\f_stage_trans_id"], "width": 4, "offset": 0, "init_only": true},
+    {"path": ["\\f_stage_valid"], "width": 1, "offset": 0, "init_only": true}
+  ],
+  "steps": [
+    {"bits": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"},
+    {"bits": "10111100000000000000000000000000000000000000000000000000000000000000000000"},
+    {"bits": "10100001111111111111111111111111111111111111111111111111111111111111111100"},
+    {"bits": "10000000000000000000000000000000000000000000000000000000000000000000000000"},
+    {"bits": "00000000000000000000000000000000000000000000000000000000000000000000000000"}
+  ]
+}

@@ -1,0 +1,128 @@
+Top level design units:
+    directory_fair_coi
+
+[formal] task: fairness
+[formal] route: pdr (validated manual override)
+[formal] engine: IC3/PDR
+[formal] property: cache_0_justice
+[formal] solver: Pono over generated BTOR2
+[formal] transition system: /tmp/eirc-formal-7KOyH3.btor2
+Starting static cone-of-influence (COI) analysis:
+  - input variables: 0
+  - state variables: 10
+  - constraints: 5
+COI analysis
+COI analysis: constraints
+COI analysis: next-state functions, iteration 1
+COI analysis completed: 0 remaining input variables, 0 original
+COI analysis completed: 10 remaining state variables, 10 original
+COI analysis note: state variables occurring in init will not be removed from system
+k-liveness counter 1
+Checking if initial states satisfy property
+Checking if property can be violated in one-step
+Blocking phase at frame 2
+Propagation phase at frame 2
+Blocking phase at frame 3
+Propagation phase at frame 3
+Blocking phase at frame 4
+Propagation phase at frame 4
+unsat
+j0
+[formal] result: PROVED (depth 80)
+Top level design units:
+    directory_fair_coi
+
+[formal] task: fairness
+[formal] route: pdr (validated manual override)
+[formal] engine: IC3/PDR
+[formal] property: cache_1_justice
+[formal] solver: Pono over generated BTOR2
+[formal] transition system: /tmp/eirc-formal-oidRDZ.btor2
+Starting static cone-of-influence (COI) analysis:
+  - input variables: 0
+  - state variables: 10
+  - constraints: 5
+COI analysis
+COI analysis: constraints
+COI analysis: next-state functions, iteration 1
+COI analysis completed: 0 remaining input variables, 0 original
+COI analysis completed: 10 remaining state variables, 10 original
+COI analysis note: state variables occurring in init will not be removed from system
+k-liveness counter 1
+Checking if initial states satisfy property
+Checking if property can be violated in one-step
+Blocking phase at frame 2
+Propagation phase at frame 2
+Blocking phase at frame 3
+Propagation phase at frame 3
+Blocking phase at frame 4
+Propagation phase at frame 4
+unsat
+j0
+[formal] result: PROVED (depth 80)
+Top level design units:
+    directory_fair_coi
+
+[formal] task: fairness
+[formal] route: pdr (validated manual override)
+[formal] engine: IC3/PDR
+[formal] property: cache_0_strong_fairness
+[formal] solver: Pono over generated BTOR2
+[formal] transition system: /tmp/eirc-formal-VGCrsY.btor2
+Starting static cone-of-influence (COI) analysis:
+  - input variables: 0
+  - state variables: 11
+  - constraints: 5
+COI analysis
+COI analysis: constraints
+COI analysis: next-state functions, iteration 1
+COI analysis completed: 0 remaining input variables, 0 original
+COI analysis completed: 11 remaining state variables, 11 original
+COI analysis note: state variables occurring in init will not be removed from system
+k-liveness counter 1
+Checking if initial states satisfy property
+Checking if property can be violated in one-step
+Blocking phase at frame 2
+Propagation phase at frame 2
+Blocking phase at frame 3
+Propagation phase at frame 3
+Blocking phase at frame 4
+Propagation phase at frame 4
+Blocking phase at frame 5
+Propagation phase at frame 5
+unsat
+j0
+[formal] result: PROVED (depth 80)
+Top level design units:
+    directory_fair_coi
+
+[formal] task: fairness
+[formal] route: pdr (validated manual override)
+[formal] engine: IC3/PDR
+[formal] property: cache_1_strong_fairness
+[formal] solver: Pono over generated BTOR2
+[formal] transition system: /tmp/eirc-formal-c2YqUT.btor2
+Starting static cone-of-influence (COI) analysis:
+  - input variables: 0
+  - state variables: 11
+  - constraints: 5
+COI analysis
+COI analysis: constraints
+COI analysis: next-state functions, iteration 1
+COI analysis completed: 0 remaining input variables, 0 original
+COI analysis completed: 11 remaining state variables, 11 original
+COI analysis note: state variables occurring in init will not be removed from system
+k-liveness counter 1
+Checking if initial states satisfy property
+Checking if property can be violated in one-step
+Blocking phase at frame 2
+Propagation phase at frame 2
+Blocking phase at frame 3
+Propagation phase at frame 3
+Blocking phase at frame 4
+Propagation phase at frame 4
+Blocking phase at frame 5
+Propagation phase at frame 5
+unsat
+j0
+[formal] result: PROVED (depth 80)

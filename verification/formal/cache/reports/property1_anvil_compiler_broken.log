@@ -1,0 +1,63 @@
+[Warning] The offset is not a constant value for valids, borrowing full range
+[Warning] The offset is not a constant value for tags, borrowing full range
+[Warning] The offset is not a constant value for sharers, borrowing full range
+[Warning] The offset is not a constant value for owner_valids, borrowing full range
+[Warning] The offset is not a constant value for owners, borrowing full range
+[Warning] The offset is not a constant value for valids, borrowing full range
+[Warning] The offset is not a constant value for tags, borrowing full range
+[Warning] The offset is not a constant value for sharers, borrowing full range
+[Warning] The offset is not a constant value for valids, borrowing full range
+[Warning] The offset is not a constant value for tags, borrowing full range
+[Warning] The offset is not a constant value for sharers, borrowing full range
+[Warning] The offset is not a constant value for owner_valids, borrowing full range
+[Warning] The offset is not a constant value for owners, borrowing full range
+[Warning] The offset is not a constant value for valids, borrowing full range
+[Warning] The offset is not a constant value for tags, borrowing full range
+[Warning] The offset is not a constant value for sharers, borrowing full range
+[Warning] The offset is not a constant value for valids, borrowing full range
+[Warning] The offset is not a constant value for tags, borrowing full range
+[Warning] The offset is not a constant value for sharers, borrowing full range
+[Warning] The offset is not a constant value for owner_valids, borrowing full range
+[Warning] The offset is not a constant value for owners, borrowing full range
+[Warning] The offset is not a constant value for valids, borrowing full range
+[Warning] The offset is not a constant value for tags, borrowing full range
+[Warning] The offset is not a constant value for sharers, borrowing full range
+[Warning] The offset is not a constant value for valids, borrowing full range
+[Warning] The offset is not a constant value for tags, borrowing full range
+[Warning] The offset is not a constant value for sharers, borrowing full range
+[Warning] The offset is not a constant value for owner_valids, borrowing full range
+[Warning] The offset is not a constant value for owners, borrowing full range
+[Warning] The offset is not a constant value for valids, borrowing full range
+[Warning] The offset is not a constant value for tags, borrowing full range
+[Warning] The offset is not a constant value for sharers, borrowing full range
+[Warning] The offset is not a constant value for valids, borrowing full range
+[Warning] The offset is not a constant value for tags, borrowing full range
+[Warning] The offset is not a constant value for sharers, borrowing full range
+[Warning] The offset is not a constant value for owner_valids, borrowing full range
+[Warning] The offset is not a constant value for owners, borrowing full range
+[Warning] The offset is not a constant value for valids, borrowing full range
+[Warning] The offset is not a constant value for tags, borrowing full range
+[Warning] The offset is not a constant value for sharers, borrowing full range
+[Warning] The offset is not a constant value for valids, borrowing full range
+[Warning] The offset is not a constant value for tags, borrowing full range
+[Warning] The offset is not a constant value for sharers, borrowing full range
+[Warning] The offset is not a constant value for owner_valids, borrowing full range
+[Warning] The offset is not a constant value for owners, borrowing full range
+[Warning] The offset is not a constant value for valids, borrowing full range
+[Warning] The offset is not a constant value for tags, borrowing full range
+[Warning] The offset is not a constant value for sharers, borrowing full range
+Compilation failed!
+Borrow checking failed:
+All paths must take at least one cycle to complete!
+env_anvil/__anvil/src/property1/broken/coherency/directory.anvil:20:9:
+<141 line(s) truncated>
+    161| 
+       | 
+    162| 
+       | 
+    163| 
+       | 
+    164| 
+       | 
+    165| 
+       | ^^^^^^^^^^^^^^^^^^^^

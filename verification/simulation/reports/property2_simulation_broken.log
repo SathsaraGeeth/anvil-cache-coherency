@@ -1,0 +1,58 @@
+Commands:
+  load CLIENT HEX_ADDRESS
+  store CLIENT HEX_ADDRESS HEX_DATA
+  amo_add CLIENT HEX_ADDRESS HEX_DATA
+  amo_add_uc CLIENT HEX_ADDRESS HEX_DATA
+  use '&' between two requests to launch them in the same cycle
+  quit
+mem> 
+CPURequest(client=0, id=0, op=1, address=0x300, write_data=0x11)
+Path:
+  cycle    0: waiting
+  cycle    1: cache.p0.s1 request [line=I], directory scoreboard duplicate line reservation
+  cycle    2: cache.p0.s2 lookup [line=I], directory scoreboard duplicate line reservation
+  cycle    3: cache.p0.s3 hit/miss [line=I], directory scoreboard duplicate line reservation
+  cycle    4: directory scoreboard duplicate line reservation
+  cycle    5: cache.p1B MSHR drain, directory scoreboard duplicate line reservation
+  cycle    7: directory.p0.s1 lookup [hit=0, snoop=0], directory scoreboard duplicate line reservation
+  cycle    8: directory.p0.s2 direct grant, directory scoreboard duplicate line reservation
+  cycle    9: directory scoreboard duplicate line reservation
+  cycle   10: directory.p0.s1 lookup [hit=1, snoop=1], directory scoreboard duplicate line reservation
+  cycle   11: directory.p0.s3 snoop, directory scoreboard duplicate line reservation
+  cycle  220: directory.p0.s4 wait ack
+  cycle  224: directory.p0.s5 snoop grant
+  cycle  225: cache.p4 coherence response
+  cycle  226: waiting
+  cycle  230: cache.p6 CPU response
+Latency: 231 cycles
+CPUResponse(id=0, read_data=0xc, atomic_success=True)
+
+CPURequest(client=1, id=1, op=1, address=0x308, write_data=0x22)
+Path:
+  cycle    0: waiting
+  cycle    1: cache.p0.s1 request [line=I], directory scoreboard duplicate line reservation
+  cycle    2: cache.p0.s2 lookup [line=I], directory scoreboard duplicate line reservation
+  cycle    3: cache.p0.s3 hit/miss [line=I], directory scoreboard duplicate line reservation
+  cycle    4: directory scoreboard duplicate line reservation
+  cycle    5: cache.p1B MSHR drain, directory scoreboard duplicate line reservation
+  cycle    7: directory.p0.s1 lookup [hit=0, snoop=0], directory scoreboard duplicate line reservation
+  cycle    8: directory.p0.s2 direct grant, directory scoreboard duplicate line reservation
+  cycle    9: cache.p4 coherence response, directory scoreboard duplicate line reservation
+  cycle   10: directory.p0.s1 lookup [hit=1, snoop=1], directory scoreboard duplicate line reservation
+  cycle   11: cache.p1B MSHR drain, directory.p0.s3 snoop, directory scoreboard duplicate line reservation
+  cycle   13: directory.p0.s3 snoop, directory scoreboard duplicate line reservation
+  cycle  216: cache.p2.s1 memory response, directory.p0.s3 snoop, directory scoreboard duplicate line reservation
+  cycle  217: cache.p2.s2 refill, directory.p0.s3 snoop, directory scoreboard duplicate line reservation
+  cycle  219: cache.p6 CPU response, directory.p0.s3 snoop, directory scoreboard duplicate line reservation
+Latency: 220 cycles
+CPUResponse(id=1, read_data=0x0, atomic_success=True)
+mem>   2340.00ns INFO     cocotb.regression                  simulation.run_simulation passed
+  2340.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** simulation.run_simulation      PASS        2340.00           0.02     102871.61  **
+                                                        **************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0               2340.00           0.02     101864.78  **
+                                                        **************************************************************************************
+- :0: Verilog $finish
+make[1]: Leaving directory '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/simulation'

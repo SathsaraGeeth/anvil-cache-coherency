@@ -1,0 +1,23 @@
+enum owner_op { grant_s, grant_m }
+struct owner_req { requester : logic, op : owner_op }
+chan owner_ch { left req : (owner_req@#1) @dyn-@dyn }
+
+proc directory_owner_coi(cache : left owner_ch) {
+    reg owner_valid : logic;
+    reg owner       : logic;
+    reg sharers     : logic[2];
+    reg noop        : logic;
+    loop {
+        if ready cache.req {
+            let request = recv cache.req >>
+            if request.op == owner_op::grant_m {
+                set sharers := 2'b00;
+                set owner := request.requester;
+                set owner_valid := 1'b1
+            } else {
+                set owner_valid := 1'b0;
+                set sharers := 2'b11
+            }
+        } else { set noop := *noop } >> cycle 1
+    }
+}

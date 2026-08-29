@@ -1,0 +1,11 @@
+proc latch_clock_gate_attempt() {
+    reg gate_enable_latched : logic;
+
+    loop {
+        if (*gate_enable_latched == 1'b0) {
+            set gate_enable_latched := 1'b1 >> cycle 1
+        } else {
+            cycle 1
+        }
+    }
+}

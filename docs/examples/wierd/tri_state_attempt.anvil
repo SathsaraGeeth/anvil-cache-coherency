@@ -1,0 +1,7 @@
+proc tri_state_attempt() {
+    reg bus_value : logic[8];
+
+    loop {
+        set bus_value := 8'bzzzzzzzz >> cycle 1
+    }
+}

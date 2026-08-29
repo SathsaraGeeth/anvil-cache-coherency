@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+<testsuite timestamp="2026-08-28T22:27:02" hostname="geeth" package="property6_transient_state" id="0" name="correct" tests="1" errors="0" failures="0" time="0" skipped="0">
+<properties>
+<property name="os" value="Linux"/>
+<property name="expect" value="PASS"/>
+<property name="status" value="PASS"/>
+</properties>
+<testcase classname="correct" name="build execution" time="0">
+</testcase>
+<testcase classname="correct" name="Property ASSERT in cache_transient_state at cache_transient_state_properties.sv:13.9-19.70" time="0" type="ASSERT" location="cache_transient_state_properties.sv:13.9-19.70" id="transient_state_stable_until_completion_assert">
+</testcase>
+<system-out>SBY 22:27:02 [report_sby/property6_correct] Removing directory '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/cache/report_sby/property6_correct'.
+SBY 22:27:02 [report_sby/property6_correct] Copy '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/cache/../../../rtl/common/core_pkg.sv' to '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/cache/report_sby/property6_correct/src/core_pkg.sv'.
+SBY 22:27:02 [report_sby/property6_correct] Copy '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/cache/env/cache_transient_state.sv' to '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/cache/report_sby/property6_correct/src/cache_transient_state.sv'.
+SBY 22:27:02 [report_sby/property6_correct] Copy '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/cache/env/cache_env_transient_state.sv' to '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/cache/report_sby/property6_correct/src/cache_env_transient_state.sv'.
+SBY 22:27:02 [report_sby/property6_correct] Copy '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/cache/properties/cache_transient_state_properties.sv' to '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/cache/report_sby/property6_correct/src/cache_transient_state_properties.sv'.
+SBY 22:27:02 [report_sby/property6_correct] engine_0: smtbmc boolector
+SBY 22:27:02 [report_sby/property6_correct] base: starting process &quot;cd report_sby/property6_correct/src; yosys -ql ../model/design.log ../model/design.ys&quot;
+SBY 22:27:02 [report_sby/property6_correct] base: finished (returncode=0)
+SBY 22:27:02 [report_sby/property6_correct] prep: starting process &quot;cd report_sby/property6_correct/model; yosys -ql design_prep.log design_prep.ys&quot;
+SBY 22:27:02 [report_sby/property6_correct] prep: finished (returncode=0)
+SBY 22:27:02 [report_sby/property6_correct] smt2: starting process &quot;cd report_sby/property6_correct/model; yosys -ql design_smt2.log design_smt2.ys&quot;
+SBY 22:27:02 [report_sby/property6_correct] smt2: finished (returncode=0)
+SBY 22:27:02 [report_sby/property6_correct] engine_0: starting process &quot;cd report_sby/property6_correct; yosys-smtbmc -s boolector --presat --unroll --noprogress -t 8  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2&quot;
+SBY 22:27:02 [report_sby/property6_correct] engine_0: ##   0:00:00  Solver: boolector
+SBY 22:27:02 [report_sby/property6_correct] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY 22:27:02 [report_sby/property6_correct] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY 22:27:02 [report_sby/property6_correct] engine_0: ##   0:00:00  Checking assumptions in step 1..
+SBY 22:27:02 [report_sby/property6_correct] engine_0: ##   0:00:00  Checking assertions in step 1..
+SBY 22:27:02 [report_sby/property6_correct] engine_0: ##   0:00:00  Checking assumptions in step 2..
+SBY 22:27:02 [report_sby/property6_correct] engine_0: ##   0:00:00  Checking assertions in step 2..
+SBY 22:27:02 [report_sby/property6_correct] engine_0: ##   0:00:00  Checking assumptions in step 3..
+SBY 22:27:02 [report_sby/property6_correct] engine_0: ##   0:00:00  Checking assertions in step 3..
+SBY 22:27:02 [report_sby/property6_correct] engine_0: ##   0:00:00  Checking assumptions in step 4..
+SBY 22:27:02 [report_sby/property6_correct] engine_0: ##   0:00:00  Checking assertions in step 4..
+SBY 22:27:02 [report_sby/property6_correct] engine_0: ##   0:00:00  Checking assumptions in step 5..
+SBY 22:27:02 [report_sby/property6_correct] engine_0: ##   0:00:00  Checking assertions in step 5..
+SBY 22:27:02 [report_sby/property6_correct] engine_0: ##   0:00:00  Checking assumptions in step 6..
+SBY 22:27:02 [report_sby/property6_correct] engine_0: ##   0:00:00  Checking assertions in step 6..
+SBY 22:27:02 [report_sby/property6_correct] engine_0: ##   0:00:00  Checking assumptions in step 7..
+SBY 22:27:02 [report_sby/property6_correct] engine_0: ##   0:00:00  Checking assertions in step 7..
+SBY 22:27:02 [report_sby/property6_correct] engine_0: ##   0:00:00  Status: passed
+SBY 22:27:02 [report_sby/property6_correct] engine_0: finished (returncode=0)
+SBY 22:27:02 [report_sby/property6_correct] engine_0: Status returned by engine: pass
+SBY 22:27:02 [report_sby/property6_correct] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 22:27:02 [report_sby/property6_correct] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 22:27:02 [report_sby/property6_correct] summary: engine_0 (smtbmc boolector) returned pass
+SBY 22:27:02 [report_sby/property6_correct] summary: engine_0 did not produce any traces
+SBY 22:27:02 [report_sby/property6_correct] DONE (PASS, rc=0)
+</system-out>
+<system-err>
+</system-err>
+</testsuite>
+</testsuites>

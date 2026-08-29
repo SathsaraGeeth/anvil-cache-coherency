@@ -1,0 +1,7 @@
+Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+engine_0 (smtbmc boolector) returned FAIL
+counterexample trace: engine_0/trace.vcd
+counterexample trace: engine_0/trace.yw
+  failed assertion directory_stability.stalled_response_stable_assert at directory_stability_properties.sv:4.9-6.66 step 1
+  failed assertion directory_stability.stalled_snoop_stable_assert at directory_stability_properties.sv:7.9-9.66 step 1

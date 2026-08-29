@@ -1,0 +1,13 @@
+Property 9: cacheable/uncacheable weak fairness
+Backend: SymbiYosys/Yosys
+Result: NOT RUN
+
+The property is an unbounded weak-fairness formula:
+  FG(uncacheable_valid) -> GF(uncacheable_valid && uncacheable_ready)
+
+The read_slang synthesis frontend rejects the named SVA liveness operators
+used by the source property. Replacing this formula with a finite watchdog
+would prove a stronger, different bounded-latency property, so no substitute
+was made. Use HWC:
+  make type_fair FORMAL_TOOL=hwc BREAK_REQUEST_TYPE_FAIRNESS=0
+  make type_fair FORMAL_TOOL=hwc BREAK_REQUEST_TYPE_FAIRNESS=1

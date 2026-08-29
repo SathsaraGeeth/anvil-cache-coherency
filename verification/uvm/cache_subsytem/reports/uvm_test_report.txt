@@ -1,0 +1,14 @@
+UVM TEST REPORT
+================
+Test          : uvm_test_top
+Sequence      : cache_seq
+Result        : PASS
+UVM errors    : 0
+UVM fatals    : 0
+Generated     : 7570
+Accepted      : 7570
+Responses     : 7570
+Rejected      : 0
+Request cov   : 86.02%
+Response cov  : 67.63%
+

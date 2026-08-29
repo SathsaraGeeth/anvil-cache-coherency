@@ -1,0 +1,11 @@
+read_file -f CHANNEL_FILELIST
+set_top CHANNEL_TOP
+create_clock i_clk
+set_reset i_rst_n -active_low
+set_engine bmc
+set_max_depth 24
+prove output_has_one_matching_input
+prove no_duplicate_outstanding_input
+prove fifo_order_preserved
+prove output_stable_under_backpressure
+prove occupancy_within_boundary_capacity

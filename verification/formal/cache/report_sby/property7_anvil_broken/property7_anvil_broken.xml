@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+<testsuite timestamp="2026-08-29T05:04:18" hostname="geeth" package="property7_anvil_broken" id="0" name="default" tests="2" errors="0" failures="2" time="0" skipped="1">
+<properties>
+<property name="os" value="Linux"/>
+<property name="expect" value="PASS"/>
+<property name="status" value="FAIL"/>
+</properties>
+<testcase classname="default" name="build execution" time="0">
+<failure type="FAIL" message="Task returned status FAIL." />
+</testcase>
+<testcase classname="default" name="Property ASSERT in latest_write_anvil at latest_write_anvil_properties.sv:6.9-8.55" time="0" type="ASSERT" location="latest_write_anvil_properties.sv:6.9-8.55" id="client0_read_latest_anvil_assert">
+<skipped />
+</testcase>
+<testcase classname="default" name="Property ASSERT in latest_write_anvil at latest_write_anvil_properties.sv:9.9-11.55" time="0" type="ASSERT" location="latest_write_anvil_properties.sv:9.9-11.55" id="client1_read_latest_anvil_assert" tracefile="engine_0/trace.vcd">
+<failure type="ASSERT" message="Property ASSERT in latest_write_anvil at latest_write_anvil_properties.sv:9.9-11.55 failed. Trace file: engine_0/trace.vcd" />
+</testcase>
+<system-out>SBY  5:04:18 [report_sby/property7_anvil_broken] Removing directory '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/cache/report_sby/property7_anvil_broken'.
+SBY  5:04:18 [report_sby/property7_anvil_broken] Copy '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/cache/env_anvil/__anvil/__gen/property7/broken/latest_write.sv.anvil.sv' to '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/cache/report_sby/property7_anvil_broken/src/latest_write.sv.anvil.sv'.
+SBY  5:04:18 [report_sby/property7_anvil_broken] Copy '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/cache/env_anvil/latest_write_anvil.sv' to '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/cache/report_sby/property7_anvil_broken/src/latest_write_anvil.sv'.
+SBY  5:04:18 [report_sby/property7_anvil_broken] Copy '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/cache/properties/latest_write_anvil_properties.sv' to '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/cache/report_sby/property7_anvil_broken/src/latest_write_anvil_properties.sv'.
+SBY  5:04:18 [report_sby/property7_anvil_broken] engine_0: smtbmc boolector
+SBY  5:04:18 [report_sby/property7_anvil_broken] base: starting process &quot;cd report_sby/property7_anvil_broken/src; yosys -ql ../model/design.log ../model/design.ys&quot;
+SBY  5:04:18 [report_sby/property7_anvil_broken] base: finished (returncode=0)
+SBY  5:04:18 [report_sby/property7_anvil_broken] prep: starting process &quot;cd report_sby/property7_anvil_broken/model; yosys -ql design_prep.log design_prep.ys&quot;
+SBY  5:04:18 [report_sby/property7_anvil_broken] prep: finished (returncode=0)
+SBY  5:04:18 [report_sby/property7_anvil_broken] smt2: starting process &quot;cd report_sby/property7_anvil_broken/model; yosys -ql design_smt2.log design_smt2.ys&quot;
+SBY  5:04:18 [report_sby/property7_anvil_broken] smt2: finished (returncode=0)
+SBY  5:04:18 [report_sby/property7_anvil_broken] engine_0: starting process &quot;cd report_sby/property7_anvil_broken; yosys-smtbmc -s boolector --presat --unroll --noprogress -t 16  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2&quot;
+SBY  5:04:18 [report_sby/property7_anvil_broken] engine_0: ##   0:00:00  Solver: boolector
+SBY  5:04:18 [report_sby/property7_anvil_broken] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY  5:04:18 [report_sby/property7_anvil_broken] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY  5:04:18 [report_sby/property7_anvil_broken] engine_0: ##   0:00:00  Checking assumptions in step 1..
+SBY  5:04:18 [report_sby/property7_anvil_broken] engine_0: ##   0:00:00  Checking assertions in step 1..
+SBY  5:04:18 [report_sby/property7_anvil_broken] engine_0: ##   0:00:00  Checking assumptions in step 2..
+SBY  5:04:18 [report_sby/property7_anvil_broken] engine_0: ##   0:00:00  Checking assertions in step 2..
+SBY  5:04:18 [report_sby/property7_anvil_broken] engine_0: ##   0:00:00  Checking assumptions in step 3..
+SBY  5:04:18 [report_sby/property7_anvil_broken] engine_0: ##   0:00:00  Checking assertions in step 3..
+SBY  5:04:18 [report_sby/property7_anvil_broken] engine_0: ##   0:00:00  Checking assumptions in step 4..
+SBY  5:04:18 [report_sby/property7_anvil_broken] engine_0: ##   0:00:00  Checking assertions in step 4..
+SBY  5:04:18 [report_sby/property7_anvil_broken] engine_0: ##   0:00:00  Checking assumptions in step 5..
+SBY  5:04:18 [report_sby/property7_anvil_broken] engine_0: ##   0:00:00  Checking assertions in step 5..
+SBY  5:04:18 [report_sby/property7_anvil_broken] engine_0: ##   0:00:00  Checking assumptions in step 6..
+SBY  5:04:18 [report_sby/property7_anvil_broken] engine_0: ##   0:00:00  Checking assertions in step 6..
+SBY  5:04:18 [report_sby/property7_anvil_broken] engine_0: ##   0:00:00  BMC failed!
+SBY  5:04:18 [report_sby/property7_anvil_broken] engine_0: ##   0:00:00  Assert failed in latest_write_anvil: client1_read_latest_anvil_assert
+SBY  5:04:18 [report_sby/property7_anvil_broken] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace.vcd
+SBY  5:04:18 [report_sby/property7_anvil_broken] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace_tb.v
+SBY  5:04:18 [report_sby/property7_anvil_broken] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace.smtc
+SBY  5:04:18 [report_sby/property7_anvil_broken] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace.yw
+SBY  5:04:18 [report_sby/property7_anvil_broken] engine_0: ##   0:00:00  Status: failed
+SBY  5:04:18 [report_sby/property7_anvil_broken] engine_0: finished (returncode=1)
+SBY  5:04:18 [report_sby/property7_anvil_broken] engine_0: Status returned by engine: FAIL
+SBY  5:04:18 [report_sby/property7_anvil_broken] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  5:04:18 [report_sby/property7_anvil_broken] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  5:04:18 [report_sby/property7_anvil_broken] summary: engine_0 (smtbmc boolector) returned FAIL
+SBY  5:04:18 [report_sby/property7_anvil_broken] summary: counterexample trace: report_sby/property7_anvil_broken/engine_0/trace.vcd
+SBY  5:04:18 [report_sby/property7_anvil_broken] summary:   failed assertion latest_write_anvil.client1_read_latest_anvil_assert at latest_write_anvil_properties.sv:9.9-11.55 step 6
+SBY  5:04:18 [report_sby/property7_anvil_broken] DONE (FAIL, rc=2)
+</system-out>
+<system-err>
+</system-err>
+</testsuite>
+</testsuites>

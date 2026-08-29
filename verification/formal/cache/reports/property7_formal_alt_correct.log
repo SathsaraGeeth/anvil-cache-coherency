@@ -1,0 +1,53 @@
+Top level design units:
+    cache_latest_write
+
+[formal] task: safety
+[formal] route: bmc (validated manual override)
+[formal] engine: BMC
+[formal] property: completed_read_observes_latest_write
+[formal] solver: Pono over generated BTOR2
+[formal] transition system: /tmp/eirc-formal-kFrYwm.btor2
+Solving property: term67
+Starting static cone-of-influence (COI) analysis:
+  - input variables: 1
+  - state variables: 11
+  - constraints: 5
+COI analysis
+COI analysis: constraints
+COI analysis: next-state functions, iteration 1
+COI analysis: next-state functions, iteration 2
+COI analysis completed: 1 remaining input variables, 1 original
+COI analysis completed: 10 remaining state variables, 11 original
+COI analysis note: state variables occurring in init will not be removed from system
+BMC bound_start_: 0 
+BMC bound_step_: 1 
+
+BMC checking at bound: 0
+  BMC check at bound 0 unsatisfiable
+
+BMC checking at bound: 1
+  BMC check at bound 1 unsatisfiable
+
+BMC checking at bound: 2
+  BMC check at bound 2 unsatisfiable
+
+BMC checking at bound: 3
+  BMC check at bound 3 unsatisfiable
+
+BMC checking at bound: 4
+  BMC check at bound 4 unsatisfiable
+
+BMC checking at bound: 5
+  BMC check at bound 5 unsatisfiable
+
+BMC checking at bound: 6
+  BMC check at bound 6 unsatisfiable
+
+BMC checking at bound: 7
+  BMC check at bound 7 unsatisfiable
+
+BMC checking at bound: 8
+  BMC check at bound 8 unsatisfiable
+unknown
+b0
+[formal] result: PASSED_BOUND (depth 8)

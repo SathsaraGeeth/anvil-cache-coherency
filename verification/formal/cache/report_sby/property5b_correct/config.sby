@@ -1,0 +1,14 @@
+[options]
+mode bmc
+depth 24
+[engines]
+smtbmc boolector
+[script]
+read_slang --top cache_writable_state -D SYMBIYOSYS_COMPATIBLE -I . core_pkg.sv coherency_pkg.sv cache_writable_state.sv
+prep -top cache_writable_state
+[files]
+../../../rtl/common/core_pkg.sv
+../../../rtl/coherency/coherency_pkg.sv
+env/cache_writable_state.sv
+env/cache_env_writable_state.sv
+properties/cache_writable_state_properties.sv

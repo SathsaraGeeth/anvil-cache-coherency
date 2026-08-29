@@ -1,0 +1,28 @@
+{
+  "format": "Yosys Witness Trace",
+  "generator": "smtbmc",
+  "clocks": [
+    {"path": ["\\i_clk"], "edge": "posedge", "offset": 0}
+  ],
+  "signals": [
+    {"path": ["\\f_ack_addr"], "width": 64, "offset": 0, "init_only": false},
+    {"path": ["\\f_ack_requester"], "width": 1, "offset": 0, "init_only": false},
+    {"path": ["\\f_ack_src"], "width": 1, "offset": 0, "init_only": false},
+    {"path": ["\\f_ack_trans_id"], "width": 8, "offset": 0, "init_only": false},
+    {"path": ["\\f_ack_valid"], "width": 1, "offset": 0, "init_only": false},
+    {"path": ["\\f_req_addr"], "width": 64, "offset": 0, "init_only": false},
+    {"path": ["\\f_req_src"], "width": 1, "offset": 0, "init_only": false},
+    {"path": ["\\f_req_trans_id"], "width": 8, "offset": 0, "init_only": false},
+    {"path": ["\\f_wait_valid"], "width": 1, "offset": 0, "init_only": false},
+    {"path": ["\\i_clk"], "width": 1, "offset": 0, "init_only": false},
+    {"path": ["\\i_rst_n"], "width": 1, "offset": 0, "init_only": false},
+    {"path": ["\\_witness_", "\\anyinit_driver_dut_r_formal_conflicting_grant"], "width": 1, "offset": 0, "init_only": true},
+    {"path": ["\\_witness_", "\\anyinit_past_158"], "width": 1, "offset": 0, "init_only": true},
+    {"path": ["\\_witness_", "\\anyinit_past_163"], "width": 1, "offset": 0, "init_only": true}
+  ],
+  "steps": [
+    {"bits": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"},
+    {"bits": "1011111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111"},
+    {"bits": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"}
+  ]
+}

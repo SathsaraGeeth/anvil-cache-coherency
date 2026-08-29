@@ -1,0 +1,63 @@
+initial
+assume (= [$auto$async2sync.cc:107:execute$60] false)
+assume (= [$auto$async2sync.cc:116:execute$64] true)
+assume (= [_witness_.anyinit_past_32] false)
+assume (= [_witness_.anyinit_past_37] false)
+assume (= [_witness_.anyinit_past_41] #b0000000000000000000000000000000000000000000000000000000000000000)
+assume (= [_witness_.anyinit_past_45] false)
+assume (= [_witness_.anyinit_past_49] #b0000)
+assume (= [f_stage_addr] #b0000000000000000000000000000000000000000000000000000000000000000)
+assume (= [f_stage_requester] false)
+assume (= [f_stage_trans_id] #b0000)
+assume (= [f_stage_valid] false)
+assume (= [symbiyosys_past_valid] false)
+
+state 0
+assume (= [f_line_valid] false)
+assume (= [f_stage_ready] false)
+assume (= [f_upstream_addr] #b0000000000000000000000000000000000000000000000000000000000000000)
+assume (= [f_upstream_requester] false)
+assume (= [f_upstream_trans_id] #b0000)
+assume (= [f_upstream_valid] false)
+assume (= [i_clk] false)
+assume (= [i_rst_n] false)
+
+state 1
+assume (= [f_line_valid] false)
+assume (= [f_stage_ready] false)
+assume (= [f_upstream_addr] #b0000000000000000000000000000000000000000000000000000000000000000)
+assume (= [f_upstream_requester] false)
+assume (= [f_upstream_trans_id] #b1110)
+assume (= [f_upstream_valid] true)
+assume (= [i_clk] false)
+assume (= [i_rst_n] true)
+
+state 2
+assume (= [f_line_valid] false)
+assume (= [f_stage_ready] false)
+assume (= [f_upstream_addr] #b1111111111111111111111111111111111111111111111111111111111111111)
+assume (= [f_upstream_requester] true)
+assume (= [f_upstream_trans_id] #b0000)
+assume (= [f_upstream_valid] true)
+assume (= [i_clk] false)
+assume (= [i_rst_n] true)
+
+state 3
+assume (= [f_line_valid] false)
+assume (= [f_stage_ready] false)
+assume (= [f_upstream_addr] #b0000000000000000000000000000000000000000000000000000000000000000)
+assume (= [f_upstream_requester] false)
+assume (= [f_upstream_trans_id] #b0000)
+assume (= [f_upstream_valid] false)
+assume (= [i_clk] false)
+assume (= [i_rst_n] true)
+
+state 4
+assume (= [f_line_valid] false)
+assume (= [f_stage_ready] false)
+assume (= [f_upstream_addr] #b0000000000000000000000000000000000000000000000000000000000000000)
+assume (= [f_upstream_requester] false)
+assume (= [f_upstream_trans_id] #b0000)
+assume (= [f_upstream_valid] false)
+assume (= [i_clk] false)
+assume (= [i_rst_n] false)

@@ -1,0 +1,7 @@
+# running in report_sby/property5b_broken/src/
+read_slang --top cache_writable_state -D SYMBIYOSYS_COMPATIBLE -D KILL_WRITABLE_STATE_CHECK -I . core_pkg.sv coherency_pkg.sv cache_writable_state.sv
+prep -top cache_writable_state
+hierarchy -smtcheck
+rename -witness
+write_jny -no-connections ../model/design.json
+write_rtlil ../model/design.il

@@ -1,0 +1,40 @@
+env/directory_exclusive_owner.sv:96:38: warning: output port 'o_formal_slot_0_valid' has no connection [-Wunconnected-output-port]
+    directory #(.NUM_DIR_ENTRIES(2)) dut (
+                                     ^
+env/directory_exclusive_owner.sv:96:38: warning: output port 'o_formal_slot_1_valid' has no connection [-Wunconnected-output-port]
+    directory #(.NUM_DIR_ENTRIES(2)) dut (
+                                     ^
+env/directory_exclusive_owner.sv:96:38: warning: output port 'o_formal_slot_addr_equal' has no connection [-Wunconnected-output-port]
+    directory #(.NUM_DIR_ENTRIES(2)) dut (
+                                     ^
+Top level design units:
+    directory_exclusive_owner
+
+[formal] task: safety
+[formal] route: bmc (validated manual override)
+[formal] engine: BMC
+[formal] property: directory_exclusive_owner_invariant
+[formal] solver: Pono over generated BTOR2
+[formal] transition system: /tmp/eirc-formal-B4tTER.btor2
+Solving property: term1548
+Starting static cone-of-influence (COI) analysis:
+  - input variables: 0
+  - state variables: 524
+  - constraints: 5
+COI analysis
+COI analysis: constraints
+COI analysis: next-state functions, iteration 1
+COI analysis completed: 0 remaining input variables, 0 original
+COI analysis completed: 12 remaining state variables, 524 original
+COI analysis note: state variables occurring in init will not be removed from system
+BMC bound_start_: 0 
+BMC bound_step_: 16 
+
+BMC checking at bound: 0
+  BMC check at bound 0 unsatisfiable
+
+BMC checking at bound: 16
+  BMC check at bound 16 unsatisfiable
+unknown
+b0
+[formal] result: PASSED_BOUND (depth 16)

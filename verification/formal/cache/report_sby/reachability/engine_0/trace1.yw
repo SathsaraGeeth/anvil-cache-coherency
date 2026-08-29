@@ -1,0 +1,35 @@
+{
+  "format": "Yosys Witness Trace",
+  "generator": "smtbmc",
+  "clocks": [
+    {"path": ["\\i_clk"], "edge": "posedge", "offset": 0}
+  ],
+  "signals": [
+    {"path": ["\\f_cache_req_msg_0"], "width": 2, "offset": 0, "init_only": false},
+    {"path": ["\\f_cache_req_msg_1"], "width": 2, "offset": 0, "init_only": false},
+    {"path": ["\\f_cache_req_valid_0"], "width": 1, "offset": 0, "init_only": false},
+    {"path": ["\\f_cache_req_valid_1"], "width": 1, "offset": 0, "init_only": false},
+    {"path": ["\\f_lock_req_valid"], "width": 1, "offset": 0, "init_only": false},
+    {"path": ["\\f_lock_response_ready"], "width": 1, "offset": 0, "init_only": false},
+    {"path": ["\\f_matching_ack_valid"], "width": 1, "offset": 0, "init_only": false},
+    {"path": ["\\f_request_needs_snoop"], "width": 1, "offset": 0, "init_only": false},
+    {"path": ["\\f_response_ready"], "width": 1, "offset": 0, "init_only": false},
+    {"path": ["\\f_snoop_ready"], "width": 1, "offset": 0, "init_only": false},
+    {"path": ["\\i_clk"], "width": 1, "offset": 0, "init_only": false},
+    {"path": ["\\i_rst_n"], "width": 1, "offset": 0, "init_only": false},
+    {"path": ["\\cache_pipeline_busy"], "width": 1, "offset": 0, "init_only": true},
+    {"path": ["\\client_0_accepted"], "width": 1, "offset": 0, "init_only": true},
+    {"path": ["\\client_1_accepted"], "width": 1, "offset": 0, "init_only": true},
+    {"path": ["\\f_both_clients_accepted"], "width": 1, "offset": 0, "init_only": true},
+    {"path": ["\\f_bus_lock_response_reached"], "width": 1, "offset": 0, "init_only": true},
+    {"path": ["\\f_direct_grant_reached"], "width": 1, "offset": 0, "init_only": true},
+    {"path": ["\\f_snoop_ack_grant_reached"], "width": 1, "offset": 0, "init_only": true},
+    {"path": ["\\lock_pending"], "width": 1, "offset": 0, "init_only": true},
+    {"path": ["\\snoop_grant_pending"], "width": 1, "offset": 0, "init_only": true},
+    {"path": ["\\snoop_waiting_for_ack"], "width": 1, "offset": 0, "init_only": true}
+  ],
+  "steps": [
+    {"bits": "000110000010000000000000"},
+    {"bits": "00000000000000"}
+  ]
+}

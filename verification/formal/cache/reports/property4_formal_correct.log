@@ -1,0 +1,63 @@
+Top level design units:
+    directory_ack_match
+
+[formal] task: safety
+[formal] route: bmc (validated manual override)
+[formal] engine: BMC
+[formal] property: conflicting_grant_follows_matching_snoop_ack
+[formal] solver: Pono over generated BTOR2
+[formal] transition system: /tmp/eirc-formal-SZiB5h.btor2
+Solving property: term402
+Starting static cone-of-influence (COI) analysis:
+  - input variables: 9
+  - state variables: 10
+  - constraints: 5
+COI analysis
+COI analysis: constraints
+COI analysis: next-state functions, iteration 1
+COI analysis: next-state functions, iteration 2
+COI analysis completed: 9 remaining input variables, 9 original
+COI analysis completed: 10 remaining state variables, 10 original
+COI analysis note: state variables occurring in init will not be removed from system
+BMC bound_start_: 0 
+BMC bound_step_: 8 
+
+BMC checking at bound: 0
+  BMC check at bound 0 unsatisfiable
+
+BMC checking at bound: 8
+  BMC check at bound 8 unsatisfiable
+unknown
+b0
+[formal] result: PASSED_BOUND (depth 8)
+Top level design units:
+    directory_ack_match
+
+[formal] task: safety
+[formal] route: bmc (validated manual override)
+[formal] engine: BMC
+[formal] property: only_matching_snoop_ack_completes
+[formal] solver: Pono over generated BTOR2
+[formal] transition system: /tmp/eirc-formal-xFu5KG.btor2
+Solving property: term391
+Starting static cone-of-influence (COI) analysis:
+  - input variables: 0
+  - state variables: 17
+  - constraints: 5
+COI analysis
+COI analysis: constraints
+COI analysis: next-state functions, iteration 1
+COI analysis completed: 0 remaining input variables, 0 original
+COI analysis completed: 16 remaining state variables, 17 original
+COI analysis note: state variables occurring in init will not be removed from system
+BMC bound_start_: 0 
+BMC bound_step_: 8 
+
+BMC checking at bound: 0
+  BMC check at bound 0 unsatisfiable
+
+BMC checking at bound: 8
+  BMC check at bound 8 unsatisfiable
+unknown
+b0
+[formal] result: PASSED_BOUND (depth 8)

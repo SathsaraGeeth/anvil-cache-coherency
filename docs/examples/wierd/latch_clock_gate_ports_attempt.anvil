@@ -1,0 +1,9 @@
+proc latch_clock_gate_ports_attempt(
+    clk: logic,
+    enable: logic,
+    gated_clk: logic
+) {
+    loop {
+        cycle 1
+    }
+}

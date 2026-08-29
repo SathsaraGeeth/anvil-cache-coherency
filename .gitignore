@@ -1,0 +1,12 @@
+# Generated simulator, formal, and Anvil build products.
+**/sim_build/
+**/build/
+**/__pycache__/
+verification/uvm/cache_subsytem/build_*/
+
+# Tool and simulator trace by-products.
+*.vcd
+*.fst
+*.wlf
+*.jou
+*.pb

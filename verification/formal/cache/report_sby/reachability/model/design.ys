@@ -1,0 +1,7 @@
+# running in report_sby/reachability/src/
+read_slang --top directory_reachability -D SYMBIYOSYS_COMPATIBLE -I . core_pkg.sv coherency_pkg.sv cache_pkg.sv interface_pkg.sv directory_reachability.sv
+prep -top directory_reachability
+hierarchy -smtcheck
+rename -witness
+write_jny -no-connections ../model/design.json
+write_rtlil ../model/design.il

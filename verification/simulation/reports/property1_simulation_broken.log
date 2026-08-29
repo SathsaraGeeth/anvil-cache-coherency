@@ -1,0 +1,18 @@
+Commands:
+  load CLIENT HEX_ADDRESS
+  store CLIENT HEX_ADDRESS HEX_DATA
+  amo_add CLIENT HEX_ADDRESS HEX_DATA
+  amo_add_uc CLIENT HEX_ADDRESS HEX_DATA
+  use '&' between two requests to launch them in the same cycle
+  quit
+mem> error: timed out waiting for concurrent responses (1/2 completed); trace: id=0: [(0, 'waiting'), (1, 'cache.p0.s1 request [line=I]'), (2, 'cache.p0.s2 lookup [line=I]'), (3, 'cache.p0.s3 hit/miss [line=I]'), (4, 'waiting'), (5, 'cache.p1B MSHR drain'), (7, 'directory.p0.s1 lookup [hit=0, snoop=0]'), (8, 'directory.p0.s2 direct grant'), (9, 'waiting')]
+mem>  12230.00ns INFO     cocotb.regression                  simulation.run_simulation passed
+ 12230.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** simulation.run_simulation      PASS       12230.00           0.09     142674.91  **
+                                                        **************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0              12230.00           0.09     142292.99  **
+                                                        **************************************************************************************
+- :0: Verilog $finish
+make[1]: Leaving directory '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/simulation'

@@ -1,0 +1,5 @@
+Compilation failed!
+Syntax error
+latch_clock_gate_ports_attempt.anvil:4:10:
+      4|     clk: logic,
+       |          ^^^^^

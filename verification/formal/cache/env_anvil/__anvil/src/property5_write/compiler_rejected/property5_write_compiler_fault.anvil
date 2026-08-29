@@ -1,0 +1,19 @@
+import "/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl_anvil/common/types.anvil"
+
+struct write_attempt { state : mesi_state, data : logic[64] }
+chan write_fault_ch {
+    left attempt : (write_attempt@#1) @dyn-@dyn,
+    right commit : (write_attempt@#1) @dyn-@dyn
+}
+
+proc write_state_compiler_fault(port : left write_fault_ch) {
+    reg committed : write_attempt;
+    reg noop      : logic;
+    loop {
+        if ready port.attempt {
+            let request = recv port.attempt;
+            set committed := request;
+            send port.commit(*committed)
+        } else { set noop := *noop } >> cycle 1
+    }
+}

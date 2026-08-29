@@ -1,0 +1,24 @@
+struct line_request { store : logic, data : logic[64] }
+struct line_response { read : logic, data : logic[64], expected : logic[64] }
+chan line_fault_ch {
+    left req : (line_request@#1) @dyn-@dyn,
+    right rsp : (line_response@#1) @dyn-@dyn
+}
+
+proc latest_write_compiler_fault(cpu0 : left line_fault_ch, cpu1 : left line_fault_ch) {
+    reg line     : logic[64];
+    reg response : line_response;
+    reg noop     : logic;
+    loop {
+        if ready cpu0.req {
+            let request = recv cpu0.req >>
+            set line := request.data;
+            set response.data := request.data >>
+            send cpu0.rsp(*response)
+        }; if ready cpu1.req {
+            let request = recv cpu1.req >>
+            set response.data := *line >>
+            send cpu1.rsp(*response)
+        } else { set noop := *noop } >> cycle 1
+    }
+}

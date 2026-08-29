@@ -1,0 +1,10 @@
+Compilation failed!
+Borrow checking failed:
+Attempted assignment to a borrowed register!
+/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/channels/anvil_faults/case_i_stability.anvil:16:9:
+     16|         set response := <(8'h2b)::fetch_rsp> >>
+       |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Borrowed at:
+/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/channels/anvil_faults/case_i_stability.anvil:15:21:
+     15|         send ep.rsp(*response);
+       |                     ^^^^^^^^^

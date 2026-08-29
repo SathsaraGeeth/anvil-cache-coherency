@@ -1,0 +1,19 @@
+struct gate_message {
+    enable : logic
+}
+
+chan gate_control_ch {
+    left  enable : (gate_message@#1) @dyn-@dyn,
+    right state  : (gate_message@#1) @dyn-@dyn
+}
+
+proc latch_clock_gate_channel_port_attempt(ep: left gate_control_ch) {
+    reg gate_enable_latched : gate_message;
+
+    loop {
+        let enable = recv ep.enable >>
+        set gate_enable_latched := enable >>
+        send ep.state(*gate_enable_latched) >>
+        cycle 1
+    }
+}

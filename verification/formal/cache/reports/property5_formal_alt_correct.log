@@ -1,0 +1,104 @@
+Top level design units:
+    directory_stability
+
+[formal] task: safety
+[formal] route: bmc (validated manual override)
+[formal] engine: BMC
+[formal] property: stalled_response_stable
+[formal] solver: Pono over generated BTOR2
+[formal] transition system: /tmp/eirc-formal-cpmfXk.btor2
+Solving property: term284
+Starting static cone-of-influence (COI) analysis:
+  - input variables: 3
+  - state variables: 8
+  - constraints: 3
+COI analysis
+COI analysis: constraints
+COI analysis: next-state functions, iteration 1
+COI analysis completed: 0 remaining input variables, 3 original
+COI analysis completed: 8 remaining state variables, 8 original
+COI analysis note: state variables occurring in init will not be removed from system
+BMC bound_start_: 0 
+BMC bound_step_: 1 
+
+BMC checking at bound: 0
+  BMC check at bound 0 unsatisfiable
+
+BMC checking at bound: 1
+  BMC check at bound 1 unsatisfiable
+
+BMC checking at bound: 2
+  BMC check at bound 2 unsatisfiable
+
+BMC checking at bound: 3
+  BMC check at bound 3 unsatisfiable
+
+BMC checking at bound: 4
+  BMC check at bound 4 unsatisfiable
+
+BMC checking at bound: 5
+  BMC check at bound 5 unsatisfiable
+
+BMC checking at bound: 6
+  BMC check at bound 6 unsatisfiable
+
+BMC checking at bound: 7
+  BMC check at bound 7 unsatisfiable
+
+BMC checking at bound: 8
+  BMC check at bound 8 unsatisfiable
+unknown
+b0
+[formal] result: PASSED_BOUND (depth 8)
+Top level design units:
+    directory_stability
+
+[formal] task: safety
+[formal] route: bmc (validated manual override)
+[formal] engine: BMC
+[formal] property: stalled_snoop_stable
+[formal] solver: Pono over generated BTOR2
+[formal] transition system: /tmp/eirc-formal-5l5BNa.btor2
+Solving property: term284
+Starting static cone-of-influence (COI) analysis:
+  - input variables: 3
+  - state variables: 8
+  - constraints: 3
+COI analysis
+COI analysis: constraints
+COI analysis: next-state functions, iteration 1
+COI analysis completed: 0 remaining input variables, 3 original
+COI analysis completed: 8 remaining state variables, 8 original
+COI analysis note: state variables occurring in init will not be removed from system
+BMC bound_start_: 0 
+BMC bound_step_: 1 
+
+BMC checking at bound: 0
+  BMC check at bound 0 unsatisfiable
+
+BMC checking at bound: 1
+  BMC check at bound 1 unsatisfiable
+
+BMC checking at bound: 2
+  BMC check at bound 2 unsatisfiable
+
+BMC checking at bound: 3
+  BMC check at bound 3 unsatisfiable
+
+BMC checking at bound: 4
+  BMC check at bound 4 unsatisfiable
+
+BMC checking at bound: 5
+  BMC check at bound 5 unsatisfiable
+
+BMC checking at bound: 6
+  BMC check at bound 6 unsatisfiable
+
+BMC checking at bound: 7
+  BMC check at bound 7 unsatisfiable
+
+BMC checking at bound: 8
+  BMC check at bound 8 unsatisfiable
+unknown
+b0
+[formal] result: PASSED_BOUND (depth 8)

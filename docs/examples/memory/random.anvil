@@ -1,0 +1,33 @@
+/*
+ * need @dyn-@dyn because we cant gurantee the
+ * random behavior and the memory behavior
+ */
+chan pulse_ch {
+    right pulse : (logic@#1) @dyn-@dyn
+}
+
+proc random(ep: left pulse_ch) {
+    reg lfsr : logic[8];
+
+    loop {
+        if (*lfsr == 8'h00) {
+            set lfsr := 8'h01 >> cycle 1
+        } else {
+            set lfsr := #flat{*lfsr[0+:7], *lfsr[7+:1] ^ *lfsr[5+:1] ^ *lfsr[4+:1] ^ *lfsr[3+:1]} >>
+            if (*lfsr[7] == 1'b1) {
+                /*
+                 * non blocking send?
+                 * the paper says communication is blocking
+                 * what if sends but the other sides accepts it
+                 */
+                try send ep.pulse(1'b1) {
+                    cycle 1
+                } else {
+                    cycle 1
+                }
+            } else {
+                cycle 1
+            }
+        }
+    }
+}

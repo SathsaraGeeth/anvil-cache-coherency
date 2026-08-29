@@ -1,0 +1,358 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.67+92 (git sha1 30fe16c7f-dirty, Release, Clang /usr/bin/clang++ 18.1.8)
+
+-- Executing script file `../model/design.ys' --
+
+1. Executing SLANG frontend.
+Top level design units:
+    directory_scoreboard
+
+
+Build succeeded: 0 errors, 0 warnings
+
+1.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `directory_scoreboard.$87'.
+Found and cleaned up 1 empty switch in `\directory_scoreboard.$2'.
+Removing empty process `directory_scoreboard.$0'.
+Cleaned up 1 empty switch.
+<suppressed ~113 debug messages>
+
+1.2. Executing TRIBUF pass.
+
+1.3. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $2 in module directory_scoreboard.
+Marked 2 switch rules as full_case in process $140 in module directory_scoreboard.
+Removed a total of 0 dead cases.
+
+1.4. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+1.5. Executing PROC_INIT pass (extract init attributes).
+
+1.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~8 debug messages>
+
+1.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\directory_scoreboard.$231'.
+     1/1: $232
+Creating decoders for process `\directory_scoreboard.$2'.
+     1/2: $dut.p0_s0_winner$44
+     2/2: $dut.p0_s0_winner$29
+Creating decoders for process `\directory_scoreboard.$140'.
+     1/14: $187
+     2/14: $184
+     3/14: $181
+     4/14: $178
+     5/14: $173
+     6/14: $170
+     7/14: $167
+     8/14: $164
+     9/14: $161
+    10/14: $158
+    11/14: $155
+    12/14: $152
+    13/14: $146
+    14/14: $143
+
+1.8. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\directory_scoreboard.$231'.
+Removing empty process `directory_scoreboard.$231'.
+Found and cleaned up 3 empty switches in `\directory_scoreboard.$2'.
+Removing empty process `directory_scoreboard.$2'.
+Found and cleaned up 4 empty switches in `\directory_scoreboard.$140'.
+Removing empty process `directory_scoreboard.$140'.
+Cleaned up 8 empty switches.
+
+1.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module directory_scoreboard.
+<suppressed ~21 debug messages>
+
+2. Executing PREP pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1.1. Analyzing design hierarchy..
+Top module:  \directory_scoreboard
+
+2.1.2. Analyzing design hierarchy..
+Top module:  \directory_scoreboard
+Removed 0 unused modules.
+Module directory_scoreboard directly or indirectly contains formal properties -> setting "keep" attribute.
+
+2.2. Executing PROC pass (convert processes to netlists).
+
+2.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+2.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+2.2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+2.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+2.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+2.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+2.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module directory_scoreboard.
+
+2.3. Executing FUTURE pass.
+
+2.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module directory_scoreboard.
+
+2.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \directory_scoreboard..
+Removed 77 unused cells and 148 unused wires.
+<suppressed ~166 debug messages>
+
+2.6. Executing CHECK pass (checking for obvious problems).
+Checking module directory_scoreboard...
+Found and reported 0 problems.
+
+2.7. Executing OPT pass (performing simple optimizations).
+
+2.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module directory_scoreboard.
+<suppressed ~4 debug messages>
+
+2.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\directory_scoreboard'.
+Computing hashes of 90 cells of `\directory_scoreboard'.
+Finding duplicate cells in `\directory_scoreboard'.
+Computing hashes of 81 cells of `\directory_scoreboard'.
+Finding duplicate cells in `\directory_scoreboard'.
+Computing hashes of 79 cells of `\directory_scoreboard'.
+Finding duplicate cells in `\directory_scoreboard'.
+<suppressed ~33 debug messages>
+Removed a total of 11 cells.
+
+2.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \directory_scoreboard..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~76 debug messages>
+
+2.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \directory_scoreboard.
+    Consolidated identical input bits for $mux cell $144:
+      Old ports: A=74'11111111111111111111111111111111111111111111111111111111111111111111111111, B=74'00000000000000000000000000000000000000000000000000000000000000000000000000, Y=$144y
+      New ports: A=1'1, B=1'0, Y=$144y [0]
+      New connections: $144y [73:1] = { $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] $144y [0] }
+    Consolidated identical input bits for $mux cell $147:
+      Old ports: A=74'11111111111111111111111111111111111111111111111111111111111111111111111111, B=74'00000000000000000000000000000000000000000000000000000000000000000000000000, Y=$147y
+      New ports: A=1'1, B=1'0, Y=$147y [0]
+      New connections: $147y [73:1] = { $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] $147y [0] }
+    Consolidated identical input bits for $mux cell $153:
+      Old ports: A=74'00000000000000000000000000000000000000000000000000000000000000000000000000, B=74'10000000000000000000000000000000000000000000000000000000000000000000000000, Y=$153y
+      New ports: A=1'0, B=1'1, Y=$153y [73]
+      New connections: $153y [72:0] = 73'0000000000000000000000000000000000000000000000000000000000000000000000000
+    Consolidated identical input bits for $mux cell $156:
+      Old ports: A=74'00000000000000000000000000000000000000000000000000000000000000000000000000, B=74'01111111111111111111111111111111111111111111111111111111111111111000000000, Y=$156y
+      New ports: A=1'0, B=1'1, Y=$156y [9]
+      New connections: { $156y [73:10] $156y [8:0] } = { 1'0 $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] $156y [9] 9'000000000 }
+    Consolidated identical input bits for $mux cell $159:
+      Old ports: A=74'00000000000000000000000000000000000000000000000000000000000000000000000000, B=74'00000000000000000000000000000000000000000000000000000000000000000100000000, Y=$159y
+      New ports: A=1'0, B=1'1, Y=$159y [8]
+      New connections: { $159y [73:9] $159y [7:0] } = 73'0000000000000000000000000000000000000000000000000000000000000000000000000
+    Consolidated identical input bits for $mux cell $162:
+      Old ports: A=74'00000000000000000000000000000000000000000000000000000000000000000000000000, B=74'00000000000000000000000000000000000000000000000000000000000000000011111111, Y=$162y
+      New ports: A=1'0, B=1'1, Y=$162y [0]
+      New connections: $162y [73:1] = { 66'000000000000000000000000000000000000000000000000000000000000000000 $162y [0] $162y [0] $162y [0] $162y [0] $162y [0] $162y [0] $162y [0] }
+    Consolidated identical input bits for $mux cell $165:
+      Old ports: A=74'00000000000000000000000000000000000000000000000000000000000000000000000000, B=74'10000000000000000000000000000000000000000000000000000000000000000000000000, Y=$165y
+      New ports: A=1'0, B=1'1, Y=$165y [73]
+      New connections: $165y [72:0] = 73'0000000000000000000000000000000000000000000000000000000000000000000000000
+    Consolidated identical input bits for $mux cell $168:
+      Old ports: A=74'00000000000000000000000000000000000000000000000000000000000000000000000000, B=74'01111111111111111111111111111111111111111111111111111111111111111000000000, Y=$168y
+      New ports: A=1'0, B=1'1, Y=$168y [9]
+      New connections: { $168y [73:10] $168y [8:0] } = { 1'0 $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] $168y [9] 9'000000000 }
+    Consolidated identical input bits for $mux cell $171:
+      Old ports: A=74'00000000000000000000000000000000000000000000000000000000000000000000000000, B=74'00000000000000000000000000000000000000000000000000000000000000000100000000, Y=$171y
+      New ports: A=1'0, B=1'1, Y=$171y [8]
+      New connections: { $171y [73:9] $171y [7:0] } = 73'0000000000000000000000000000000000000000000000000000000000000000000000000
+    Consolidated identical input bits for $mux cell $174:
+      Old ports: A=74'00000000000000000000000000000000000000000000000000000000000000000000000000, B=74'00000000000000000000000000000000000000000000000000000000000000000011111111, Y=$174y
+      New ports: A=1'0, B=1'1, Y=$174y [0]
+      New connections: $174y [73:1] = { 66'000000000000000000000000000000000000000000000000000000000000000000 $174y [0] $174y [0] $174y [0] $174y [0] $174y [0] $174y [0] $174y [0] }
+    Consolidated identical input bits for $mux cell $179:
+      Old ports: A=74'00000000000000000000000000000000000000000000000000000000000000000000000000, B=74'10000000000000000000000000000000000000000000000000000000000000000000000000, Y=$179y
+      New ports: A=1'0, B=1'1, Y=$179y [73]
+      New connections: $179y [72:0] = 73'0000000000000000000000000000000000000000000000000000000000000000000000000
+    Consolidated identical input bits for $mux cell $182:
+      Old ports: A=74'00000000000000000000000000000000000000000000000000000000000000000000000000, B=74'01111111111111111111111111111111111111111111111111111111111111111000000000, Y=$182y
+      New ports: A=1'0, B=1'1, Y=$182y [9]
+      New connections: { $182y [73:10] $182y [8:0] } = { 1'0 $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] $182y [9] 9'000000000 }
+    Consolidated identical input bits for $mux cell $185:
+      Old ports: A=74'00000000000000000000000000000000000000000000000000000000000000000000000000, B=74'00000000000000000000000000000000000000000000000000000000000000000100000000, Y=$185y
+      New ports: A=1'0, B=1'1, Y=$185y [8]
+      New connections: { $185y [73:9] $185y [7:0] } = 73'0000000000000000000000000000000000000000000000000000000000000000000000000
+    Consolidated identical input bits for $mux cell $188:
+      Old ports: A=74'00000000000000000000000000000000000000000000000000000000000000000000000000, B=74'00000000000000000000000000000000000000000000000000000000000000000011111111, Y=$188y
+      New ports: A=1'0, B=1'1, Y=$188y [0]
+      New connections: $188y [73:1] = { 66'000000000000000000000000000000000000000000000000000000000000000000 $188y [0] $188y [0] $188y [0] $188y [0] $188y [0] $188y [0] $188y [0] }
+  Optimizing cells in module \directory_scoreboard.
+Performed a total of 14 changes.
+
+2.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\directory_scoreboard'.
+Computing hashes of 79 cells of `\directory_scoreboard'.
+Finding duplicate cells in `\directory_scoreboard'.
+Computing hashes of 69 cells of `\directory_scoreboard'.
+Finding duplicate cells in `\directory_scoreboard'.
+Computing hashes of 60 cells of `\directory_scoreboard'.
+Finding duplicate cells in `\directory_scoreboard'.
+Computing hashes of 51 cells of `\directory_scoreboard'.
+Finding duplicate cells in `\directory_scoreboard'.
+Computing hashes of 45 cells of `\directory_scoreboard'.
+Finding duplicate cells in `\directory_scoreboard'.
+<suppressed ~102 debug messages>
+Removed a total of 34 cells.
+
+2.7.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \directory_scoreboard..
+Removed 0 unused cells and 49 unused wires.
+<suppressed ~1 debug messages>
+
+2.7.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module directory_scoreboard.
+
+2.7.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.7.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \directory_scoreboard..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~23 debug messages>
+
+2.7.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \directory_scoreboard.
+Performed a total of 0 changes.
+
+2.7.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\directory_scoreboard'.
+Computing hashes of 45 cells of `\directory_scoreboard'.
+Finding duplicate cells in `\directory_scoreboard'.
+Removed a total of 0 cells.
+
+2.7.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \directory_scoreboard..
+
+2.7.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module directory_scoreboard.
+
+2.7.14. Finished fast OPT passes. (There is nothing left to do.)
+
+2.8. Executing WREDUCE pass (reducing word size of cells).
+Removed top 31 address bits (of 32) from memory init port directory_scoreboard.$154 (dut.r_scoreboard).
+Removed top 31 address bits (of 32) from memory init port directory_scoreboard.$157 (dut.r_scoreboard).
+Removed top 31 address bits (of 32) from memory init port directory_scoreboard.$160 (dut.r_scoreboard).
+Removed top 31 address bits (of 32) from memory init port directory_scoreboard.$99 (dut.r_scoreboard).
+Removed top 31 address bits (of 32) from memory init port directory_scoreboard.$163 (dut.r_scoreboard).
+Removed top 31 address bits (of 32) from memory init port directory_scoreboard.$166 (dut.r_scoreboard).
+Removed top 31 address bits (of 32) from memory init port directory_scoreboard.$169 (dut.r_scoreboard).
+Removed top 31 address bits (of 32) from memory init port directory_scoreboard.$151 (dut.r_scoreboard).
+Removed top 31 address bits (of 32) from memory init port directory_scoreboard.$172 (dut.r_scoreboard).
+Removed top 31 address bits (of 32) from memory init port directory_scoreboard.$142 (dut.r_scoreboard).
+Removed top 31 address bits (of 32) from memory init port directory_scoreboard.$177 (dut.r_scoreboard).
+Removed top 31 address bits (of 32) from memory init port directory_scoreboard.$180 (dut.r_scoreboard).
+Removed top 31 address bits (of 32) from memory init port directory_scoreboard.$183 (dut.r_scoreboard).
+Removed top 31 address bits (of 32) from memory init port directory_scoreboard.$186 (dut.r_scoreboard).
+Removed top 31 address bits (of 32) from memory init port directory_scoreboard.$102 (dut.r_scoreboard).
+Removed top 31 address bits (of 32) from memory init port directory_scoreboard.$145 (dut.r_scoreboard).
+Removed top 8 bits (of 9) from mux cell directory_scoreboard.$91 ($mux).
+
+2.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \directory_scoreboard..
+
+2.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.11. Executing OPT pass (performing simple optimizations).
+
+2.11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module directory_scoreboard.
+
+2.11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\directory_scoreboard'.
+Computing hashes of 30 cells of `\directory_scoreboard'.
+Finding duplicate cells in `\directory_scoreboard'.
+Removed a total of 0 cells.
+
+2.11.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \directory_scoreboard..
+
+2.11.4. Finished fast OPT passes.
+
+2.12. Executing SORT pass.
+
+2.13. Printing statistics.
+
+=== directory_scoreboard ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      124 wires
+     6920 wire bits
+      102 public wires
+     6460 public wire bits
+        9 ports
+        9 port bits
+       30 cells
+        1   $check
+        1   $eq
+        4   $logic_and
+        6   $logic_not
+        3   $logic_or
+        1   $mem_v2
+       14   $mux
+
+2.14. Executing CHECK pass (checking for obvious problems).
+Checking module directory_scoreboard...
+Found and reported 0 problems.
+
+3. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `directory_scoreboard'. Setting top module to directory_scoreboard.
+
+3.1. Analyzing design hierarchy..
+Top module:  \directory_scoreboard
+
+3.2. Analyzing design hierarchy..
+Top module:  \directory_scoreboard
+Removed 0 unused modules.
+Module directory_scoreboard directly or indirectly contains formal properties -> setting "keep" attribute.
+
+4. Executing jny backend.
+
+5. Executing RTLIL backend.
+Output filename: ../model/design.il
+
+End of script. Logfile hash: 1e12af8d43, time: 0.05s, user: 0.04s, system: 0.02s, MEM: 26.25 MB peak
+Yosys 0.67+92 (git sha1 30fe16c7f-dirty, Release, Clang /usr/bin/clang++ 18.1.8)
+Time spent: 25% 2x read_slang (0 sec), 17% 5x opt_clean (0 sec), ...

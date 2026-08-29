@@ -1,0 +1,10 @@
+Property 10: every accepted GETS/GETM eventually receives its matching response
+Backend: SymbiYosys/Yosys
+Result: NOT RUN
+
+The source property contains an unbounded eventual-response obligation. The
+read_slang synthesis frontend rejects its named SVA liveness operators.
+Replacing it with a finite counter would change eventual progress into a
+bounded-latency requirement, so no substitute was made. Use HWC:
+  make request_progress FORMAL_TOOL=hwc BREAK_REQUEST_RESPONSE_PROGRESS=0
+  make request_progress FORMAL_TOOL=hwc BREAK_REQUEST_RESPONSE_PROGRESS=1

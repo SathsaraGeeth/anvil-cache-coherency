@@ -1,0 +1,25 @@
+struct line_req { line : logic[58] }
+chan line_ch { left req : (line_req@#1) @dyn-@dyn }
+
+proc cache_system_scoreboard_coi(cpu0 : left line_ch, cpu1 : left line_ch) {
+    reg cpu0_active : logic;
+    reg cpu1_active : logic;
+    reg cpu0_line   : logic[58];
+    reg cpu1_line   : logic[58];
+    reg noop        : logic;
+    loop {
+        if ready cpu0.req && (*cpu0_active == 1'b0) {
+            let request = recv cpu0.req >>
+            if ((*cpu1_active == 1'b0) || (request.line != *cpu1_line)) {
+                set cpu0_line := request.line;
+                set cpu0_active := 1'b1
+            } else { set noop := *noop }
+        } else if ready cpu1.req && (*cpu1_active == 1'b0) {
+            let request = recv cpu1.req >>
+            if ((*cpu0_active == 1'b0) || (request.line != *cpu0_line)) {
+                set cpu1_line := request.line;
+                set cpu1_active := 1'b1
+            } else { set noop := *noop }
+        } else { set noop := *noop } >> cycle 1
+    }
+}

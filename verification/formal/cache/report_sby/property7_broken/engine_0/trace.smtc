@@ -1,0 +1,19 @@
+initial
+assume (= [$auto$async2sync.cc:107:execute$31] false)
+assume (= [$auto$async2sync.cc:116:execute$35] true)
+assume (= [f_latest_write] #b0000000000000000000000000000000000000000000000000000000000000000)
+assume (= [f_latest_write_valid] true)
+
+state 0
+assume (= [f_read_complete] true)
+assume (= [f_write_commit] false)
+assume (= [f_write_data] #b0000000000000000000000000000000000000000000000000000000000000000)
+assume (= [i_clk] false)
+assume (= [i_rst_n] true)
+
+state 1
+assume (= [f_read_complete] true)
+assume (= [f_write_commit] false)
+assume (= [f_write_data] #b0000000000000000000000000000000000000000000000000000000000000000)
+assume (= [i_clk] false)
+assume (= [i_rst_n] true)

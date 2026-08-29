@@ -1,0 +1,85 @@
+module mem_formal_dut (
+    input  logic       clk,
+    input  logic       rst_n,
+    input  logic       req_valid,
+    output logic       req_ready,
+    input  logic [7:0] req_addr,
+    input  logic       resp_ready,
+    output logic       resp_valid,
+    output logic [7:0] resp_data,
+    output logic [7:0] saved_addr
+);
+
+`ifdef USE_MEM_HAZ
+    mem_haz dut (
+`else
+    mem dut (
+`endif
+        .i_clk        (clk),
+        .i_rst_n      (rst_n),
+        .i_req_valid  (req_valid),
+        .o_req_ready  (req_ready),
+        .i_req_addr   (req_addr),
+        .i_resp_ready (resp_ready),
+        .o_resp_valid (resp_valid),
+        .o_resp_data  (resp_data)
+    );
+
+    // Reference state: capture only an address that was actually accepted.
+    always_ff @(posedge clk) begin
+        if (!rst_n)
+            saved_addr <= '0;
+        else if (req_valid && req_ready)
+            saved_addr <= req_addr;
+    end
+endmodule
+
+module mem_properties;
+
+logic       clk;
+logic       rst_n;
+logic       req_valid;
+logic       req_ready;
+logic [7:0] req_addr;
+logic       resp_ready;
+logic       resp_valid;
+logic [7:0] resp_data;
+logic [7:0] saved_addr;
+
+mem_formal_dut dut (.*);
+
+property response_correct_addr;
+    @(posedge clk) disable iff (!rst_n)
+    resp_valid |-> resp_data == saved_addr;
+endproperty
+
+property saved_addr_stable_while_busy;
+    @(posedge clk) disable iff (!rst_n)
+    (!req_ready && !resp_valid) |=> $stable(saved_addr);
+endproperty
+
+property response_after_request;
+    @(posedge clk) disable iff (!rst_n)
+    (req_valid && req_ready) |-> ##[1:16] resp_valid;
+endproperty
+
+property overlapping_request;
+    @(posedge clk) disable iff (!rst_n)
+    (req_valid && req_ready) |-> ##[1:8] (req_valid && !req_ready);
+endproperty
+
+// A source must hold its payload while backpressured.
+assume property (
+    @(posedge clk) disable iff (!rst_n)
+    (req_valid && !req_ready) |=> $stable(req_addr)
+);
+
+// Keep the response channel draining so progress is checkable.
+assume property (@(posedge clk) resp_ready);
+
+assert property (response_correct_addr);
+assert property (saved_addr_stable_while_busy);
+assert property (response_after_request);
+cover property (overlapping_request);
+
+endmodule: mem_properties

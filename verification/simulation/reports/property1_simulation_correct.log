@@ -1,0 +1,58 @@
+Commands:
+  load CLIENT HEX_ADDRESS
+  store CLIENT HEX_ADDRESS HEX_DATA
+  amo_add CLIENT HEX_ADDRESS HEX_DATA
+  amo_add_uc CLIENT HEX_ADDRESS HEX_DATA
+  use '&' between two requests to launch them in the same cycle
+  quit
+mem> 
+CPURequest(client=0, id=0, op=1, address=0x100, write_data=0x11)
+Path:
+  cycle    0: waiting
+  cycle    1: cache.p0.s1 request [line=I]
+  cycle    2: cache.p0.s2 lookup [line=I]
+  cycle    3: cache.p0.s3 hit/miss [line=I]
+  cycle    4: waiting
+  cycle    5: cache.p1B MSHR drain
+  cycle    7: directory.p0.s1 lookup [hit=0, snoop=0]
+  cycle    8: directory.p0.s1 lookup [hit=0, snoop=0], directory.p0.s2 direct grant
+  cycle    9: directory.p0.s2 direct grant
+  cycle   10: cache.p4 coherence response
+  cycle   11: waiting
+  cycle   12: cache.p1B MSHR drain
+  cycle   14: waiting
+  cycle  221: cache.p2.s1 memory response
+  cycle  222: cache.p2.s2 refill
+  cycle  224: cache.p6 CPU response
+Latency: 225 cycles
+CPUResponse(id=0, read_data=0x4, atomic_success=True)
+
+CPURequest(client=1, id=1, op=1, address=0x200, write_data=0x22)
+Path:
+  cycle    0: waiting
+  cycle    1: cache.p0.s1 request [line=I]
+  cycle    2: cache.p0.s2 lookup [line=I]
+  cycle    3: cache.p0.s3 hit/miss [line=I]
+  cycle    4: waiting
+  cycle    5: cache.p1B MSHR drain
+  cycle    7: directory.p0.s1 lookup [hit=0, snoop=0]
+  cycle    8: directory.p0.s1 lookup [hit=0, snoop=0], directory.p0.s2 direct grant
+  cycle    9: cache.p4 coherence response, directory.p0.s2 direct grant
+  cycle   10: waiting
+  cycle   11: cache.p1B MSHR drain
+  cycle   13: waiting
+  cycle  216: cache.p2.s1 memory response
+  cycle  217: cache.p2.s2 refill
+  cycle  219: cache.p6 CPU response
+Latency: 220 cycles
+CPUResponse(id=1, read_data=0x8, atomic_success=True)
+mem>   2280.00ns INFO     cocotb.regression                  simulation.run_simulation passed
+  2280.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** simulation.run_simulation      PASS        2280.00           0.02     103813.77  **
+                                                        **************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0               2280.00           0.02     102585.42  **
+                                                        **************************************************************************************
+- :0: Verilog $finish
+make[1]: Leaving directory '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/simulation'

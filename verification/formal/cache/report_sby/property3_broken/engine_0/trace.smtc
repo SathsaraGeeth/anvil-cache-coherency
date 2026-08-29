@@ -1,0 +1,23 @@
+initial
+assume (= [$auto$async2sync.cc:107:execute$172] false)
+assume (= [$auto$async2sync.cc:116:execute$176] true)
+
+state 0
+assume (= [f_owner_valid] false)
+assume (= [f_req_msg_0] #b01)
+assume (= [f_req_msg_1] #b00)
+assume (= [f_req_valid_0] true)
+assume (= [f_req_valid_1] false)
+assume (= [f_sharers] #b01)
+assume (= [i_clk] false)
+assume (= [i_rst_n] true)
+
+state 1
+assume (= [f_owner_valid] true)
+assume (= [f_req_msg_0] #b00)
+assume (= [f_req_msg_1] #b00)
+assume (= [f_req_valid_0] false)
+assume (= [f_req_valid_1] false)
+assume (= [f_sharers] #b00)
+assume (= [i_clk] false)
+assume (= [i_rst_n] true)

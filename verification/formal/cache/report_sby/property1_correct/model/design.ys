@@ -1,0 +1,8 @@
+# running in report_sby/property1_correct/src/
+read_slang --top directory_muexc -D FORMAL -D FORMAL_MUEXC -D DUMB_COMPILER -D SYMBIYOSYS_COMPATIBLE -I . core_pkg.sv coherency_pkg.sv cache_pkg.sv interface_pkg.sv directory_pkg.sv directory.sv directory_muexc.sv
+prep -top directory_muexc
+
+hierarchy -smtcheck
+rename -witness
+write_jny -no-connections ../model/design.json
+write_rtlil ../model/design.il

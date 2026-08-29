@@ -1,0 +1,19 @@
+struct txn_req { addr : logic[64], requester : logic, trans_id : logic[8] }
+struct done_rsp { done : logic }
+chan txn_ch { left req : (txn_req@#1) @dyn-@dyn, left done : (done_rsp@#1) @dyn-@dyn }
+
+proc transient_state_coi(port : left txn_ch) {
+    reg current_request : txn_req;
+    reg waiting         : logic;
+    reg noop            : logic;
+    loop {
+        if (*waiting == 1'b0) && ready port.req {
+            let request = recv port.req >>
+            set current_request := request;
+            set waiting := 1'b1
+        } else if (*waiting == 1'b1) && ready port.done {
+            let completion = recv port.done >>
+            set waiting := 1'b0
+        } else { set noop := *noop } >> cycle 1
+    }
+}

@@ -1,0 +1,39 @@
+SBY 22:27:42 [report_sby/property6_broken] Removing directory '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/cache/report_sby/property6_broken'.
+SBY 22:27:42 [report_sby/property6_broken] Copy '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/cache/../../../rtl/common/core_pkg.sv' to '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/cache/report_sby/property6_broken/src/core_pkg.sv'.
+SBY 22:27:42 [report_sby/property6_broken] Copy '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/cache/env/cache_transient_state.sv' to '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/cache/report_sby/property6_broken/src/cache_transient_state.sv'.
+SBY 22:27:42 [report_sby/property6_broken] Copy '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/cache/env/cache_env_transient_state.sv' to '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/cache/report_sby/property6_broken/src/cache_env_transient_state.sv'.
+SBY 22:27:42 [report_sby/property6_broken] Copy '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/cache/properties/cache_transient_state_properties.sv' to '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/cache/report_sby/property6_broken/src/cache_transient_state_properties.sv'.
+SBY 22:27:42 [report_sby/property6_broken] engine_0: smtbmc boolector
+SBY 22:27:42 [report_sby/property6_broken] base: starting process "cd report_sby/property6_broken/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 22:27:42 [report_sby/property6_broken] base: finished (returncode=0)
+SBY 22:27:42 [report_sby/property6_broken] prep: starting process "cd report_sby/property6_broken/model; yosys -ql design_prep.log design_prep.ys"
+SBY 22:27:42 [report_sby/property6_broken] prep: finished (returncode=0)
+SBY 22:27:42 [report_sby/property6_broken] smt2: starting process "cd report_sby/property6_broken/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 22:27:42 [report_sby/property6_broken] smt2: finished (returncode=0)
+SBY 22:27:42 [report_sby/property6_broken] engine_0: starting process "cd report_sby/property6_broken; yosys-smtbmc -s boolector --presat --unroll --noprogress -t 8  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 22:27:42 [report_sby/property6_broken] engine_0: ##   0:00:00  Solver: boolector
+SBY 22:27:42 [report_sby/property6_broken] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY 22:27:42 [report_sby/property6_broken] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY 22:27:42 [report_sby/property6_broken] engine_0: ##   0:00:00  Checking assumptions in step 1..
+SBY 22:27:42 [report_sby/property6_broken] engine_0: ##   0:00:00  Checking assertions in step 1..
+SBY 22:27:42 [report_sby/property6_broken] engine_0: ##   0:00:00  Checking assumptions in step 2..
+SBY 22:27:42 [report_sby/property6_broken] engine_0: ##   0:00:00  Checking assertions in step 2..
+SBY 22:27:42 [report_sby/property6_broken] engine_0: ##   0:00:00  Checking assumptions in step 3..
+SBY 22:27:42 [report_sby/property6_broken] engine_0: ##   0:00:00  Checking assertions in step 3..
+SBY 22:27:42 [report_sby/property6_broken] engine_0: ##   0:00:00  Checking assumptions in step 4..
+SBY 22:27:42 [report_sby/property6_broken] engine_0: ##   0:00:00  Checking assertions in step 4..
+SBY 22:27:42 [report_sby/property6_broken] engine_0: ##   0:00:00  BMC failed!
+SBY 22:27:42 [report_sby/property6_broken] engine_0: ##   0:00:00  Assert failed in cache_transient_state: transient_state_stable_until_completion_assert
+SBY 22:27:42 [report_sby/property6_broken] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace.vcd
+SBY 22:27:42 [report_sby/property6_broken] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace_tb.v
+SBY 22:27:42 [report_sby/property6_broken] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace.smtc
+SBY 22:27:42 [report_sby/property6_broken] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace.yw
+SBY 22:27:42 [report_sby/property6_broken] engine_0: ##   0:00:00  Status: failed
+SBY 22:27:42 [report_sby/property6_broken] engine_0: finished (returncode=1)
+SBY 22:27:42 [report_sby/property6_broken] engine_0: Status returned by engine: FAIL
+SBY 22:27:42 [report_sby/property6_broken] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 22:27:42 [report_sby/property6_broken] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 22:27:42 [report_sby/property6_broken] summary: engine_0 (smtbmc boolector) returned FAIL
+SBY 22:27:42 [report_sby/property6_broken] summary: counterexample trace: report_sby/property6_broken/engine_0/trace.vcd
+SBY 22:27:42 [report_sby/property6_broken] summary:   failed assertion cache_transient_state.transient_state_stable_until_completion_assert at cache_transient_state_properties.sv:13.9-19.70 step 4
+SBY 22:27:42 [report_sby/property6_broken] DONE (FAIL, rc=2)

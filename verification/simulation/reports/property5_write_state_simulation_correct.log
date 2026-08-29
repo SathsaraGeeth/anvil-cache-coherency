@@ -1,0 +1,315 @@
+rm -f results.xml
+"make" -f Makefile results.xml
+make[1]: Entering directory '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/simulation'
+mkdir -p sim_build
+/usr/local/bin/verilator -cc --exe -Mdir sim_build --top-module simulation_top --timing -Wno-fatal --timescale 1ns/1ps --vpi --public-flat-rw --prefix Vtop -o Vtop -LDFLAGS "-Wl,-rpath,/home/geeth/miniconda3/lib/python3.13/site-packages/cocotb/libs -L/home/geeth/miniconda3/lib/python3.13/site-packages/cocotb/libs -lcocotbvpi_verilator"  /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/common/core_pkg.sv /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/coherency/coherency_pkg.sv /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/cache/cache_pkg.sv /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/common/interface_pkg.sv /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/coherency/directory_pkg.sv /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/common/sram_1rw.sv /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/common/sram_1r1w.sv /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/common/random_pulse.sv /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/cache/cache.sv /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/coherency/directory.sv /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/main_memory/arbiter.sv /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/main_memory/main_memory.sv /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/top/top.sv /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/simulation/simulation_top.sv /home/geeth/miniconda3/lib/python3.13/site-packages/cocotb/share/lib/verilator/verilator.cpp
+%Warning-WIDTHEXPAND: /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/coherency/coherency_pkg.sv:109:20: Operator MODDIV expects 65 bits on the LHS, but LHS's VARREF 'addr' generates 64 bits.
+                                                                                                                          : ... note: In instance 'simulation_top.dut.g_cache[1].u_cache.u_data_sram'
+  109 |            (((addr % (CACHE_LINE_W/8)) + access_bytes) >
+      |                    ^
+                      ... For warning description see https://verilator.org/warn/WIDTHEXPAND?v=5.036
+                      ... Use "/* verilator lint_off WIDTHEXPAND */" and lint_on around source to disable this message.
+%Warning-WIDTHEXPAND: /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/coherency/coherency_pkg.sv:109:35: Operator DIV expects 65 bits on the LHS, but LHS's VARREF 'CACHE_LINE_W' generates 32 bits.
+                                                                                                                          : ... note: In instance 'simulation_top.dut.g_cache[1].u_cache.u_data_sram'
+  109 |            (((addr % (CACHE_LINE_W/8)) + access_bytes) >
+      |                                   ^
+%Warning-WIDTHEXPAND: /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/coherency/coherency_pkg.sv:110:25: Operator DIV expects 65 bits on the LHS, but LHS's VARREF 'CACHE_LINE_W' generates 32 bits.
+                                                                                                                          : ... note: In instance 'simulation_top.dut.g_cache[1].u_cache.u_data_sram'
+  110 |            (CACHE_LINE_W/8)));
+      |                         ^
+%Warning-WIDTHEXPAND: /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/cache/cache_pkg.sv:90:35: Operator ADD expects 32 bits on the RHS, but RHS's VARREF 'way' generates 2 bits.
+                                                                                                                 : ... note: In instance 'simulation_top.dut.g_cache[1].u_cache.u_data_sram'
+   90 |     return (set_index * NUM_WAYS) + way;
+      |                                   ^
+%Warning-WIDTHTRUNC: /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/cache/cache_pkg.sv:90:5: Operator ASSIGN expects 8 bits on the Assign RHS, but Assign RHS's ADD generates 32 bits.
+                                                                                                               : ... note: In instance 'simulation_top.dut.g_cache[1].u_cache.u_data_sram'
+   90 |     return (set_index * NUM_WAYS) + way;
+      |     ^~~~~~
+                     ... For warning description see https://verilator.org/warn/WIDTHTRUNC?v=5.036
+                     ... Use "/* verilator lint_off WIDTHTRUNC */" and lint_on around source to disable this message.
+%Warning-WIDTHEXPAND: /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/cache/cache_pkg.sv:162:37: Operator ADD expects 32 bits on the LHS, but LHS's VARREF 'byte_offset' generates 6 bits.
+                                                                                                                  : ... note: In instance 'simulation_top.dut.g_cache[1].u_cache.u_data_sram'
+  162 |             merged_data[(byte_offset+i)*8 +: 8] = write_data[i*8 +: 8];
+      |                                     ^
+%Warning-WIDTHEXPAND: /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/main_memory/arbiter.sv:49:57: Operator ADD expects 32 bits on the LHS, but LHS's VARREF 'r_last_winner' generates 2 bits.
+                                                                                                                     : ... note: In instance 'simulation_top.dut.u_memory_arbiter'
+   49 |                 w_this_winner  = PORT_W'((r_last_winner + offset) % NUM_PORTS);
+      |                                                         ^
+%Warning-WIDTHEXPAND: /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/main_memory/arbiter.sv:47:49: Operator ADD expects 32 bits on the LHS, but LHS's VARREF 'r_last_winner' generates 2 bits.
+                                                                                                                     : ... note: In instance 'simulation_top.dut.u_memory_arbiter'
+   47 |                  i_arb_req_valid[(r_last_winner + offset) % NUM_PORTS]) begin
+      |                                                 ^
+%Warning-WIDTHEXPAND: /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/coherency/directory.sv:177:58: Operator ADD expects 32 bits on the LHS, but LHS's VARREF 'p0_s2_winner' generates 1 bits.
+                                                                                                                      : ... note: In instance 'simulation_top.dut.u_directory'
+  177 |                 p0_s0_winner = CACHE_ID_W'((p0_s2_winner + off) % NUM_CACHES);
+      |                                                          ^
+%Warning-WIDTHEXPAND: /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/coherency/directory.sv:175:49: Operator ADD expects 32 bits on the LHS, but LHS's VARREF 'p0_s2_winner' generates 1 bits.
+                                                                                                                      : ... note: In instance 'simulation_top.dut.u_directory'
+  175 |             if (i_cache_req_VALID[(p0_s2_winner + off) % NUM_CACHES] &&
+      |                                                 ^
+%Warning-WIDTHEXPAND: /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/coherency/directory.sv:176:52: Operator ADD expects 32 bits on the LHS, but LHS's VARREF 'p0_s2_winner' generates 1 bits.
+                                                                                                                      : ... note: In instance 'simulation_top.dut.u_directory'
+  176 |                 !p0_s0_entry_pending[(p0_s2_winner + off) % NUM_CACHES]) begin
+      |                                                    ^
+%Warning-WIDTHEXPAND: /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/coherency/directory.sv:294:64: Operator ADD expects 32 bits on the LHS, but LHS's VARREF 'p0_s5_winner' generates 1 bits.
+                                                                                                                      : ... note: In instance 'simulation_top.dut.u_directory'
+  294 |                 p0_s1_snoop_target = CACHE_ID_W'((p0_s5_winner + off) % NUM_CACHES);
+      |                                                                ^
+%Warning-WIDTHEXPAND: /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/coherency/directory.sv:293:54: Operator ADD expects 32 bits on the LHS, but LHS's VARREF 'p0_s5_winner' generates 1 bits.
+                                                                                                                      : ... note: In instance 'simulation_top.dut.u_directory'
+  293 |             if (p0_s1_snoop_candidates[(p0_s5_winner + off) % NUM_CACHES]) begin
+      |                                                      ^
+%Warning-WIDTHEXPAND: /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/coherency/directory.sv:613:57: Operator ADD expects 32 bits on the LHS, but LHS's VARREF 'r_last_winner' generates 1 bits.
+                                                                                                                      : ... note: In instance 'simulation_top.dut.u_directory'
+  613 |                 w_this_winner  = PORT_W'((r_last_winner + offset) % NUM_CACHES);
+      |                                                         ^
+%Warning-WIDTHEXPAND: /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/coherency/directory.sv:611:68: Operator ADD expects 32 bits on the LHS, but LHS's VARREF 'r_last_winner' generates 1 bits.
+                                                                                                                      : ... note: In instance 'simulation_top.dut.u_directory'
+  611 |             if (!w_winner_VALID && i_lock_req_VALID[(r_last_winner + offset) % NUM_CACHES]) begin
+      |                                                                    ^
+%Warning-WIDTHEXPAND: /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/coherency/directory_pkg.sv:82:31: Operator ADD expects 32 bits on the LHS, but LHS's VARREF 'offset' generates 7 bits.
+                                                                                                                         : ... note: In instance 'simulation_top.dut'
+   82 |     data.cross_line = (offset + bytes) > (CACHE_LINE_W/8);
+      |                               ^
+%Warning-WIDTHEXPAND: /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/coherency/directory_pkg.sv:82:31: Operator ADD expects 32 bits on the RHS, but RHS's VARREF 'bytes' generates 7 bits.
+                                                                                                                         : ... note: In instance 'simulation_top.dut'
+   82 |     data.cross_line = (offset + bytes) > (CACHE_LINE_W/8);
+      |                               ^
+%Warning-WIDTHEXPAND: /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/coherency/directory_pkg.sv:91:43: Operator ADD expects 32 bits on the LHS, but LHS's VARREF 'offset' generates 7 bits.
+                                                                                                                         : ... note: In instance 'simulation_top.dut'
+   91 |         if ((i >= offset) && (i < (offset + bytes))) begin
+      |                                           ^
+%Warning-WIDTHEXPAND: /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/coherency/directory_pkg.sv:91:43: Operator ADD expects 32 bits on the RHS, but RHS's VARREF 'bytes' generates 7 bits.
+                                                                                                                         : ... note: In instance 'simulation_top.dut'
+   91 |         if ((i >= offset) && (i < (offset + bytes))) begin
+      |                                           ^
+%Warning-WIDTHEXPAND: /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/coherency/directory.sv:705:44: Operator DIV expects 64 bits on the LHS, but LHS's VARREF 'CACHE_LINE_W' generates 32 bits.
+                                                                                                                      : ... note: In instance 'simulation_top.dut.u_directory'
+  705 |             w_lock_snp_addr += CACHE_LINE_W/8;
+      |                                            ^
+%Warning-WIDTHTRUNC: /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/coherency/directory.sv:794:37: Operator ASSIGN expects 64 bits on the Assign RHS, but Assign RHS's SHIFTR generates 512 bits.
+                                                                                                                     : ... note: In instance 'simulation_top.dut.u_directory'
+  794 |                         w_old_value = i_lock_mem_rsp.rdata >> data.shift;
+      |                                     ^
+%Warning-WIDTHTRUNC: /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/coherency/directory.sv:795:39: Operator FUNCREF 'execute_atomic' expects 64 bits on the Function Argument, but Function Argument's SHIFTR generates 512 bits.
+                                                                                                                     : ... note: In instance 'simulation_top.dut.u_directory'
+  795 |                         w_new_value = execute_atomic(
+      |                                       ^~~~~~~~~~~~~~
+%Warning-WIDTHEXPAND: /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/coherency/directory.sv:807:91: Operator DIV expects 64 bits on the LHS, but LHS's VARREF 'CACHE_LINE_W' generates 32 bits.
+                                                                                                                      : ... note: In instance 'simulation_top.dut.u_directory'
+  807 |                 o_lock_mem_req.addr  = get_cache_line_addr(r_bus_req.addr) + (CACHE_LINE_W/8);
+      |                                                                                           ^
+%Warning-WIDTHTRUNC: /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/coherency/directory.sv:819:33: Operator ASSIGN expects 64 bits on the Assign RHS, but Assign RHS's SHIFTR generates 1024 bits.
+                                                                                                                     : ... note: In instance 'simulation_top.dut.u_directory'
+  819 |                     w_old_value = ({i_lock_mem_rsp.rdata, r_lines[0]} >> data.shift);
+      |                                 ^
+%Warning-WIDTHTRUNC: /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/coherency/directory.sv:820:35: Operator FUNCREF 'execute_atomic' expects 64 bits on the Function Argument, but Function Argument's SHIFTR generates 1024 bits.
+                                                                                                                     : ... note: In instance 'simulation_top.dut.u_directory'
+  820 |                     w_new_value = execute_atomic(
+      |                                   ^~~~~~~~~~~~~~
+%Warning-WIDTHEXPAND: /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/coherency/directory.sv:844:91: Operator DIV expects 64 bits on the LHS, but LHS's VARREF 'CACHE_LINE_W' generates 32 bits.
+                                                                                                                      : ... note: In instance 'simulation_top.dut.u_directory'
+  844 |                 o_lock_mem_req.addr  = get_cache_line_addr(r_bus_req.addr) + (CACHE_LINE_W/8);
+      |                                                                                           ^
+%Warning-WIDTHEXPAND: /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/cache/cache.sv:480:37: Operator ASSIGN expects 2 bits on the Assign RHS, but Assign RHS's VARREF 'CACHE_ID' generates 1 bits.
+                                                                                                              : ... note: In instance 'simulation_top.dut.g_cache[1].u_cache'
+  480 |         p1B_s0_mem_req.requester_id = CACHE_ID;
+      |                                     ^
+%Warning-WIDTHEXPAND: /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/cache/cache.sv:657:47: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'p2_s2_select' generates 1 bits.
+                                                                                                              : ... note: In instance 'simulation_top.dut.g_cache[1].u_cache'
+  657 |                                 (p2_s2_select == lane));
+      |                                               ^~
+%Warning-CASEINCOMPLETE: /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/cache/cache.sv:944:17: Case values incompletely covered (example pattern 0x4)
+  944 |                 case (i_coh_rsp.msg)
+      |                 ^~~~
+                         ... For warning description see https://verilator.org/warn/CASEINCOMPLETE?v=5.036
+                         ... Use "/* verilator lint_off CASEINCOMPLETE */" and lint_on around source to disable this message.
+%Warning-UNOPTFLAT: /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/top/top.sv:72:17: Signal unoptimizable: Circular combinational logic: 'simulation_top.dut.w_coh_snp_ready'
+   72 |     logic       w_coh_snp_ready         [NUM_CACHES-1:0];
+      |                 ^~~~~~~~~~~~~~~
+                    ... For warning description see https://verilator.org/warn/UNOPTFLAT?v=5.036
+                    ... Use "/* verilator lint_off UNOPTFLAT */" and lint_on around source to disable this message.
+                    /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/top/top.sv:72:17:      Example path: simulation_top.dut.w_coh_snp_ready
+                    /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/coherency/directory.sv:668:5:      Example path: ALWAYS
+                    /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/coherency/directory.sv:45:42:      Example path: simulation_top.dut.u_directory.o_lock_rsp_VALID
+                    /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/coherency/directory.sv:45:42:      Example path: ASSIGNW
+                    /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/top/top.sv:60:17:      Example path: simulation_top.dut.w_lock_rsp_valid
+                    /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/cache/cache.sv:366:29:      Example path: ASSIGNW
+                    /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/cache/cache.sv:158:37:      Example path: simulation_top.dut.g_cache[0].u_cache.p0_s3_hit_READY
+                    /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/cache/cache.sv:903:29:      Example path: ASSIGNW
+                    /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/cache/cache.sv:894:37:      Example path: simulation_top.dut.g_cache[0].u_cache.p4_s1_fill_READY
+                    /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/cache/cache.sv:984:29:      Example path: ASSIGNW
+                    /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/cache/cache.sv:59:41:      Example path: simulation_top.dut.g_cache[0].u_cache.o_coh_rsp_READY
+                    /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/top/top.sv:125:14:      Example path: ASSIGNW
+                    /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/top/top.sv:69:17:      Example path: simulation_top.dut.w_coh_rsp_ready
+                    /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/coherency/directory.sv:473:24:      Example path: ASSIGNW
+                    /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/coherency/directory.sv:133:36:      Example path: simulation_top.dut.u_directory.p0_s5_READY
+                    /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/coherency/directory.sv:443:5:      Example path: ALWAYS
+                    /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/coherency/directory.sv:62:42:      Example path: simulation_top.dut.u_directory.o_cache_ack_READY
+                    /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/coherency/directory.sv:62:42:      Example path: ASSIGNW
+                    /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/top/top.sv:75:17:      Example path: simulation_top.dut.w_coh_ack_ready
+                    /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/cache/cache.sv:876:24:      Example path: ASSIGNW
+                    /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/cache/cache.sv:702:37:      Example path: simulation_top.dut.g_cache[0].u_cache.p3_s3_READY
+                    /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/cache/cache.sv:810:44:      Example path: ASSIGNW
+                    /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/cache/cache.sv:810:44:      Example path: __VdfgRegularize_hd87f99a1_1_0
+                    /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/cache/cache.sv:809:24:      Example path: ASSIGNW
+                    /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/cache/cache.sv:700:37:      Example path: simulation_top.dut.g_cache[0].u_cache.p3_s2_READY
+                    /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/cache/cache.sv:755:24:      Example path: ASSIGNW
+                    /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/cache/cache.sv:698:37:      Example path: simulation_top.dut.g_cache[0].u_cache.p3_s1_READY
+                    /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/cache/cache.sv:757:5:      Example path: ALWAYS
+                    /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/cache/cache.sv:63:41:      Example path: simulation_top.dut.g_cache[0].u_cache.o_coh_snp_READY
+                    /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/top/top.sv:128:14:      Example path: ASSIGNW
+                    /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/rtl/top/top.sv:72:17:      Example path: simulation_top.dut.w_coh_snp_ready
+- V e r i l a t i o n   R e p o r t: Verilator 5.036 2025-04-27 rev v5.036
+- Verilator: Built from 1.504 MB sources in 16 modules, into 6.434 MB in 26 C++ files needing 0.024 MB
+- Verilator: Walltime 0.299 s (elab=0.009, cvt=0.218, bld=0.000); cpu 0.298 s on 1 threads; alloced 85.180 MB
+make -C sim_build  -f Vtop.mk
+make[2]: Entering directory '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/simulation/sim_build'
+g++  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -Os  -c -o verilator.o /home/geeth/miniconda3/lib/python3.13/site-packages/cocotb/share/lib/verilator/verilator.cpp
+g++ -Os  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -c -o verilated.o /usr/local/share/verilator/include/verilated.cpp
+g++ -Os  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -c -o verilated_dpi.o /usr/local/share/verilator/include/verilated_dpi.cpp
+g++ -Os  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -c -o verilated_vpi.o /usr/local/share/verilator/include/verilated_vpi.cpp
+g++ -Os  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -c -o verilated_threads.o /usr/local/share/verilator/include/verilated_threads.cpp
+g++ -Os  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -x c++-header Vtop__pch.h -o Vtop__pch.h.fast.gch
+g++ -Os  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtop__pch.h.fast -c -o Vtop.o Vtop.cpp
+g++ -Os  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtop__pch.h.fast -c -o Vtop___024root__DepSet_h84412442__0.o Vtop___024root__DepSet_h84412442__0.cpp
+g++ -Os  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtop__pch.h.fast -c -o Vtop___024root__DepSet_heccd7ead__0.o Vtop___024root__DepSet_heccd7ead__0.cpp
+g++ -Os  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtop__pch.h.fast -c -o Vtop___024root__DepSet_heccd7ead__1.o Vtop___024root__DepSet_heccd7ead__1.cpp
+g++ -Os  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtop__pch.h.fast -c -o Vtop___024root__DepSet_heccd7ead__2.o Vtop___024root__DepSet_heccd7ead__2.cpp
+g++ -Os  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtop__pch.h.fast -c -o Vtop___024root__DepSet_heccd7ead__3.o Vtop___024root__DepSet_heccd7ead__3.cpp
+g++ -Os  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtop__pch.h.fast -c -o Vtop___024root__DepSet_heccd7ead__4.o Vtop___024root__DepSet_heccd7ead__4.cpp
+g++ -Os  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtop__pch.h.fast -c -o Vtop__Dpi.o Vtop__Dpi.cpp
+g++   -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -x c++-header Vtop__pch.h -o Vtop__pch.h.slow.gch
+g++   -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtop__pch.h.slow -c -o Vtop__ConstPool_0.o Vtop__ConstPool_0.cpp
+g++   -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtop__pch.h.slow -c -o Vtop___024root__Slow.o Vtop___024root__Slow.cpp
+g++   -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtop__pch.h.slow -c -o Vtop___024root__DepSet_h84412442__0__Slow.o Vtop___024root__DepSet_h84412442__0__Slow.cpp
+g++   -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtop__pch.h.slow -c -o Vtop___024root__DepSet_heccd7ead__0__Slow.o Vtop___024root__DepSet_heccd7ead__0__Slow.cpp
+g++   -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtop__pch.h.slow -c -o Vtop___024root__DepSet_heccd7ead__1__Slow.o Vtop___024root__DepSet_heccd7ead__1__Slow.cpp
+g++   -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtop__pch.h.slow -c -o Vtop___024unit__Slow.o Vtop___024unit__Slow.cpp
+g++   -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtop__pch.h.slow -c -o Vtop___024unit__DepSet_hff17caec__0__Slow.o Vtop___024unit__DepSet_hff17caec__0__Slow.cpp
+g++   -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtop__pch.h.slow -c -o Vtop_directory_pkg__Slow.o Vtop_directory_pkg__Slow.cpp
+g++   -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtop__pch.h.slow -c -o Vtop_directory_pkg__DepSet_h3651f260__0__Slow.o Vtop_directory_pkg__DepSet_h3651f260__0__Slow.cpp
+g++   -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtop__pch.h.slow -c -o Vtop_interface_pkg__Slow.o Vtop_interface_pkg__Slow.cpp
+g++   -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtop__pch.h.slow -c -o Vtop_interface_pkg__DepSet_h70f57323__0__Slow.o Vtop_interface_pkg__DepSet_h70f57323__0__Slow.cpp
+g++   -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtop__pch.h.slow -c -o Vtop_cache_pkg__Slow.o Vtop_cache_pkg__Slow.cpp
+g++   -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtop__pch.h.slow -c -o Vtop_cache_pkg__DepSet_h0f65fa16__0__Slow.o Vtop_cache_pkg__DepSet_h0f65fa16__0__Slow.cpp
+g++   -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtop__pch.h.slow -c -o Vtop_coherency_pkg__Slow.o Vtop_coherency_pkg__Slow.cpp
+g++   -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtop__pch.h.slow -c -o Vtop_coherency_pkg__DepSet_he0732243__0__Slow.o Vtop_coherency_pkg__DepSet_he0732243__0__Slow.cpp
+g++   -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtop__pch.h.slow -c -o Vtop_core_pkg__Slow.o Vtop_core_pkg__Slow.cpp
+g++   -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtop__pch.h.slow -c -o Vtop_core_pkg__DepSet_h84f5997b__0__Slow.o Vtop_core_pkg__DepSet_h84f5997b__0__Slow.cpp
+g++   -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -include Vtop__pch.h.slow -c -o Vtop__Syms.o Vtop__Syms.cpp
+echo "" > Vtop__ALL.verilator_deplist.tmp
+g++    verilator.o verilated.o verilated_dpi.o verilated_vpi.o verilated_threads.o Vtop__ALL.a   -Wl,-rpath,/home/geeth/miniconda3/lib/python3.13/site-packages/cocotb/libs -L/home/geeth/miniconda3/lib/python3.13/site-packages/cocotb/libs -lcocotbvpi_verilator  -pthread -lpthread -latomic   -o Vtop
+rm Vtop__ALL.verilator_deplist.tmp
+make[2]: Leaving directory '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/simulation/sim_build'
+rm -f results.xml
+COCOTB_TEST_MODULES=simulation COCOTB_TESTCASE= COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=simulation_top TOPLEVEL_LANG=verilog \
+         sim_build/Vtop    release 
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.13.0rc1 interpreter at /home/geeth/miniconda3/bin/python3.13
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Verilator version 5.036 2025-04-27
+     0.00ns INFO     cocotb                             Seeding Python random module with 1787916840
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from /home/geeth/miniconda3/lib/python3.13/site-packages/cocotb
+     0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running simulation.run_simulation (1/1)
+Commands:
+  load CLIENT HEX_ADDRESS
+  store CLIENT HEX_ADDRESS HEX_DATA
+  amo_add CLIENT HEX_ADDRESS HEX_DATA
+  amo_add_uc CLIENT HEX_ADDRESS HEX_DATA
+  use '&' between two requests to launch them in the same cycle
+  quit
+mem> 
+CPURequest(client=0, id=0, op=1, address=0x500, write_data=0x10)
+Path:
+  cycle    0: waiting
+  cycle    1: cache.p0.s1 request [line=I]
+  cycle    2: cache.p0.s2 lookup [line=I]
+  cycle    3: cache.p0.s3 hit/miss [line=I]
+  cycle    4: waiting
+  cycle    5: cache.p1B MSHR drain
+  cycle    7: directory.p0.s1 lookup [hit=0, snoop=0]
+  cycle    8: directory.p0.s2 direct grant
+  cycle    9: cache.p4 coherence response
+  cycle   10: waiting
+  cycle   11: cache.p1B MSHR drain
+  cycle   13: waiting
+  cycle  216: cache.p2.s1 memory response
+  cycle  217: cache.p2.s2 refill
+  cycle  219: cache.p6 CPU response
+Latency: 219 cycles
+CPUResponse(id=0, read_data=0x14, atomic_success=True)
+
+CPURequest(client=1, id=1, op=0, address=0x500, write_data=0x0)
+Path:
+  cycle    0: waiting
+  cycle    1: cache.p0.s1 request [line=I]
+  cycle    2: cache.p0.s2 lookup [line=I]
+  cycle    3: cache.p0.s3 hit/miss [line=I]
+  cycle    4: waiting
+  cycle    5: cache.p1B MSHR drain
+  cycle    7: directory.p0.s1 lookup [hit=1, snoop=1]
+  cycle    8: directory.p0.s3 snoop
+  cycle    9: directory.p0.s4 wait ack
+  cycle   13: directory.p0.s5 snoop grant
+  cycle   14: cache.p4 coherence response
+  cycle   15: waiting
+  cycle   19: cache.p6 CPU response
+Latency: 19 cycles
+CPUResponse(id=1, read_data=0x10, atomic_success=True)
+
+CPURequest(client=1, id=2, op=1, address=0x500, write_data=0x20)
+Path:
+  cycle    0: waiting
+  cycle    1: cache.p0.s1 request [line=S]
+  cycle    2: cache.p0.s2 lookup [line=S]
+  cycle    3: cache.p0.s3 hit/miss [line=S]
+  cycle    4: waiting
+  cycle    5: cache.p1B MSHR drain
+  cycle    7: directory.p0.s1 lookup [hit=1, snoop=1]
+  cycle    8: directory.p0.s3 snoop
+  cycle    9: directory.p0.s4 wait ack
+  cycle   13: directory.p0.s5 snoop grant
+  cycle   14: cache.p4 coherence response
+  cycle   15: cache.p6 CPU response
+Latency: 15 cycles
+CPUResponse(id=2, read_data=0x10, atomic_success=True)
+
+CPURequest(client=0, id=3, op=0, address=0x500, write_data=0x0)
+Path:
+  cycle    0: waiting
+  cycle    1: cache.p0.s1 request [line=I]
+  cycle    2: cache.p0.s2 lookup [line=I]
+  cycle    3: cache.p0.s3 hit/miss [line=I]
+  cycle    4: waiting
+  cycle    5: cache.p1B MSHR drain
+  cycle    7: directory.p0.s1 lookup [hit=1, snoop=1]
+  cycle    8: directory.p0.s3 snoop
+  cycle    9: directory.p0.s4 wait ack
+  cycle   13: directory.p0.s5 snoop grant
+  cycle   14: cache.p4 coherence response
+  cycle   15: waiting
+  cycle   19: cache.p6 CPU response
+Latency: 19 cycles
+CPUResponse(id=3, read_data=0x20, atomic_success=True)
+
+CPURequest(client=1, id=4, op=0, address=0x500, write_data=0x0)
+Path:
+  cycle    0: waiting
+  cycle    1: cache.p0.s1 request [line=S]
+  cycle    2: cache.p0.s2 lookup [line=S]
+  cycle    3: cache.p0.s3 hit/miss [line=S]
+  cycle    4: cache.p6 CPU response
+Latency: 4 cycles
+CPUResponse(id=4, read_data=0x20, atomic_success=True)
+mem>   2880.00ns INFO     cocotb.regression                  simulation.run_simulation passed
+  2880.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** simulation.run_simulation      PASS        2880.00           0.02     132818.70  **
+                                                        **************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0               2880.00           0.02     131287.11  **
+                                                        **************************************************************************************
+- :0: Verilog $finish
+make[1]: Leaving directory '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/simulation'

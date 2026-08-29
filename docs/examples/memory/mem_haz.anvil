@@ -1,0 +1,63 @@
+/*
+ * similar to the .sv implementation
+ *
+ * HAZARD: 
+ * in the mem.anvil we said (addr_t@res) - "addr_t valid until res"
+ * but here we say (addr_t@#1) - "addr_t valid until next cycle"
+ *
+ * value lifetime/loan time violation 
+ * specifically, a use after lifetime.
+ * loan time hazard - consumer uses borrowed
+ *       payload after the delayed lifetime
+ * valid value use hazard - addr is used when
+ *       it no longer guaranteed to valid
+ *
+ * <<<
+ * r_req_addr changes before 
+ * the response is produced
+ * in WAIT or RESP state
+ * which is a HAZARD so you
+ * can get wrong data
+ */
+
+
+import "random.anvil"
+
+type addr_t = logic[8];
+type data_t = logic[8];
+
+chan mem_haz_ch {
+    left  req: (addr_t@#1)  @dyn-@dyn,
+    right res: (data_t@#1)  @dyn-@dyn
+}
+
+proc mem_haz(ep: left mem_haz_ch) {
+    reg mem : logic[256][8];
+    chan random_le -- random_re : pulse_ch;
+    spawn random(random_le);
+
+    reg rd_data : data_t;
+    reg initialized : logic;
+
+    loop {
+        if (*initialized == 1'b0) {
+            generate (i : 0, 255, 1) {
+                set mem[i] := i
+            };
+            set initialized := 1'b1 >> cycle 1
+        } else {
+            let addr = recv ep.req >>
+            let mem_ready = recv random_re.pulse >>
+
+            if (mem_ready == 1'b0) {
+                cycle 1
+            } else {
+                /*
+                 * HAZARD: addr life was guaranteed only req+1. 
+                 */
+                set rd_data := <(*mem[addr])::data_t> >>
+                send ep.res(*rd_data) >> cycle 1
+            }
+        }
+    }
+}

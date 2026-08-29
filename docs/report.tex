@@ -1,0 +1,641 @@
+\documentclass[10pt,conference,a4paper]{IEEEtran}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{cleveref}
+\usepackage{titlesec}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\renewcommand{\thesection}{\Alph{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+
+% ---- Tight, consistent spacing ----
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{1em}
+\setlength{\textfloatsep}{4pt plus 1pt minus 1pt}
+\setlength{\floatsep}{4pt plus 1pt minus 1pt}
+\setlength{\intextsep}{4pt plus 1pt minus 1pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{0pt}
+
+\titlespacing*{\section}{0pt}{4pt}{2pt}
+\titlespacing*{\subsection}{0pt}{3pt}{1pt}
+\makeatletter
+\setlength{\@dblfptop}{0pt}
+\makeatother
+
+\definecolor{codebg}{gray}{0.97}
+\definecolor{codekw}{RGB}{0,90,150}
+
+\lstdefinestyle{base}{
+    basicstyle=\ttfamily\scriptsize,
+    keywordstyle=\color{codekw}\bfseries,
+    commentstyle=\itshape\color{gray},
+    columns=fullflexible,
+    keepspaces=true,
+    breaklines=true,
+    breakatwhitespace=true,
+    backgroundcolor=\color{codebg},
+    frame=single,
+    framerule=0.3pt,
+    rulecolor=\color{gray!40},
+    framesep=2pt,
+    xleftmargin=0.5em,
+    xrightmargin=0.5em,
+    aboveskip=3pt,
+    belowskip=3pt,
+    showstringspaces=false,
+    numbers=none
+}
+
+\lstset{style=base,language=Verilog}
+
+\title{A Two-Client Coherence Controller in Anvil}
+
+\author{
+\IEEEauthorblockN{Geeth Sathsara Wijesekara}
+}
+
+\begin{document}
+
+\maketitle
+
+\section{Architecture and Design Choices}
+
+\subsection{Architecture}
+
+The design is a synchronous two-client coherent memory subsystem with two private write-back caches and a centralized directory. It uses MESI with explicit request, grant, snoop, acknowledgement, memory, and cache-to-cache data channels. Different cache lines may proceed concurrently, while same-line transactions are conservatively serialized to simplify correctness reasoning.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.55\columnwidth]{arch.png}
+    \caption{Two-client coherent memory subsystem.}
+    \label{fig:architecture}
+\end{figure}
+
+Normal cacheable requests use a pipelined directory path. Uncacheable accesses and unaligned atomic operations use a separate blocking bus-lock path. Cache-line data does not normally pass through the directory: refills and writebacks communicate directly with memory, while cache-to-cache forwarding uses a direct datapath.
+
+Each private cache is non-blocking and uses MSHRs for outstanding misses. The caches are physically indexed and physically tagged, single-banked, and use RRPV replacement. Virtual memory, a shared LLC, multi-level caching, and banked cache access are outside the scope of this implementation.
+
+The coherence state machine and interface definitions are provided with the RTL implementation~\cite{coherency_pkg,interface_pkg}. MESI is sufficient for the correctness goals here; richer protocols such as MOESDIF mainly add performance-oriented states such as Owned and Forward~\cite{amd_apm_vol2}.
+
+\subsection{Example: False Sharing}
+
+The interactive simulator and its reproduction instructions are provided with the simulation environment~\cite{sim_readme}. The following trace shows two clients repeatedly writing different 64-bit words in the same 64-byte cache line.
+
+\begin{lstlisting}[language={}]
+mem> store 0 0x900 0x11; store 1 0x908 0x22;
+     store 0 0x900 0x33; store 1 0x908 0x44;
+     load 0 0x900; load 0 0x908;
+\end{lstlisting}
+
+The first transaction misses and fetches the line from memory:
+
+\begin{lstlisting}[language={}]
+CPURequest(client=0, address=0x900)   Latency: 219 cycles
+\end{lstlisting}
+
+The second client then writes another word in the same line:
+
+\begin{lstlisting}[language={}]
+CPURequest(client=1, address=0x908)   Latency: 19 cycles
+\end{lstlisting}
+
+The next request triggers an ownership transfer:
+
+\begin{lstlisting}[language={}]
+CPURequest(client=0, address=0x900)
+cycle   1: cache.p0.s1 request [line=I]
+cycle   3: cache.p0.s3 hit/miss [line=I]
+cycle   7: directory.p0.s1 lookup [hit=1, snoop=1]
+cycle   8: directory.p1.s1 snoop
+cycle   9: directory.p1.s2 wait ack
+cycle  13: directory.p1.s3 grant
+cycle  14: cache.p4 coherence response
+cycle  19: cache.p6 CPU response         Latency: 19 cycles
+\end{lstlisting}
+
+Writing the other word transfers ownership back:
+
+\begin{lstlisting}[language={}]
+CPURequest(client=1, address=0x908)
+cycle   3: cache.p0.s3 hit/miss [line=I]
+cycle   7: directory.p0.s1 lookup [hit=1, snoop=1]
+cycle   8: directory.p1.s1 snoop
+cycle   9: directory.p1.s2 wait ack
+cycle  13: directory.p1.s3 grant
+cycle  19: cache.p6 CPU response          Latency: 19 cycles
+\end{lstlisting}
+
+After this, client 0 owns the line again:
+
+\begin{lstlisting}[language={}]
+CPURequest(client=0, address=0x908)   Latency: 4 cycles
+\end{lstlisting}
+
+This is \emph{false sharing}. The clients modify independent words, but because coherence is tracked at line granularity, the complete 64-byte line repeatedly changes ownership. This creates unnecessary snoops, invalidations, and ownership transfers, and can substantially reduce performance in highly parallel and HPC workloads.
+
+A simple software fix is to place independently modified values on separate cache lines:
+
+\begin{lstlisting}[language=C]
+#include <stdint.h>
+
+typedef struct {
+    _Alignas(64) uint64_t value;
+    uint8_t padding[64 - sizeof(uint64_t)];
+} counter_t;
+
+counter_t counters[2];
+
+void thread_0(void) { counters[0].value++; }
+void thread_1(void) { counters[1].value++; }
+\end{lstlisting}
+
+
+
+\newpage
+
+
+
+
+
+
+
+\section{Functional Verification}
+
+The RTL behavior is checked against its specification using a conventional UVM transaction level modeling environment. Directed and constrained random sequences provide both targeted tests and probabilistic exploration of the design behavior~\cite{uvm_seq}. Functional coverage is collected separately~\cite{uvm_cov}.
+
+A representative test run is shown below. Complete UVM reports are retained with the verification results~\cite{uvm_reports}.
+
+\begin{lstlisting}[language={}]
+UVM TEST REPORT
+===============
+
+Test          : uvm_test_top
+Sequence      : cache_seq
+Result        : PASS
+UVM errors    : 0
+UVM fatals    : 0
+Generated     : 7570
+Accepted      : 7570
+Responses     : 7570
+Request cov   : 86.02%
+Response cov  : 67.63%
+\end{lstlisting}
+
+This section is intentionally brief to focus on the next sections. The corresponding test sequences and coverage model are available in~\cite{uvm_seq,uvm_cov}.
+
+
+
+
+
+
+
+
+
+
+\section{Anvil Port}
+
+The Anvil implementation is contained in~\cite{anvil_rtl}.
+It is transaction-level equivalent to the cacheable subset of 
+the SystemVerilog implementation, but it does not currently support atomics or
+uncacheable operations. Unsupported requests are rejected by the simulation adapter. 
+The Anvil design can therefore use the same interactive simulator and UVM environment 
+as the SystemVerilog implementation, although cycle-level and performance equivalence
+are not claimed.
+
+The Anvil protocol uses explicit request, grant, invalidation, and
+acknowledgement messages. Requests are \texttt{coh\_get\_s},
+\texttt{coh\_get\_m}, and \texttt{coh\_writeback}; the directory returns
+\texttt{grant\_s}, \texttt{grant\_e}, \texttt{grant\_m}, or
+\texttt{grant\_writeback\_done}. A conflicting request uses
+\texttt{snoop\_invalidate} or \texttt{snoop\_downgrade}, with a corresponding
+\texttt{ack\_invalidate}, \texttt{ack\_downgrade}, or \texttt{ack\_not\_present}.
+The cache enters the explicit \texttt{IS} or \texttt{IM} transient state before
+issuing a GETS or GETM request and remains there while it waits across cycles
+for the matching grant. The grant installs the resulting stable state.
+
+The interactive simulation is described in~\cite{sim_readme}.
+
+\begin{lstlisting}[language={}]
+UVM TEST REPORT
+===============
+
+Test          : uvm_test_top
+Sequence      : cache_seq
+Result        : PASS
+UVM errors    : 0
+UVM fatals    : 0
+Generated     : 7570
+Accepted      : 7570
+Responses     : 7570
+Rejected      : 19
+Request cov   : 86.02%
+Response cov  : 85.27%
+\end{lstlisting}
+
+The 19 rejected requests correspond to operations outside the currently supported Anvil subset.
+
+
+\subsection{Synchronization and Channel Modelling}
+
+The cache and directory are concurrent processes that communicate through channels. 
+This follows the same general transition system view used in model checking, 
+where concurrently executing components interact through explicitly defined 
+transitions and synchronization points~\cite{model_checking}. 
+In Anvil, the synchronization structure is represented directly in the channel type 
+rather than being reconstructed manually from individual ready/valid signals.
+
+\noindent\begin{minipage}{\columnwidth}
+For example, the cache -- directory interface is declared as:
+
+\begin{lstlisting}[language={}]
+chan cache_directory_ch {
+    left  req       : (coh_req@#1)   @dyn-@dyn,
+    right rsp       : (coh_rsp@#1)   @dyn-@dyn,
+    right snoop     : (snoop_req@#1) @dyn-@dyn,
+    left  snoop_rsp : (snoop_rsp@#1) @dyn-@dyn
+}
+\end{lstlisting}
+\end{minipage}
+
+The \texttt{@dyn-@dyn} annotation gives the channel
+dynamic synchronization at both endpoints, while \texttt{@\#1} 
+specifies the lifetime of the transferred payload. 
+
+Conceptually, the four channel directions correspond to the following SystemVerilog handshakes:
+
+\begin{lstlisting}[language={}]
+req:
+    i_cache_req_VALID && o_cache_req_READY
+    input -> p0_s1
+
+rsp:
+    o_cache_rsp_VALID && i_cache_rsp_READY
+    (p0_s2 | p0_s5) -> output
+
+snoop:
+    o_cache_snp_VALID && i_cache_snp_READY
+    p0_s3 -> output
+
+snoop_rsp:
+    i_cache_ack_VALID && o_cache_ack_READY
+    input -> p0_s4
+\end{lstlisting}
+
+
+The SystemVerilog implementation expresses the same synchronization more mechanically. 
+For each elastic pipeline stage, the backward READY propagation and forward VALID/payload 
+transfers are written explicitly. For example,
+
+\begin{lstlisting}[language=Verilog]
+assign p0_sN-1_READY = !p0_sN-1_VALID || p0_sN_READY;
+
+always_ff @(posedge i_clk) begin
+    if (!i_rst_n) begin
+        p0_sN_VALID <= 1'b0;
+    end else if (p0_sN_READY) begin
+        p0_sN_VALID <= upstream_VALID;
+        if (upstream_VALID)
+            p0_sN_payload <= upstream_payload;
+    end
+end
+\end{lstlisting}
+
+Thus, Anvil moves part of the synchronization and timing structure from explicit RTL control 
+logic into the language level channel abstraction. This substantially reduces hand written 
+handshake logic and makes communication structure more explicit. The formal-verification 
+section discusses separately which correctness properties are captured by Anvil's language 
+and type system and what does not. That discussion is not repeated here.
+
+
+
+
+
+
+
+\section{Model Checking}
+For complete formal verification details, read this document~\cite{full_formal}.
+Formal proof results, simulation results for deliberately broken designs, 
+and reproduction information are collected in ~\cite{formal_reports,sim_reports}.
+Property-specific cone-of-influence reductions and abstractions are implemented in
+the property-specific files under \texttt{env/} and \texttt{env\_anvil/}.
+Environmental assumptions and formal harnesses are kept alongside those reduced
+models. Assertions and cover properties are under \texttt{properties/}. The
+exact filenames for each property are listed in the formal README.
+For complete reproduction details, see this README~\cite{formal_readme}.
+
+
+\newpage
+
+
+\subsection{Safety Specification and Fault Experiments}
+
+Four representative safety properties from~\cite{full_formal} are summarized
+below.
+
+1. Property 3: Directory exclusive owner invariant
+\[
+G\left(\bigwedge_e \neg(owner_e \land sharers_e)\right).
+\]
+where \(e\) ranges over all directory entries. A valid directory entry cannot
+simultaneously name an exclusive owner and one or more sharers.
+
+
+2. Property 5b
+\[
+G\bigl(write\_commit \Rightarrow
+      (line\_state=M \lor line\_state=E)\bigr).
+\]
+Only the Modified and Exclusive states grant write permission.
+
+
+3. Property 5a
+\[
+\begin{aligned}
+G\bigl((valid \land \neg ready)
+&\Rightarrow X(valid \\
+&\land payload_{next}=payload)\bigr).
+\end{aligned}
+\]
+A stalled ready/valid channel retains its valid bit and complete payload.
+
+
+4. Property 7
+\[
+\begin{aligned}
+G\bigl((read\_complete \land latest\_write\_valid)
+&\Rightarrow read\_data \\
+&= latest\_write\bigr).
+\end{aligned}
+\]
+Once an observed line has been written, a completed read of that line returns
+the latest coherent value.
+
+These four cover the following aspects of the coherency controller:
+directory ownership state, local cache permission, handshake synchronization,
+behavior, and end-to-end data. Transaction-level ACK/grant ordering is checked
+separately by Property 4.
+
+These properties are safety properties / invariants: any violating trace has a
+finite bad prefix after which the violation cannot be repaired. 
+
+For a safety property \(P_{\mathrm{safe}}\),
+\[
+TS \models P_{\mathrm{safe}}
+\iff
+\mathrm{Traces}_{\mathrm{fin}}(TS) \cap
+\mathrm{BadPref}(P_{\mathrm{safe}}) = \varnothing.
+\]
+
+These safety properties can be checked efficiently with bounded model checking
+(BMC).
+
+\begin{table*}[!t]
+\caption{Summarized results: fault-injection experiments for all checked properties}
+\label{tab:property-summary}
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.09\textwidth}Y Y Y Y Y@{}}
+\toprule
+\textbf{Property} & \textbf{Fault 1} & \textbf{Fault 2} &
+\textbf{Fault 3} & \textbf{Detects} & \textbf{Anvil compiler} \\
+\midrule
+1: mutual exclusion & Allows both request ports to handshake (failed, depth
+8). & Not used. & Not used. & Double admission and response loss. & Rejects fault 1 \\
+\addlinespace
+2: same-line reservation & Admits a request for an occupied line (failed,
+depth 8). & Not used. & Not used. & Same-line races and stale permissions. & Does not reject \\
+\addlinespace
+3: exclusive owner & Leaves sharers set on exclusive grant (failed, depth
+16). & Re-adds requester as a sharer (failed, depth 16). & Writes the sharer
+record twice (compiler rejected). & Owner/sharer conflicts and stale copies.
+& Rejects fault 3 \\
+\addlinespace
+4: matching ACK & Drops ACK identity checks (failed, depth 8). & Grants before
+ACK in Anvil (failed, depth 12). & Not used. & Wrong ACK completes a transaction.
+& Does not reject \\
+\addlinespace
+5a: interface stability & Changes payload while stalled (failed, depth 8).
+& Drops \texttt{VALID} while stalled (failed, depth 8). & Writes a borrowed
+response register (compiler rejected). & Backpressure corruption and dropped
+transactions. & Rejects fault 3 \\
+\addlinespace
+5b: writable state & Removes the E/M write-permission gate (failed, depth 24).
+& Commits a write in Shared state (failed, depth 24). & Bypasses the permission
+path (compiler rejected). & Illegal writes, missed invalidations, divergent
+copies. & Rejects fault 3 \\
+\addlinespace
+6: transient state & Changes a held snoop ID (failed, depth 8). & Changes the
+held Anvil ID (failed, depth 16). & Not used. & Wrong response correlation and routing.
+& Does not reject \\
+\addlinespace
+7: latest coherent read & Flips a forwarded-data bit (failed, depth 8).
+& Returns the previous write value (failed, depth 8). & Allows unordered
+same-cycle read/write service (compiler rejected). & Stale or corrupted reads.
+& Rejects fault 3 \\
+\addlinespace
+8: arbitration fairness & Replaces round-robin with bias (failed, depth 80).
+& Uses fixed priority in Anvil (failed, bound 8). & Not used. & Client starvation.
+& Does not reject \\
+\addlinespace
+9: request-type fairness & Lets cacheable traffic bypass a pending lock
+(failed, bound 14). & Not used. & Not used. & Bus-lock starvation. & Not applicable \\
+\addlinespace
+10: request progress & Suppresses directory response \texttt{VALID}
+(failed, bound 6). & Suppresses Anvil GETS/GETM response (failed, bound 8).
+& Not used. & Lost responses and stalled transactions. & Does not reject \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Can Anvil Type and Borrow Checking Detect These Faults?}
+Not in general. These properties describe protocol semantics, which are outside
+the scope of Anvil's type and borrow rules. The relevant question is whether a
+particular faulty implementation also violates a language-level ownership or
+timing rule. When it does, the compiler rejects the program; otherwise formal
+checking is required, as summarized in Table~\ref{tab:property-summary}.
+
+
+
+
+
+
+
+
+\subsection{Performance Considerations}
+
+The control paths are intentionally conservative and use explicit handshakes and backpressure throughout the SV design. This simplifies reasoning and verification, but it may introduce unnecessary synchronization and long combinational READY paths. If the design were taken through synthesis, static timing analysis, and performance optimization, some of these handshakes could be simplified or retimed once their safety has been formally established.
+The current channels between the cache, directory, and top-level components behave as cap(0) channels, i.e., synchronization occurs directly through the handshake, with no intermediate storage. For long interconnects, these combinational paths should be broken by inserting cap(1) or cap(2) elastic buffers. A common implementation is a skid buffer, which temporarily captures a transaction while backpressure propagates upstream and therefore breaks the long combinational READY chain.
+When two communicating processes have substantially different production and consumption rates, a deeper finite capacity channel can absorb temporary or bursty rate mismatch. A FIFO with capacity greater than zero is therefore commonly used in decoupled interfaces such as AXI.
+These transformations change the channel capacity and timing but not its logical transaction semantics. Consequently, most of the safety and transaction-level properties remain applicable, although properties that depend on exact cycle relationships may require corresponding timing adjustments.
+
+
+\section{Anvil}
+
+Anvil provides a source-level timing model as described in
+\cite{anvil_paper}. This allows many timing errors to be identified well before
+the formal-verification stage and at much lower computational cost. Proving the
+same properties formally in a large RTL design can require careful
+cone-of-influence reduction, abstraction design, and significant memory,
+especially when the problem becomes a liveness or fairness property. Early
+timing checking can also avoid unnecessarily conservative synchronization or
+buffering decisions and the associated performance cost.
+
+The channel--process--thread model is also elegant and maps naturally to
+hardware structures such as queues, decoupled pipelines, and interconnect
+transactions. However, expecting the type system to detect arbitrary
+high-level protocol violations is unrealistic. Coherence policy, returned-data
+correctness, fairness, and similar semantic properties still require explicit
+verification.
+
+\subsection{Limitations}
+
+The current toolchain is not seamless when integrating Anvil with an existing
+SystemVerilog design. The generated ready/valid handshakes must first be
+understood from the channel declaration and then connected using an adapter
+around the generated RTL. This is workable, but moves part of the interface
+design outside the Anvil program. Compiler diagnostics could also be more
+verbose when a timing or borrow error occurs.
+
+Several fundamental hardware constructs are currently missing or fixed:
+tri-state values, level-sensitive latches, and explicit positive- or
+negative-edge clocking. These can be implemented using SystemVerilog wrappers,
+but then that logic lies outside Anvil's source-level checks.
+
+The compiler also appears to infer clock and reset behavior automatically.
+Sequential state is generated using a positive-edge clock and an active-low
+asynchronous reset. A fixed asynchronous reset is undesirable for some storage
+structures because SRAMs and technology macros often require different reset
+semantics; forcing reset behavior onto inferred storage may also prevent the
+desired memory inference and instead produce flip-flop-based logic.
+
+\subsection{Possible Improvements}
+
+A useful extension would be to make the clocking event explicit at the process
+or channel boundary. Two processes currently communicate using a channel such
+as:
+
+\begin{lstlisting}[language={}]
+chan cache_directory_ch {
+    left  from_top : (req@#1) @dyn-@dyn,
+    right to_inner : (rsp@#1) @#1-@dyn
+}
+\end{lstlisting}
+
+Conceptually, this could be extended with an explicit synchronization event:
+
+\begin{lstlisting}[language={}]
+type clk_edge_t = logic[1];
+
+chan cache_directory_ch(sync_event: clk_edge_t) {
+    left  from_top : (req@#1) @dyn-@dyn,
+    right to_inner : (rsp@#1) @#1-@dyn
+}
+\end{lstlisting}
+
+The compiler currently effectively chooses the positive clock edge
+automatically. Making the event explicit would allow positive-edge,
+negative-edge, and different clock-domain processes to be represented directly.
+A single process could still belong to one event domain; behavior on both edges
+could be expressed using separate communicating processes.
+
+The main cost is increased event-graph complexity. Clock events and
+cross-domain relationships would become part of the timing graph, so compiler
+passes would be needed to simplify the graph where possible.
+
+Synchronous reset is comparatively straightforward: reset or enable can be
+made an explicit process input instead of being inferred. Asynchronous reset is
+more difficult because it is not synchronized to the normal process event and
+therefore requires explicit language and lowering support.
+
+
+\begin{thebibliography}{10}
+\raggedright
+
+\bibitem{amd_apm_vol2}
+AMD,
+\emph{AMD64 Architecture Programmer's Manual, Volume 2: System Programming},
+Publication 24593.
+
+\bibitem{model_checking}
+C. Baier and J.-P. Katoen,
+\emph{Principles of Model Checking}.
+MIT Press, 2008.
+
+\bibitem{anvil_paper}
+J. Z. Yu, A. R. Jha, U. Mathur, T. E. Carlson, and P. Saxena,
+\emph{Anvil: A General-Purpose Timing-Safe Hardware Description Language},
+arXiv:2503.19447, 2025.
+\url{https://arxiv.org/abs/2503.19447}.
+
+\bibitem{coherency_pkg}
+Coherence protocol definitions and state transitions:
+\texttt{rtl/coherency/coherency\_pkg.sv}.
+
+\bibitem{interface_pkg}
+Memory-subsystem interface definitions:
+\texttt{rtl/common/interface\_pkg.sv}.
+
+\bibitem{full_formal}
+Formal-verification full report:
+\texttt{docs/property.pdf}.
+
+\bibitem{sim_readme}
+Interactive simulator and reproduction instructions:
+\texttt{verification/simulation/README.md}.
+
+\bibitem{uvm_seq}
+Directed and constrained-random UVM sequences:
+\url{verification/uvm/cache_subsytem/sequences/cache_seq.sv}.
+
+\bibitem{uvm_cov}
+UVM functional coverage model:
+\url{verification/uvm/cache_subsytem/coverage/cache_cov.sv}.
+
+\bibitem{sim_reports}
+Simulation reports:
+\texttt{verification/simulation/reports/}.
+
+\bibitem{uvm_reports}
+UVM reports:
+\url{verification/uvm/cache_subsytem/reports/}.
+
+\bibitem{formal_reports}
+Formal-verification reports:
+\url{verification/formal/cache/reports/}.
+
+\bibitem{formal_workspace}
+Formal-verification workspace:
+\url{verification/formal/cache/}.
+
+\bibitem{formal_readme}
+Formal-verification README:
+\url{verification/formal/cache/README.md}.
+
+
+\bibitem{anvil_rtl}
+Anvil RTL implementation:
+\texttt{rtl\_anvil/}.
+
+\bibitem{anvil_examples}
+Anvil example designs:
+\texttt{/anvil/complier/anvil/examples/}.
+
+\bibitem{anvil_cache_example}
+Anvil cache example:
+\url{/anvil/complier/anvil/examples/cache.anvil}.
+
+
+\end{thebibliography}
+
+\end{document}

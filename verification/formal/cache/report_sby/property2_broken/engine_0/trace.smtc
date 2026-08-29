@@ -1,0 +1,17 @@
+initial
+assume (= [$auto$async2sync.cc:107:execute$98] false)
+assume (= [$auto$async2sync.cc:116:execute$102] true)
+assume (= (select [dut.r_scoreboard] true) #b01111111111111111111111111111111111111111111111111111111111111111111111111)
+assume (= (select [dut.r_scoreboard] false) #b01111111111111111111111111111111111111111111111111111111111111111111111111)
+
+state 0
+assume (= [f_req_valid_0] true)
+assume (= [f_req_valid_1] true)
+assume (= [i_clk] false)
+assume (= [i_rst_n] true)
+
+state 1
+assume (= [f_req_valid_0] false)
+assume (= [f_req_valid_1] false)
+assume (= [i_clk] false)
+assume (= [i_rst_n] false)

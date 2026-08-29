@@ -1,0 +1,24 @@
+initial
+assume (= [$auto$async2sync.cc:107:execute$18] false)
+assume (= [$auto$async2sync.cc:116:execute$22] true)
+assume (= [$auto$async2sync.cc:116:execute$28] true)
+
+state 0
+assume (= [f_rsp] #b00000000000000000000000000000000000000000000000000000000000000000000000000000)
+assume (= [f_rsp_ready] false)
+assume (= [f_rsp_valid] true)
+assume (= [f_snp] #b0000000000000000000000000000000000000000000000000000000000000000000000000000)
+assume (= [f_snp_ready] false)
+assume (= [f_snp_valid] true)
+assume (= [i_clk] false)
+assume (= [i_rst_n] true)
+
+state 1
+assume (= [f_rsp] #b00000000000000000000000000000000000000000000000000000000000000000000000000000)
+assume (= [f_rsp_ready] false)
+assume (= [f_rsp_valid] false)
+assume (= [f_snp] #b0000000000000000000000000000000000000000000000000000000000000000000000000000)
+assume (= [f_snp_ready] false)
+assume (= [f_snp_valid] false)
+assume (= [i_clk] false)
+assume (= [i_rst_n] false)

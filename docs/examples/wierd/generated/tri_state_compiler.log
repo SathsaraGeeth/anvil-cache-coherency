@@ -1,0 +1,6 @@
+Compilation failed!
+Syntax error:
+Unknown character: '
+tri_state_attempt.anvil:7:27:
+      7|         set bus_value := 8'bzzzzzzzz >> cycle 1
+       |                           ^

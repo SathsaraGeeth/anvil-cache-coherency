@@ -1,0 +1,314 @@
+Goal: general purpose HDL with static timing safety
+
+Context: Reg->Signal consumer expect signal to be stable
+         but Reg changes too early -> timing hazard
+
+Main abstractions:
+1. processes
+- can contain
+    regs
+    channels
+    sub processes
+    concurrent threads
+- similar to sv modules?
+I. Threads
+    1. loop {
+        ...
+    }
+    - next iteration starts after the body finishes
+    2. recursive {
+        ...
+        cycle 1 >> recurse
+    }
+    - can begin another iteration before the body finishes
+    - can write pipes using these
+II. Terms
+    - computation + completetion time/event
+    - e.g.
+        send ep.m(v)
+        recv ep.m(v)
+        cycle N
+    - >> : wait operator (e.g. t1 >> t2 - a sequential dependency)
+    - ;  : paralle operator (e.g. t1; t2 - parallel execution)
+
+2. channels 
+- only way to communicate between processes
+- bidirectional, stateless, blocking
+- sender--channel--receiver
+- similar to ready&&valid handshaking?
+
+3. events
+- a point in time
+- can be statically determined or dynamic
+
+4. event graph
+- compiler record of events
+
+5. lifetime/contracts 
+- signal must live between start and end event
+- if not compliler reject the bad code
+- timing contracts are defined in the channel defs
+- producer: "I promise this signal is stable until e"
+- consumer: "I want this signal stable until e"
+- complier: checks whether the producer and consumer
+            matche
+- syntax:
+    chan mem_ch {
+        left  rd_req : (logic[8]@#1) @#2-@dyn,
+        left  wr_req : (addr_data_pair@#1),
+        right rd_res : (logic[8]@rd_req)
+                    @#rd_req+1-@#rd_req+1,
+        right wr_res : (logic[1]@#1)
+                    @#wr_req+1-@#wr_req+1
+    }
+    - each message <dir><name>: <type><lifetime> <syncmode>
+
+6. static timing safety checker
+
+
+
+Type system
+1. Lifetime (for signals)
+- during which windowd the signal guarateed to be stable
+- e.g. (logic[8]@#1) - "logic[8] is valid until next cycle"
+- e.g. req: (logic[8]@res) - from req to res
+- can `let sig=` any time between this window
+  called Valid value use
+- lifetime(addr) = [req, req ⊲ ch.res)
+
+3. Loan time (for registers)
+- if some part of design depends on a reg
+  it is called 'loaned' during that period
+- in the loan time the reg should be protected from
+  mutations
+
+4. valid message send
+- is data sending gurateed to remain valid
+  for the required lifetime
+- bad
+    send data
+    data register changes immediately
+    receiver reads later
+- good
+    send data
+    data remains stable
+    until expiry
+
+
+Events:
+- anvil do event based resoning (rather than cycle based)
+- those terms create events  and hence the event graph
+
+Event patterns:
+e ⊲ #2
+event e
+ |
+ |
+ +--- 2 cycles
+ |
+ v
+new event
+
+e.g.
+e1 = request
+e1 ⊲ #2
+cycle:
+10   request
+11
+12   event
+
+Dynamic event patterns:
+request
+   |
+   |
+ cache hit     -> 2 cycles
+ cache miss    -> 100 cycles
+   |
+   v
+response
+req ⊲ ch.res "the first ch.res message after req'
+
+Multiple events:
+{e1 ⊲ #2, e2 ⊲ ch.res} "wait for whichever happens first"
+e1:
+cycle 10
+ |
+ +-- 2 cycles
+ |
+cycle 12
+
+e2:
+cycle 10
+ |
+ +-- response arrives
+ |
+cycle 20
+
+resolves in cycle 12
+
+
+Event Graph:
+- dag (describe one execution interval loops handle by 
+       connecting end-startnext)
+- events are nodes
+- edges are timing relationships
+- static e.g. e2 = e1 + 2 cycles
+e1
+ |
+ | +2 cycles
+ |
+ v
+e2
+- dynamic e.g. recv ch.res
+cache hit:
+req
+ |
+ +2 cycles
+ |
+res
+or 
+cache miss:
+req
+ |
+ +100 cycles
+ |
+res
+req ---> ch.res
+
+
+Algorithms:
+- ea ≤G eb - in event graph G event ea always happens no later than event eb
+- if no direct path it checks the worst case (0 cycle min)
+- lifetime intervals [e1,e5) ⊆G [e0,e10) -> safe or not
+- valid value use: use interval in value lifetime
+                   [e1,e1⊲#1) ⊆G [e1,e1⊲ch1.enc_res)
+- valid reg mutation: mutation interval ∩ loan time = empty
+                    mutation is inside loan->bad
+- valid msg send: sent value lifetime covers contract && two messages do not overlap illegally
+                    send A and send B overlap -> bad
+
+
+
+Implementation:
+- anvilIR (timing graph: event/nodes - point in time, edges - timing relationships)
+Anvil source
+      |
+      v
+Concrete Syntax Tree (CST)
+      |
+      v
+Event Graph IR
+      |
+      +---- type checking
+      |
+      v
+Optimized Event Graph
+      |
+      v
+SystemVerilog RTL
+- Frontend -> AST/CST
+- type checking happen on G
+- optimize unncessary events
+- lowers to sv
+
+
+
+- e.g. AnvilIR
+e1 --#3--> e2 e2 == happens 3 cycles after e1
+
+       #2
+e1 ----------\
+              \
+               e3 == e3 happens after the latest one: max(e1+2, e2+5)
+              /
+e2 ----------/
+       #5
+
+Optimizations:
+1. merge indeitical outbound edge 
+        #5
+       /  \
+      v    v
+     e2    e3
+e2 = e1 + 5 cycles
+e3 = e1 + 5 cycles
+-> e2 and e3 always happen together
+->  (safe time(e2) == time(e3))
+         #5
+          |
+          v
+          e23
+
+2. Remove unbalanced nodes
+       #2
+e1 ----------\
+              \
+               ec
+              /
+e2 ----------/
+       #5
+
+if e1 <=G e2 (i.e.e1 always happens before e2)
+=> e1+2 <= e2+5
+-> The first path is irrelevant. remove it (ec == e2)
+
+3. shifting branch joins
+
+branch
+ |
+wait 3
+ |
+join
+can become
+
+branch
+ |
+join
+ |
+wait 3
+
+safe as join time + 3 is indentical
+
+before:
+      #3
+A ----------\
+             \
+              C
+             /
+B ----------/
+      #3
+after:
+A
+ \
+  C --#3
+ /
+B
+
+4. Removing branch joins
+          A
+         /
+        /
+       er
+        \
+         \
+          B
+both immdeiately return
+er -> A
+er -> B
+then A,B -> ec
+        A
+       / \
+er ---    ec
+       \ /
+        B
+
+if A, B has no delay and no action
+=> A == er
+  and B == er
+=> ec == er
+=> remove the join
+=> er
+
+References:
+- https://docs.anvil.kisp-lab.org/
+- https://arxiv.org/pdf/2503.19447

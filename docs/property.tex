@@ -1,0 +1,1555 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{geometry}
+\geometry{margin=1in}
+\setlength{\emergencystretch}{3em}
+\sloppy
+\allowdisplaybreaks
+
+\lstdefinelanguage{Anvil}{
+  morekeywords={if, else, let, recv, send, ready},
+  sensitive=true,
+  morecomment=[l]{//},
+}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  breakatwhitespace=false,
+  breakautoindent=false,
+  breakindent=0pt,
+  postbreak=\mbox{\textcolor{gray}{\\,}},
+  frame=single,
+  columns=flexible,
+  keepspaces=true,
+  keywordstyle=\color{blue},
+  commentstyle=\color{gray},
+}
+
+\newcommand{\code}[1]{%
+  \ifmmode\mathtt{#1}\else{\small\texttt{#1}}\fi}
+\newcommand{\propertyheading}[1]{\medskip\noindent\textbf{#1}\par\smallskip}
+
+% The article class makes \paragraph a run-in heading.  Formal listings that
+% follow it would then begin beside the heading, splitting their frame.  Make
+% every paragraph heading a standalone block.
+\makeatletter
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+  {1.0ex plus .3ex minus .2ex}%
+  {.45ex}%
+  {\normalfont\normalsize\bfseries}}
+\makeatother
+
+\title{Model Checking}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Model Checking}
+\subsection{Concurrency and Shared Resources: Safety and Fairness}
+\subsubsection{Overview}
+
+The two caches share the directory request pipeline and the bus-lock FSM.
+Sharing permits concurrent clients to use a small amount of control logic, but
+it introduces arbitration, exclusion, and progress obligations.
+
+Properties 1 to 7 are \emph{safety} properties. A violation has a finite bad
+prefix:
+\[
+TS \models P_{\mathrm{safe}}
+\iff
+\mathrm{Traces}_{\mathrm{fin}}(TS) \cap \mathrm{BadPrefix}(P_{\mathrm{safe}}) = \varnothing,
+\]
+i.e., if an infinite execution violates the property, a finite prefix already
+witnesses that violation. Bounded model checking can therefore find a
+counterexample directly. A \code{PASSED\_BOUND} result establishes the stated
+depth only; it is not an unbounded safety proof.
+
+Properties 8 to 10 are \emph{liveness} properties. Their violations may require
+an infinite execution, so this flow uses HWC's temporal IC3/PDR route together
+with explicit environment-progress assumptions.
+
+Properties 1 to 7 are run with both HWC and SymbiYosys. The saved runs agree:
+each correct variant passes the configured BMC depth and each injected variant
+fails. Properties 8 to 10 use temporal operators not supported by the current
+SymbiYosys flow and are HWC-only. HWC reports are under
+\code{verification/formal/cache/reports/}; SymbiYosys work directories are
+under \code{verification/formal/cache/report\_sby/}.
+
+\bigskip
+\noindent A quick notational note used throughout: for cache $i$,
+\[
+\text{accept}_i = \texttt{i\_cache\_req\_VALID}[i] \;\land\; \texttt{o\_cache\_req\_READY}[i].
+\]
+
+\subsubsection{Safety Properties}
+
+\propertyheading{Property 1: At most one cache request is accepted at a time}
+
+We want mutual exclusion:
+\[
+G\big(\neg(\text{accept}_0 \land \text{accept}_1)\big),
+\]
+i.e., only one request enters the critical region at a time.
+
+\paragraph{SVA.}
+\begin{lstlisting}[language=Verilog]
+property muexc_cache_req_accepted;
+    @(posedge f_clk) disable iff (!f_rst_n)
+    always !(accept_0 && accept_1);
+endproperty
+\end{lstlisting}
+
+\paragraph{Breaking the property.} Pass \code{BREAK\_MUEXC\_CACHE\_REQ=1}:
+
+\begin{lstlisting}[language=Verilog]
+for (int i = 0; i < NUM_CACHES; i++) begin
+`ifndef KILL_MUEXC_CACHE_REQ_ACCEPT
+    o_cache_req_READY[i] = p0_s1_READY && !p0_s0_entry_pending[i] &&
+                           (p0_s0_winner == CACHE_ID_W'(i));
+`else
+    o_cache_req_READY[i] = p0_s1_READY && !p0_s0_entry_pending[i];
+`endif
+end
+\end{lstlisting}
+
+\paragraph{Failure modes detected.}
+Because the directory is a shared resource, this class of bug does not corrupt
+directory entries themselves (those remain protected), but responses can be
+lost. If the guards around the directory response ports and other shared
+resources are also removed, unintended requesters may update the directory,
+and clients may receive responses from the wrong port.
+
+\paragraph{Formal reproduction.}
+\begin{lstlisting}[language=bash]
+cd verification/formal/cache
+make muexc FORMAL_TOOL=hwc BREAK_MUEXC_CACHE_REQ=0
+make muexc FORMAL_TOOL=hwc BREAK_MUEXC_CACHE_REQ=1
+make muexc FORMAL_TOOL=yosys BREAK_MUEXC_CACHE_REQ=0
+make muexc FORMAL_TOOL=yosys BREAK_MUEXC_CACHE_REQ=1
+\end{lstlisting}
+
+\paragraph{Simulator reproduction.} Launch two cold stores to different lines
+in the same cycle:
+\begin{lstlisting}[language=bash]
+cd verification/simulation
+make clean
+make BREAK_MUEXC_CACHE_REQ=0
+mem> store 0 0x100 0x11 & store 1 0x200 0x22
+mem> quit
+
+cd verification/simulation
+make clean
+make BREAK_MUEXC_CACHE_REQ=1
+mem> store 0 0x100 0x11 & store 1 0x200 0x22
+mem> quit
+\end{lstlisting}
+
+\paragraph{What went wrong.} The broken trace times out with only one of the
+two responses completed. Client 0 reaches the directory grant path but never
+receives its CPU response.
+
+\paragraph{Formal reports.}
+\begin{itemize}
+  \item Correct RTL: \code{verification/formal/cache/reports/property1\_formal\_correct.log}: \code{PASSED\_BOUND} at BMC depth 8.
+  \item Broken RTL: \code{verification/formal/cache/reports/property1\_formal\_broken.log}: \code{FAILED} at BMC depth 8.
+  \item SymbiYosys: \code{report\_sby/property1\_correct} passes and
+        \code{report\_sby/property1\_broken} fails at the same bound.
+\end{itemize}
+
+\paragraph{Simulator reports.}
+\begin{itemize}
+  \item Correct RTL: \code{verification/simulation/reports/property1\_simulation\_correct.log}
+  \item Broken RTL: \code{verification/simulation/reports/property1\_simulation\_broken.log}
+\end{itemize}
+
+\noindent Flags: \code{BREAK\_MUEXC\_CACHE\_REQ=1}, \code{KILL\_MUEXC\_CACHE\_REQ\_ACCEPT}.
+
+\paragraph{Anvil applicability.}
+The property applies at the directory dequeue boundary, where \code{recv
+cache0.req} and \code{recv cache1.req} enter the shared directory process. It
+does \emph{not} apply to enqueueing into two independent channel FIFOs: both
+FIFOs may legally accept a message in the same cycle while the directory
+subsequently dequeues only one.
+
+The correct Anvil source uses a single mutually exclusive choice:
+
+\begin{lstlisting}[language=Anvil]
+if ready cache0.req {
+    let request = recv cache0.req >>
+    ...
+} else if ready cache1.req {
+    let request = recv cache1.req >>
+    ...
+}
+\end{lstlisting}
+
+The injected fault replaces \code{else if} with an independent \code{if}.
+Anvil rejects it with ``All paths must take at least one cycle to complete'':
+both dynamic synchronizations could otherwise occur without an intervening
+cycle. This catches the implementation through timing safety, but it is
+\emph{not} a general semantic proof of mutual exclusion.
+
+\begin{lstlisting}[language=bash]
+cd verification/formal/cache
+make muexc_anvil
+make muexc_anvil_compiler_fault
+\end{lstlisting}
+
+The formal command checks only RTL generated from the accepted source. The
+fault command checks the invalid source and is expected to terminate at the
+Anvil compiler; no generated-RTL formal result is claimed for that source.
+
+\paragraph{Compiler reports.}
+\begin{itemize}
+  \item \code{verification/formal/cache/reports/property1\_anvil\_compiler\_correct.log}: accepted.
+  \item \code{verification/formal/cache/reports/property1\_anvil\_compiler\_broken.log}: rejected by lifetime/borrow checking.
+\end{itemize}
+
+\paragraph{Formal reports.}
+\code{verification/formal/cache/reports/property1\_anvil\_formal\_correct.log}: \code{PASSED\_BOUND}, depth 8.
+
+\propertyheading{Property 2: No two outstanding CPU transactions reserve the same line}
+
+The scoreboard serializes transactions that address the same cache line. Let
+\[
+\begin{aligned}
+\text{reserve}_i &= \texttt{i\_cpu\_req\_VALID}[i] \land
+\texttt{i\_cpu\_req\_READY}[i] \land \texttt{o\_cpu\_req\_allow}[i],\\
+\text{line}_i &= \mathrm{get\_cache\_line\_addr}(\texttt{i\_cpu\_req}[i].\mathrm{addr}).
+\end{aligned}
+\]
+
+The admission invariant is
+\[
+G\big(\neg\big((\text{reserve}_0 \land \text{reserve}_1) \land (\text{line}_0 = \text{line}_1)\big)\big).
+\]
+
+Together with an empty scoreboard after reset, and rejection of a request
+whose line already exists in a valid slot, this inductively implies that no
+two valid scoreboard entries ever contain the same line.
+
+\paragraph{SVA.}
+\begin{lstlisting}[language=Verilog]
+property unique_outstanding_line_reservation;
+    @(posedge i_clk) disable iff (!i_rst_n)
+    always !(f_reserve_0 && f_reserve_1);
+endproperty
+\end{lstlisting}
+The formal environment fixes both requests to addresses in the same cache line.
+
+\paragraph{Breaking the property.} Pass \code{BREAK\_SCOREBOARD\_SAME\_LINE=1}:
+\begin{lstlisting}[language=Verilog]
+`ifndef KILL_SCOREBOARD_SAME_LINE
+    o_cpu_req_allow[client] = !i_cpu_req_VALID[client] ||
+                              (!w_line_busy[client] && w_slot_found[client]);
+`else
+    o_cpu_req_allow[client] = !i_cpu_req_VALID[client] ||
+                              w_slot_found[client];
+`endif
+\end{lstlisting}
+
+\paragraph{Failure modes detected.}
+Failures in same-line hazard tracking, reservation lookup, free-slot
+arbitration, and admission control. If two same-line transactions enter
+different caches concurrently, both may act on stale permissions or stale
+data, producing redundant misses/snoops, long stalls, conflicting ownership
+transitions, lost updates, or incoherent responses.
+
+\paragraph{Formal reproduction.}
+\begin{lstlisting}[language=bash]
+cd verification/formal/cache
+make scoreboard FORMAL_TOOL=hwc BREAK_SCOREBOARD_SAME_LINE=0
+make scoreboard FORMAL_TOOL=hwc BREAK_SCOREBOARD_SAME_LINE=1
+make scoreboard FORMAL_TOOL=yosys BREAK_SCOREBOARD_SAME_LINE=0
+make scoreboard FORMAL_TOOL=yosys BREAK_SCOREBOARD_SAME_LINE=1
+\end{lstlisting}
+
+\paragraph{Simulator reproduction.} Launch two stores to different words of
+the same 64-byte line in the same cycle:
+\begin{lstlisting}[language=bash]
+cd verification/simulation
+make clean
+make BREAK_SCOREBOARD_SAME_LINE=0
+mem> store 0 0x300 0x11 & store 1 0x308 0x22
+mem> quit
+
+cd verification/simulation
+make clean
+make BREAK_SCOREBOARD_SAME_LINE=1
+mem> store 0 0x300 0x11 & store 1 0x308 0x22
+mem> quit
+\end{lstlisting}
+
+\paragraph{What went wrong.}
+The correct design admits one request and holds the other until the first
+reservation is released. In the broken design, both requests are admitted
+into different scoreboard slots in the same cycle. The trace reports
+\code{directory scoreboard duplicate line reservation} while both
+transactions are outstanding. Their cache and directory work overlaps, and
+one request spends more than two hundred cycles waiting for the conflicting
+snoop sequence to resolve.
+
+\paragraph{Formal reports.}
+\begin{itemize}
+  \item Correct RTL: \code{property2\_formal\_correct.log}: \code{PASSED\_BOUND}, depth 8.
+  \item Broken RTL: \code{property2\_formal\_broken.log}: \code{FAILED}, depth 8.
+  \item SymbiYosys: \code{report\_sby/property2\_correct} passes and
+        \code{report\_sby/property2\_broken} fails at depth 8.
+\end{itemize}
+
+\paragraph{Simulator reports.} \code{property2\_simulation\_correct.log}, \code{property2\_simulation\_broken.log}.
+
+\noindent Flags: \code{BREAK\_SCOREBOARD\_SAME\_LINE=1}, \code{KILL\_SCOREBOARD\_SAME\_LINE}; COI: \code{FORMAL\_SCOREBOARD}, two scoreboard entries.
+
+\paragraph{Anvil applicability.}
+The Anvil top now records one active cache-line address for each client and
+holds a same-line request until the conflicting active transaction completes.
+Different-line requests may be active concurrently. This implements the same
+reservation invariant at the CPU-to-cache dispatch boundary without importing
+the SystemVerilog scoreboard microarchitecture.
+
+The injected source removes only the cache-line comparison. Both sources are
+well typed and timing safe, because Anvil's type system does not assign
+coherence meaning to address equality. Formal checking is therefore required.
+
+\begin{lstlisting}[language=bash]
+cd verification/formal/cache
+make scoreboard_anvil BREAK_SCOREBOARD_SAME_LINE_ANVIL=0
+make scoreboard_anvil BREAK_SCOREBOARD_SAME_LINE_ANVIL=1
+\end{lstlisting}
+
+\begin{itemize}
+  \item Compiler: both \code{property2\_anvil\_compiler\_correct.log} and \code{property2\_anvil\_compiler\_broken.log} are accepted.
+  \item Formal: the correct source is \code{PASSED\_BOUND} and the guard-removed source is \code{FAILED}, depth 16.
+\end{itemize}
+
+\propertyheading{Property 3: Directory exclusive-owner invariant}
+
+For every valid directory entry, an exclusive owner and a set of sharers must
+never exist simultaneously. Let
+\[
+\text{exclusive}_e = \texttt{dir}[e].\mathrm{valid} \land \texttt{dir}[e].\mathrm{owner\_valid},
+\qquad
+\text{shared}_e = \bigvee \texttt{dir}[e].\mathrm{sharers}.
+\]
+The invariant is
+\[
+G\Big(\bigwedge_e \neg(\text{exclusive}_e \land \text{shared}_e)\Big).
+\]
+
+\paragraph{SVA.}
+\begin{lstlisting}[language=Verilog]
+property directory_exclusive_owner_invariant;
+    @(posedge i_clk) disable iff (!i_rst_n)
+    always !f_exclusive_violation;
+endproperty
+\end{lstlisting}
+
+The formal COI checks the invariant inductively: the environment assumes the
+current abstract entry satisfies the invariant, the reduced directory logic
+computes its next owner/sharer state for \code{GETS} or \code{GETM}, and the
+property asserts that the next state also satisfies the invariant. Reset
+supplies the empty base case.
+
+\paragraph{Breaking the property.} Pass \code{BREAK\_EXCLUSIVE\_OWNER=1}:
+\begin{lstlisting}[language=Verilog]
+if (p0_s5_req.msg == GETM) begin
+`ifndef KILL_EXCLUSIVE_OWNER
+    r_dir[update_addr.index].sharers <= '0;
+`endif
+    r_dir[update_addr.index].owner_valid <= 1'b1;
+    r_dir[update_addr.index].owner       <= p0_s5_req.src_id;
+end
+\end{lstlisting}
+The same kill marker guards the sharer clear in the direct-grant path.
+
+\paragraph{Failure modes detected.}
+Incomplete ownership transitions in which an exclusive grant installs an owner
+without removing prior sharers. A stale sharer may keep using a line while
+another cache holds write permission, allowing stale reads, lost updates, or
+two caches acting on incompatible coherence permissions.
+
+\paragraph{Formal reproduction.}
+\begin{lstlisting}[language=bash]
+cd verification/formal/cache
+make exclusive_owner FORMAL_TOOL=hwc BREAK_EXCLUSIVE_OWNER=0
+make exclusive_owner FORMAL_TOOL=hwc BREAK_EXCLUSIVE_OWNER=1
+make exclusive_owner FORMAL_TOOL=yosys BREAK_EXCLUSIVE_OWNER=0
+make exclusive_owner FORMAL_TOOL=yosys BREAK_EXCLUSIVE_OWNER=1
+\end{lstlisting}
+
+\paragraph{Simulator reproduction.} Modify a line, share it with the other
+client, then upgrade the first client back to exclusive ownership:
+\begin{lstlisting}[language=bash]
+cd verification/simulation
+make clean
+make BREAK_EXCLUSIVE_OWNER=0
+mem> store 0 0x0 0x11; load 1 0x0; store 0 0x0 0x22; load 1 0x0
+mem> quit
+
+cd verification/simulation
+make clean
+make BREAK_EXCLUSIVE_OWNER=1
+mem> store 0 0x0 0x11; load 1 0x0; store 0 0x0 0x22; load 1 0x0
+mem> quit
+\end{lstlisting}
+
+\paragraph{What went wrong.}
+The correct trace clears all sharer bits when client 0 receives the \code{GETM}
+grant. In the broken trace, the upgrade response at cycles 14--15 is marked
+\code{directory exclusive-owner violation}. The stale sharer remains recorded
+while client 0 is the exclusive owner, and the marker persists throughout
+client 1's following load. The returned values happen to remain correct in
+this directed trace, but the directory metadata invariant is already
+violated.
+
+\paragraph{Formal reports.}
+\begin{itemize}
+  \item Correct RTL: \code{property3\_formal\_correct.log}: \code{PASSED\_BOUND}, depth 16.
+  \item Broken RTL: \code{property3\_formal\_broken.log}: \code{FAILED}, depth 16.
+  \item SymbiYosys: \code{report\_sby/property3\_correct} passes and
+        \code{report\_sby/property3\_broken} fails at depth 16.
+\end{itemize}
+
+\paragraph{Simulator reports.} \code{property3\_simulation\_correct.log}, \code{property3\_simulation\_broken.log}.
+
+\paragraph{Alternative SystemVerilog fault.}
+The first fault merely omits the sharer clear. A second implementation clears
+the vector and then erroneously restores the requesting client as a sharer in
+the same GETM transition:
+\begin{lstlisting}[language=Verilog]
+`ifdef KILL_EXCLUSIVE_OWNER_RESTORE_SHARERS
+    next_sharers = '0;
+    next_sharers[client] = 1'b1;
+`endif
+\end{lstlisting}
+This is a direct violation, not only a timing error: the next state has
+\code{owner\_valid=1} and a nonempty sharer vector. The correct alternative run
+is \code{PASSED\_BOUND}; the injected run is \code{FAILED}, depth 16. Reports:
+\code{property3\_formal\_alt\_correct.log} and
+\code{property3\_formal\_alt\_broken.log}.
+
+\noindent Flags: \code{BREAK\_EXCLUSIVE\_OWNER=1}, \code{KILL\_EXCLUSIVE\_OWNER}; COI: \code{FORMAL\_EXCLUSIVE\_OWNER}, one abstract directory entry.
+
+\paragraph{Anvil applicability.}
+The Anvil directory now represents both dimensions of the invariant with a
+two-bit \code{sharers} vector plus \code{owner\_valid} and \code{owner}.
+Exclusive grants clear the sharer vector; shared grants clear exclusive
+ownership and record both sharers after a downgrade. A broken source that
+retains sharers during an exclusive grant remains well typed, but formal
+checking fails it.
+
+\begin{lstlisting}[language=bash]
+make exclusive_owner_anvil BREAK_EXCLUSIVE_OWNER_ANVIL=0
+make exclusive_owner_anvil BREAK_EXCLUSIVE_OWNER_ANVIL=1
+\end{lstlisting}
+
+Both compiler reports are accepted. The correct formal run is
+\code{PASSED\_BOUND}; the stale-sharer variant is \code{FAILED}, depth 8.
+
+\paragraph{Compiler-rejected ownership fault.}
+A second fault writes two incompatible values to the same \code{sharers}
+register in one logical event: it first clears the vector for an exclusive
+grant and then attempts to restore stale sharers. This is a concrete
+multiple-writer realization of the ownership bug. The Anvil borrow checker
+rejects it as a \emph{non-linearizable register assignment}; therefore no
+generated RTL or formal trace exists for this variant. This rejection does
+not prove the semantic owner/sharer invariant in general, as shown by the
+well-typed stale-sharer variant above.
+
+\begin{lstlisting}[language=bash]
+make exclusive_owner_anvil_compiler_fault
+\end{lstlisting}
+Compiler report: \code{property3\_anvil\_compiler\_rejected.log}.
+
+\propertyheading{Property 4: Only a matching snoop ACK may complete a transaction}
+
+A conflicting grant must wait for every required invalidation
+acknowledgement:
+\[
+G\big(\text{conflicting grant issued} \Rightarrow \text{required matching ACK was received first}\big).
+\]
+
+An ACK may release the directory snoop-wait stage only when it identifies the
+selected snoop target and the exact outstanding transaction. Let
+\begin{align*}
+\text{ack\_present} &= \texttt{i\_cache\_ack\_VALID}[\text{snoop\_target}], \\
+\text{ack\_match} &= (\mathrm{ack.src\_id} = \text{snoop\_target}) \land \\
+                  &\qquad (\mathrm{ack.requester\_id} = \mathrm{request.src\_id}) \land \\
+                  &\qquad (\mathrm{ack.trans\_id} = \mathrm{request.trans\_id}) \land \\
+                  &\qquad (\mathrm{line}(\mathrm{ack.addr}) =
+                            \mathrm{line}(\mathrm{request.addr})), \\
+\text{complete} &= \text{wait\_valid} \land \text{ack\_present} \land \text{ack\_match}, \\
+\text{conflicting\_grant}(t) &= \text{complete}(t-1).
+\end{align*}
+
+The safety properties are
+\[
+\begin{aligned}
+G(\neg(\text{complete} \land \neg\text{ack\_match})),\\
+G\big((\text{conflicting\_grant} \land \mathrm{PREV}(\text{wait\_valid}))
+\Rightarrow \mathrm{PREV}(\text{ack\_present} \land \text{ack\_match})\big).
+\end{aligned}
+\]
+
+\paragraph{SVA.}
+\begin{lstlisting}[language=Verilog]
+property only_matching_snoop_ack_completes;
+    @(posedge i_clk) disable iff (!i_rst_n)
+    always !(f_snoop_complete && !f_ack_match);
+endproperty
+
+property conflicting_grant_follows_matching_snoop_ack;
+    @(posedge i_clk) disable iff (!i_rst_n)
+    always (!(f_conflicting_grant && $past(f_wait_valid)) ||
+            $past(f_ack_valid && f_ack_match));
+endproperty
+\end{lstlisting}
+
+\paragraph{Breaking the property.} Pass \code{BREAK\_SNOOP\_ACK\_MATCH=1}:
+\begin{lstlisting}[language=Verilog]
+`ifndef KILL_SNOOP_ACK_MATCH
+assign p0_s4_complete = p0_s4_VALID &&
+                        i_cache_ack_VALID[p0_s4_winner] &&
+                        p0_s4_ack_match;
+`else
+assign p0_s4_complete = p0_s4_VALID &&
+                        i_cache_ack_VALID[p0_s4_winner];
+`endif
+\end{lstlisting}
+For the simulator fault experiment, the same make flag also defines
+\code{INJECT\_BAD\_SNOOP\_ACK}, which increments the cache ACK transaction ID,
+creating a real non-matching ACK for the broken completion logic to consume.
+
+\paragraph{Failure modes detected.}
+Missing or incomplete response correlation. Without all identity checks, a
+delayed ACK from an older transaction, an ACK from the wrong cache, or an ACK
+for another line can release the current transaction. The directory may then
+issue a grant before the intended invalidation/forwarding operation has
+completed, corrupt ownership metadata, or associate data with the wrong
+transaction.
+
+\paragraph{Formal reproduction.}
+\begin{lstlisting}[language=bash]
+cd verification/formal/cache
+make ack_match FORMAL_TOOL=hwc BREAK_SNOOP_ACK_MATCH=0
+make ack_match FORMAL_TOOL=hwc BREAK_SNOOP_ACK_MATCH=1
+make ack_match FORMAL_TOOL=yosys BREAK_SNOOP_ACK_MATCH=0
+make ack_match FORMAL_TOOL=yosys BREAK_SNOOP_ACK_MATCH=1
+\end{lstlisting}
+
+\paragraph{Simulator reproduction.} Modify a line in client 0 and request it
+from client 1, so the directory must snoop client 0 and wait for its ACK:
+\begin{lstlisting}[language=bash]
+cd verification/simulation
+make clean
+make BREAK_SNOOP_ACK_MATCH=0
+mem> store 0 0x100 0x11; load 1 0x100
+mem> quit
+
+cd verification/simulation
+make clean
+make BREAK_SNOOP_ACK_MATCH=1
+mem> store 0 0x100 0x11; load 1 0x100
+mem> quit
+\end{lstlisting}
+
+\paragraph{What went wrong.}
+In the correct build, the matching ACK completes the snoop and client 1 reads
+\code{0x11}. In the broken build, the cache sends an ACK with the wrong
+transaction ID. At cycle 12 the directory nevertheless leaves the snoop-wait
+stage, and the trace reports \code{directory accepted non-matching snoop
+ACK}. This particular directed run still returns \code{0x11} because the
+separately forwarded data remains available, but the transaction-correlation
+safety rule has been violated.
+
+\paragraph{Formal reports.}
+\begin{itemize}
+  \item Correct RTL: \code{property4\_formal\_correct.log}: \code{PASSED\_BOUND}, depth 8.
+  \item Broken RTL: \code{property4\_formal\_broken.log}: \code{FAILED}, depth 8.
+  \item SymbiYosys: \code{report\_sby/property4\_correct} passes and
+        \code{report\_sby/property4\_broken} fails at depth 8.
+\end{itemize}
+
+\paragraph{Simulator reports.} \code{property4\_simulation\_correct.log}, \code{property4\_simulation\_broken.log}.
+
+\noindent Flags: \code{BREAK\_SNOOP\_ACK\_MATCH=1}, \code{KILL\_SNOOP\_ACK\_MATCH}; simulator injection \code{INJECT\_BAD\_SNOOP\_ACK}; COI: \code{FORMAL\_ACK\_MATCH}.
+
+\paragraph{Anvil applicability.}
+The Anvil protocol carries \code{trans\_id}, and the corresponding property
+checks ACK-before-grant ordering. Both the correct \code{snoop >> ACK >>
+grant} sequence and the broken \code{snoop >> grant >> ACK} sequence compile,
+because both are timing-safe and well typed. Formal checking distinguishes
+their coherence behavior.
+
+\begin{lstlisting}[language=bash]
+cd verification/formal/cache
+make ack_order_anvil BREAK_SNOOP_ACK_ORDER_ANVIL=0
+make ack_order_anvil BREAK_SNOOP_ACK_ORDER_ANVIL=1
+\end{lstlisting}
+
+\begin{itemize}
+  \item Compiler reports: \code{property4\_anvil\_compiler\_correct.log} and \code{property4\_anvil\_compiler\_broken.log}; both accepted.
+  \item Formal reports: \code{property4\_anvil\_formal\_correct.log} is \code{PASSED\_BOUND} at depth 12; \code{property4\_anvil\_formal\_broken.log} is \code{FAILED} at depth 12.
+\end{itemize}
+
+\propertyheading{Property 5a: Stalled response/snoop remains stable}
+
+For every ready/valid output channel, once \code{VALID} is asserted and the
+receiver deasserts \code{READY}, the sender must retain both \code{VALID} and
+the complete payload until the transfer is accepted. For the response
+channel,
+\[
+\text{stalled\_rsp}(t) = \text{rsp\_VALID}(t) \land \neg\text{rsp\_READY}(t),
+\]
+\[
+G\big(\text{stalled\_rsp}(t) \Rightarrow (\text{rsp\_VALID}(t{+}1) \land \text{rsp}(t{+}1) = \text{rsp}(t))\big).
+\]
+The same rule applies independently to the snoop channel.
+
+\paragraph{SVA.}
+\begin{lstlisting}[language=Verilog]
+property stalled_response_stable;
+    @(posedge i_clk) disable iff (!i_rst_n)
+    always ((f_rsp_valid && !f_rsp_ready) ->
+            (f_rsp_next_valid && (f_rsp_next == f_rsp)));
+endproperty
+
+property stalled_snoop_stable;
+    @(posedge i_clk) disable iff (!i_rst_n)
+    always ((f_snp_valid && !f_snp_ready) ->
+            (f_snp_next_valid && (f_snp_next == f_snp)));
+endproperty
+\end{lstlisting}
+
+\paragraph{Breaking the property.} Pass \code{BREAK\_STALLED\_OUTPUT\_STABILITY=1}:
+\begin{lstlisting}[language=Verilog]
+`ifdef KILL_STALLED_OUTPUT_STABILITY
+if (o_cache_rsp_VALID[i] && !i_cache_rsp_READY[i]) begin
+    o_cache_rsp[i].trans_id = p0_s2_req.trans_id +
+                              r_kill_stability_counter;
+end
+
+if (o_cache_snp_VALID[i] && !i_cache_snp_READY[i]) begin
+    o_cache_snp[i].trans_id = p0_s3_req.trans_id +
+                              r_kill_stability_counter;
+end
+`endif
+\end{lstlisting}
+
+\paragraph{Failure modes detected.}
+Payload overwrite, incorrect pipeline enable conditions, arbitration changes
+while stalled, dropped \code{VALID} state, and transaction mixing under
+backpressure. A receiver may sample different addresses, IDs, message types,
+or data on successive stalled cycles and eventually accept a payload that no
+longer belongs to the transaction whose \code{VALID} was originally asserted.
+
+\paragraph{Formal reproduction.}
+\begin{lstlisting}[language=bash]
+cd verification/formal/cache
+make stability FORMAL_TOOL=hwc BREAK_STALLED_OUTPUT_STABILITY=0
+make stability FORMAL_TOOL=hwc BREAK_STALLED_OUTPUT_STABILITY=1
+make stability FORMAL_TOOL=yosys BREAK_STALLED_OUTPUT_STABILITY=0
+make stability FORMAL_TOOL=yosys BREAK_STALLED_OUTPUT_STABILITY=1
+\end{lstlisting}
+
+\paragraph{Simulator reproduction.}
+No simulator result is claimed for this property. The original experiment
+modified \code{cache.sv} to manufacture downstream backpressure, so it was
+not a run of the unmodified complete system and has been withdrawn. A valid
+simulator demonstration requires either naturally occurring backpressure from
+a legal transaction sequence, or a testbench-owned interface that can drive
+\code{READY}.
+
+\paragraph{What went wrong.}
+The withdrawn experiment demonstrated the protocol rule but not the behavior
+of the unmodified system: its receiver-side stall generator was verification
+logic inserted into functional cache RTL. The formal proof remains valid
+because \code{READY} is explicitly an environment-controlled input in the
+formal abstraction.
+
+\paragraph{Formal reports.}
+\begin{itemize}
+  \item Correct RTL: \code{property5\_formal\_correct.log}: both response and snoop properties \code{PASSED\_BOUND}, depth 8.
+  \item Broken RTL: \code{property5\_formal\_broken.log}: \code{FAILED}, depth 8.
+  \item SymbiYosys: \code{report\_sby/property5a\_correct} passes and
+        \code{report\_sby/property5a\_broken} fails at depth 8.
+\end{itemize}
+
+\paragraph{Simulator reports.} None. The previously generated Property 5 simulator logs were invalidated.
+
+\paragraph{Alternative SystemVerilog fault.}
+Instead of changing an identifier while stalled, this variant drops
+\code{VALID} even though the receiver has not accepted the payload:
+\begin{lstlisting}[language=Verilog]
+`ifdef KILL_STALLED_OUTPUT_DROP_VALID
+if (i_formal_rsp_valid && !i_formal_rsp_ready)
+    o_formal_rsp_next_valid = 1'b0;
+if (i_formal_snp_valid && !i_formal_snp_ready)
+    o_formal_snp_next_valid = 1'b0;
+`endif
+\end{lstlisting}
+It violates the valid-retention conjunct directly. The correct run is
+\code{PASSED\_BOUND}; the injected run is \code{FAILED}, depth 8. Reports:
+\code{property5\_formal\_alt\_correct.log} and
+\code{property5\_formal\_alt\_broken.log}.
+
+\noindent Flags: \code{BREAK\_STALLED\_OUTPUT\_STABILITY=1}, \code{KILL\_STALLED\_OUTPUT\_STABILITY}; COI: \code{FORMAL\_STABILITY}.
+
+\paragraph{Anvil applicability.}
+The \code{send} operation cannot complete while its \code{@dyn-@dyn} receiver
+is stalled, so source code cannot advance and mutate the active message. The
+correct generated channel passes formal checking. A post-compilation
+payload-toggle fault, representing a lowering/backend error outside the type
+system, fails.
+
+\begin{lstlisting}[language=bash]
+cd verification/formal/cache
+make stability_anvil BREAK_STALLED_OUTPUT_STABILITY_ANVIL=0
+make stability_anvil BREAK_STALLED_OUTPUT_STABILITY_ANVIL=1
+\end{lstlisting}
+
+\begin{itemize}
+  \item Compiler: the source checks are recorded in
+        \path{property5_anvil_compiler_correct.log} and
+        \path{property5_anvil_compiler_broken.log}; the payload-toggle fault
+        is injected after compilation.
+  \item Formal: correct \code{PASSED\_BOUND}, broken \code{FAILED}, depth 12.
+\end{itemize}
+
+\paragraph{Compiler-rejected stability fault.}
+The source-level alternative starts a dynamic response send and concurrently
+tries to change \code{response.rdata}. Because the message register remains
+borrowed for the entire potentially stalled send, the compiler rejects the
+assignment with \emph{Attempted assignment to a borrowed register}. This is
+the direct source-level form of payload instability. The existing generated-
+RTL mutation remains useful because it checks for a lowering or backend error
+after the source-language protection has been applied.
+
+\begin{lstlisting}[language=bash]
+make stability_anvil_compiler_fault
+\end{lstlisting}
+Compiler report: \code{property5\_anvil\_compiler\_rejected.log}.
+
+\propertyheading{Property 5b: A client may write only in a writable coherence state}
+
+\emph{(Note: this is a second, distinct property that was also numbered 5 in
+the source material; it is kept as 5b here to avoid renumbering the rest of
+the document.)}
+
+For the implemented MESI subset, only the Modified (M) and Exclusive (E)
+states grant write permission. A committed cache-hit write must therefore
+satisfy
+\[
+G\big(\text{write\_commit} \Rightarrow (\text{line\_state} = M \lor \text{line\_state} = E)\big).
+\]
+
+\paragraph{SVA.}
+\begin{lstlisting}[language=Verilog]
+property write_requires_writable_state;
+    @(posedge i_clk) disable iff (!i_rst_n)
+    always (!f_write_commit || f_writable_state);
+endproperty
+\end{lstlisting}
+
+Here \code{f\_write\_commit} denotes a store or atomic operation accepted as
+a local cache hit. A write presented while the line is in \code{I} or
+\code{S} is not itself an error: it must be converted into a miss/permission
+upgrade and may commit only after the cache receives writable ownership.
+
+The formal proof uses a reduced cone containing the stable MESI states and
+the permission gate from the cache lookup path:
+\begin{lstlisting}[language=Verilog]
+f_writable_state = f_line_state inside {LINE_M, LINE_E};
+
+`ifndef KILL_WRITABLE_STATE_CHECK
+f_write_commit = f_req_valid && f_req_write && f_writable_state;
+`else
+f_write_commit = f_req_valid && f_req_write;
+`endif
+\end{lstlisting}
+
+\paragraph{Breaking the property.} Pass \code{BREAK\_WRITABLE\_STATE\_CHECK=1}.
+The corresponding \code{KILL\_WRITABLE\_STATE\_CHECK} define changes the real
+cache lookup so every matching line is treated as a hit, including a write to
+a Shared line:
+\begin{lstlisting}[language=Verilog]
+`ifndef KILL_WRITABLE_STATE_CHECK
+p0_s1_hit = !cpu_op_is_write(p0_s1_req.op) ||
+            (p0_s1_line_state inside {LINE_M, LINE_E});
+`else
+p0_s1_hit = 1'b1;
+`endif
+\end{lstlisting}
+
+\paragraph{Failure modes detected.}
+A missing permission check allows a cache to modify a Shared line without
+issuing \code{GETM}. Other sharers are not invalidated, so two clients retain
+different values for the same address. The directory also remains unaware of
+the local ownership change.
+
+\paragraph{Formal reproduction.}
+\begin{lstlisting}[language=bash]
+cd verification/formal/cache
+make writable_state FORMAL_TOOL=hwc BREAK_WRITABLE_STATE_CHECK=0
+make writable_state FORMAL_TOOL=hwc BREAK_WRITABLE_STATE_CHECK=1
+make writable_state FORMAL_TOOL=yosys BREAK_WRITABLE_STATE_CHECK=0
+make writable_state FORMAL_TOOL=yosys BREAK_WRITABLE_STATE_CHECK=1
+\end{lstlisting}
+
+\paragraph{Simulator reproduction.}
+\begin{lstlisting}[language=bash]
+cd verification/simulation
+make clean
+make BREAK_WRITABLE_STATE_CHECK=0
+mem> store 0 0x500 0x10; load 1 0x500; store 1 0x500 0x20; load 0 0x500; load 1 0x500
+mem> quit
+
+make clean
+make BREAK_WRITABLE_STATE_CHECK=1
+mem> store 0 0x500 0x10; load 1 0x500; store 1 0x500 0x20; load 0 0x500; load 1 0x500
+mem> quit
+\end{lstlisting}
+
+\paragraph{What went wrong.}
+The initial store followed by client 1's load places the line in \code{S} in
+both caches. In the correct trace, client 1's subsequent store takes the
+directory \code{GETM}/snoop/grant path, invalidates client 0, and both final
+loads return \code{0x20}. In the broken trace, that store completes as a
+four-cycle local hit while its line is still \code{S}. Client 0 is never
+invalidated: its final load returns stale \code{0x10}, while client 1 returns
+\code{0x20}.
+
+\paragraph{Formal reports.}
+\begin{itemize}
+  \item Correct RTL: \code{property5\_write\_state\_formal\_correct.log}: \code{PASSED\_BOUND}, depth 24.
+  \item Broken RTL: \code{property5\_write\_state\_formal\_broken.log}: \code{FAILED}, depth 24, with a write committed in \code{S}.
+  \item SymbiYosys: \code{report\_sby/property5b\_correct} passes and
+        \code{report\_sby/property5b\_broken} fails at depth 24.
+\end{itemize}
+
+\paragraph{Simulator reports.}
+\path{property5_write_state_simulation_correct.log} and
+\path{property5_write_state_simulation_broken.log}.
+
+\paragraph{Alternative SystemVerilog fault.}
+The original fault permits writes in every state. The narrower alternative
+keeps the normal E/M permission but also admits Shared:
+\begin{lstlisting}[language=Verilog]
+`ifdef KILL_WRITABLE_STATE_ALLOW_SHARED
+f_write_commit = f_req_valid && f_req_write &&
+                 (f_writable_state || (f_line_state == LINE_S));
+`endif
+\end{lstlisting}
+This produces a committed write with \code{f\_writable\_state=0}. The correct
+run is \code{PASSED\_BOUND}; the injected run is \code{FAILED}, depth 24.
+Reports: \code{property5\_write\_state\_formal\_alt\_correct.log} and
+\code{property5\_write\_state\_formal\_alt\_broken.log}.
+
+\noindent Flags: \code{BREAK\_WRITABLE\_STATE\_CHECK=1}, \code{KILL\_WRITABLE\_STATE\_CHECK}; COI: stable MESI states and the cache write-permission gate.
+
+\paragraph{Anvil applicability.}
+The property applies directly to the permission branch in \code{cache.anvil}.
+Anvil's type and lifetime rules do not attach MESI meaning to
+\code{mesi\_state}; consequently, removing the E/M guard remains a
+well-typed, timing-safe program.
+
+\begin{lstlisting}[language=bash]
+cd verification/formal/cache
+make writable_state_anvil BREAK_WRITABLE_STATE_ANVIL=0
+make writable_state_anvil BREAK_WRITABLE_STATE_ANVIL=1
+\end{lstlisting}
+
+\paragraph{Anvil compiler reports.}
+\begin{itemize}
+  \item Correct source: \code{property5\_write\_anvil\_compiler\_correct.log}: accepted.
+  \item Guard-removed source: \code{property5\_write\_anvil\_compiler\_broken.log}: accepted; the compiler cannot infer the coherence permission policy.
+\end{itemize}
+
+\paragraph{Anvil formal reports.}
+\begin{itemize}
+  \item Correct source: \code{property5\_write\_anvil\_formal\_correct.log}: \code{PASSED\_BOUND}, depth 12.
+  \item Guard-removed source: \code{property5\_write\_anvil\_formal\_broken.log}: \code{FAILED}, depth 12, with a write commit carrying state \code{I}.
+\end{itemize}
+
+\paragraph{Compiler-rejected permission-bypass implementation.}
+An alternative bypass receives a write attempt and forwards it to the commit
+channel in the same logical event, without either the E/M permission branch or
+a sequencing boundary. The compiler rejects this concrete implementation as
+a \emph{non-linearizable message use}. The rejection prevents this unsafe
+zero-cycle bypass, but the guard-only fault still compiles and demonstrates
+that MESI write permission itself remains a semantic property.
+
+\begin{lstlisting}[language=bash]
+make writable_state_anvil_compiler_fault
+\end{lstlisting}
+Compiler report: \code{property5\_write\_anvil\_compiler\_rejected.log}.
+
+\noindent Flag: \code{BREAK\_WRITABLE\_STATE\_ANVIL=1}; COI: Anvil E/M write-permission branch.
+
+\propertyheading{Property 6: Transient transaction state remains stable until completion}
+
+Once the cache P3 snoop stage contains a valid transaction, its identity must
+remain unchanged until the stage fires. Backpressure may extend the residence
+time of the transaction, but it must not change its address, requester, or
+transaction ID:
+\[
+G\big(\texttt{p3\_s2\_VALID} \land \neg\texttt{p3\_s2\_fire}
+\Rightarrow
+X(\text{same valid, address, requester, and transaction ID})\big).
+\]
+
+\paragraph{SVA.}
+\begin{lstlisting}[language=Verilog]
+property transient_state_stable_until_completion;
+    @(posedge i_clk) disable iff (!i_rst_n)
+    always (!$past(f_stage_valid && !f_stage_fire) ||
+            (f_stage_valid &&
+             (f_stage_addr == $past(f_stage_addr)) &&
+             (f_stage_requester == $past(f_stage_requester)) &&
+             (f_stage_trans_id == $past(f_stage_trans_id))));
+endproperty
+\end{lstlisting}
+
+The reduced formal model preserves the P3 elastic-stage update rule. A new
+payload may replace the register only when the stage is empty or its current
+transaction fires; otherwise the registered transaction is retained.
+
+\paragraph{Breaking the property.} Pass \code{BREAK\_TRANSIENT\_STATE\_STABILITY=1}.
+The resulting \code{KILL\_TRANSIENT\_STATE\_STABILITY} define corrupts the
+retained transaction ID while P3 is waiting for its SRAM line:
+\begin{lstlisting}[language=Verilog]
+end else if (!p3_s2_line_VALID) begin
+    p3_s2_line       <= w_data_sram_rdata;
+    p3_s2_line_VALID <= 1'b1;
+`ifdef KILL_TRANSIENT_STATE_STABILITY
+    p3_s2_snp.trans_id <= p3_s2_snp.trans_id + 1'b1;
+`endif
+end
+\end{lstlisting}
+
+\paragraph{Failure modes detected.}
+An uncontrolled payload update under backpressure can associate an ACK,
+forwarded line, or state transition with the wrong coherence transaction.
+Address corruption can modify the wrong line; requester corruption can route
+data to the wrong cache; transaction-ID corruption prevents the directory
+from matching the response to its outstanding snoop.
+
+\paragraph{Formal reproduction.}
+\begin{lstlisting}[language=bash]
+cd verification/formal/cache
+make transient_state FORMAL_TOOL=hwc BREAK_TRANSIENT_STATE_STABILITY=0
+make transient_state FORMAL_TOOL=hwc BREAK_TRANSIENT_STATE_STABILITY=1
+make transient_state FORMAL_TOOL=yosys BREAK_TRANSIENT_STATE_STABILITY=0
+make transient_state FORMAL_TOOL=yosys BREAK_TRANSIENT_STATE_STABILITY=1
+\end{lstlisting}
+
+\paragraph{Simulator reproduction.}
+\begin{lstlisting}[language=bash]
+cd verification/simulation
+make clean
+make BREAK_TRANSIENT_STATE_STABILITY=0
+mem> store 0 0x600 0x20; store 1 0x600 0x30; load 0 0x600; load 1 0x600
+mem> quit
+
+make clean
+make BREAK_TRANSIENT_STATE_STABILITY=1
+mem> store 0 0x600 0x20; store 1 0x600 0x30; load 0 0x600; load 1 0x600
+mem> quit
+\end{lstlisting}
+
+\paragraph{What went wrong.}
+The first store leaves client 0 as the dirty owner. Client 1's store
+therefore requires a snoop of client 0 before ownership can transfer. In the
+correct trace, the snoop ACK matches and the request proceeds through
+\code{directory.p0.s5 snoop grant}; both final loads return \code{0x30}. In
+the broken trace, P3 changes the snoop transaction ID while waiting for line
+data. The directory rejects the nonmatching ACK, and client 1 times out at
+\code{directory.p0.s4 wait ack}.
+
+\paragraph{Formal reports.}
+\begin{itemize}
+  \item Correct RTL: \code{property6\_formal\_correct.log}: \code{PASSED\_BOUND}, depth 8.
+  \item Broken RTL: \code{property6\_formal\_broken.log}: \code{FAILED}, depth 8.
+  \item SymbiYosys: \code{report\_sby/property6\_correct} passes and
+        \code{report\_sby/property6\_broken} fails at depth 8.
+\end{itemize}
+
+\paragraph{Simulator reports.} \code{property6\_simulation\_correct.log}, \code{property6\_simulation\_broken.log}.
+
+\noindent Flags: \code{BREAK\_TRANSIENT\_STATE\_STABILITY=1}, \code{KILL\_TRANSIENT\_STATE\_STABILITY}; COI: P3 valid/fire and transaction identity registers.
+
+\paragraph{Anvil applicability.}
+The Anvil implementation retains a complete \code{current\_request} and
+\code{coherence\_request} while a coherence transaction waits, including
+address, requester and eight-bit transaction ID. Before sending GETS or GETM,
+the cache enters the explicit \code{IS} or \code{IM} transient state and keeps
+that state until the matching grant is received. The applicable invariant is
+therefore stated over this retained transaction and transient state rather than
+the SystemVerilog-specific \code{p3\_s2} stage.
+A broken source increments the retained ID while waiting. Both variants
+compile, but the correct run is \code{PASSED\_BOUND} and the mutation is
+\code{FAILED}, depth 16.
+
+\begin{lstlisting}[language=bash]
+make transient_state_anvil BREAK_TRANSIENT_STATE_ANVIL=0
+make transient_state_anvil BREAK_TRANSIENT_STATE_ANVIL=1
+\end{lstlisting}
+
+\propertyheading{Property 7: Completed reads observe the latest coherent write}
+
+\[
+G\big(\text{completed read of } L \Rightarrow \text{returned data} = \text{latest coherent write to } L\big).
+\]
+
+The proof maintains a shadow value for one arbitrary observed location. Every
+committed write updates this value. Once at least one write has occurred, a
+completed read must return the shadow value.
+
+\paragraph{SVA.}
+\begin{lstlisting}[language=Verilog]
+property completed_read_observes_latest_write;
+    @(posedge i_clk) disable iff (!i_rst_n)
+    always (!(f_read_complete && f_latest_write_valid) ||
+            (f_read_data == f_latest_write));
+endproperty
+\end{lstlisting}
+
+Writes and read completions to the observed location are assumed not to occur
+in the same cycle, avoiding an undefined choice between the old and new
+value. This is a single-location data abstraction: it retains the ordering
+and data dependency relevant to the property while removing tags, replacement
+state, and unrelated cache lines from the formal cone.
+
+\paragraph{Breaking the property.} Pass \code{BREAK\_LATEST\_COHERENT\_WRITE=1}.
+The corresponding \code{KILL\_LATEST\_COHERENT\_WRITE} define corrupts the
+least-significant bit of a cache line forwarded by its coherence owner:
+\begin{lstlisting}[language=Verilog]
+`ifndef KILL_LATEST_COHERENT_WRITE
+o_inter_cache_data.data <= p3_s2_line;
+`else
+o_inter_cache_data.data <= p3_s2_line ^ CACHE_LINE_W'(1);
+`endif
+\end{lstlisting}
+
+\paragraph{Failure modes detected.}
+Stale or corrupted read data caused by forwarding errors, incorrect refill
+selection, missing write propagation, or a response associated with the wrong
+transaction. Such a failure can occur even when the directory's MESI
+ownership metadata remains structurally legal.
+
+\paragraph{Formal reproduction.}
+\begin{lstlisting}[language=bash]
+cd verification/formal/cache
+make latest_write FORMAL_TOOL=hwc BREAK_LATEST_COHERENT_WRITE=0
+make latest_write FORMAL_TOOL=hwc BREAK_LATEST_COHERENT_WRITE=1
+make latest_write FORMAL_TOOL=yosys BREAK_LATEST_COHERENT_WRITE=0
+make latest_write FORMAL_TOOL=yosys BREAK_LATEST_COHERENT_WRITE=1
+\end{lstlisting}
+
+\paragraph{Simulator reproduction.}
+\begin{lstlisting}[language=bash]
+cd verification/simulation
+make clean
+make BREAK_LATEST_COHERENT_WRITE=0
+mem> store 0 0x700 0x44; load 1 0x700; load 0 0x700
+mem> quit
+
+make clean
+make BREAK_LATEST_COHERENT_WRITE=1
+mem> store 0 0x700 0x44; load 1 0x700; load 0 0x700
+mem> quit
+\end{lstlisting}
+
+\paragraph{What went wrong.}
+Client 0 first writes \code{0x44} and becomes the dirty owner. Client 1's
+load misses and obtains the line through the directory's snoop and
+cache-to-cache forwarding path. In the correct trace, both completed loads
+return \code{0x44}. In the broken trace, the forwarded line is corrupted, so
+client 1 returns \code{0x45}, whereas client 0's local copy still returns
+\code{0x44}. The coherence states remain plausible, but the clients no longer
+agree on the latest coherent value.
+
+\paragraph{Formal reports.}
+\begin{itemize}
+  \item Correct RTL: \code{property7\_formal\_correct.log}: \code{PASSED\_BOUND}, depth 8.
+  \item Broken RTL: \code{property7\_formal\_broken.log}: \code{FAILED}, depth 8.
+  \item SymbiYosys: \code{report\_sby/property7\_correct} passes and
+        \code{report\_sby/property7\_broken} fails at depth 8.
+\end{itemize}
+
+\paragraph{Simulator reports.} \code{property7\_simulation\_correct.log}, \code{property7\_simulation\_broken.log}.
+
+\paragraph{Alternative SystemVerilog fault.}
+Rather than corrupting one bit, this variant retains the value preceding the
+latest committed write and selects that stale version for reads:
+\begin{lstlisting}[language=Verilog]
+`ifdef KILL_LATEST_COHERENT_WRITE_STALE
+    f_read_data = f_previous_write;
+`endif
+\end{lstlisting}
+The assertion observes a completed read that differs from
+\code{f\_latest\_write}. The correct run is \code{PASSED\_BOUND}; the stale-data
+run is \code{FAILED}, depth 8. Reports:
+\code{property7\_formal\_alt\_correct.log} and
+\code{property7\_formal\_alt\_broken.log}.
+
+\noindent Flags: \code{BREAK\_LATEST\_COHERENT\_WRITE=1}, \code{KILL\_LATEST\_COHERENT\_WRITE}; COI: one observed line and its latest committed value.
+
+\paragraph{Anvil applicability.}
+The property applies to the Anvil data path. The reduced model forces a
+non-vacuous store by client 0 followed by a read from client 1, while retaining
+the stored value as the expected response data. The injected source flips bit
+zero only in completed read responses. Both the correct and injected sources
+are well typed and compile, because Anvil's type and lifetime checks do not
+encode equality between the stored and returned data.
+
+The generated-RTL SymbiYosys run passes the correct implementation through
+depth 16. The injected implementation fails at step 6 when client 1 receives a
+read response whose data differs from the retained expected value. The reports
+are \code{property7\_anvil\_formal\_correct.log} and
+\code{property7\_anvil\_formal\_broken.log}.
+
+\paragraph{Compiler-rejected ordering fault.}
+A second source variant replaces mutually exclusive client arbitration with
+two independent request branches. A store and read can then be selected in
+one loop iteration without an intervening cycle, making the ordering of the
+latest value ill-defined. Anvil rejects this implementation because all paths
+must take at least one cycle to complete. This catches the concurrent-service
+implementation error, while the bit-flip experiment confirms that equality
+between stored and returned data still requires formal checking.
+
+\begin{lstlisting}[language=bash]
+make latest_write_anvil_compiler_fault
+\end{lstlisting}
+Compiler report: \code{property7\_anvil\_compiler\_rejected.log}.
+
+\subsubsection{Fairness and Liveness Properties}
+
+For liveness, a finite BMC pass is insufficient: the first violating state may
+occur after any chosen bound. The following checks therefore use temporal
+reasoning under stated fairness assumptions.
+
+We want to show that the system has starvation freedom, conceptually:
+\[
+G(\text{request}_i \Rightarrow F\,\text{service}_i).
+\]
+The simplifying model is that concurrency $\approx$ interleaving $+$ fairness.
+The fairness assumption rules out unrealistic executions: e.g., one client
+always getting a chance while the other never does.
+
+\propertyheading{Property 8: Fairness of request arbitration}
+
+\paragraph{RTL arbitration model.}
+The RTL property establishes the intended distinction between justice and
+strong fairness at the shared directory request arbiter. For cache $i$, with
+$A_i$ denoting its request handshake,
+\[
+FG(\texttt{i\_cache\_req\_VALID}[i]) \Rightarrow GF(A_i)
+\]
+is justice, while
+\[
+GF(\texttt{i\_cache\_req\_VALID}[i]) \Rightarrow GF(A_i)
+\]
+is strong fairness. The latter implies the former.
+
+The formal environment is the control cone of the request arbiter. It retains
+the previous-winner state and the request ready/valid boundary, while omitting
+directory data, response, snoop, and bus-lock datapaths that cannot affect the
+arbitration decision. Both clients continuously request independent lines, so
+the proof checks that neither requester can starve. The injected
+\code{KILL\_FAIRNESS} variant selects client 1 every cycle. It can starve
+client 0 while client 1 remains serviceable, without necessarily violating a
+local coherence safety invariant.
+
+\paragraph{RTL formal reproduction.}
+\begin{lstlisting}[language=bash]
+cd verification/formal/cache
+make fairness FORMAL_TOOL=hwc BREAK_FAIRNESS=0
+make fairness FORMAL_TOOL=hwc BREAK_FAIRNESS=1
+\end{lstlisting}
+This temporal liveness property is HWC-only in the current flow; the Makefile
+rejects \code{FORMAL\_TOOL=yosys} for this target.
+
+\paragraph{RTL formal reports.}
+The correct result is:
+\begin{verbatim}
+cache_0_justice           PROVED
+cache_1_justice           PROVED
+cache_0_strong_fairness   PROVED
+cache_1_strong_fairness   PROVED
+\end{verbatim}
+The broken run fails \code{cache\_0\_justice} at bound 6. The logs are
+\code{property8\_formal\_correct.log} and
+\code{property8\_formal\_broken.log}.
+
+\paragraph{RTL simulator reproduction.}
+\begin{lstlisting}[language=bash]
+cd verification/simulation
+make clean
+make BREAK_FAIRNESS=0
+\end{lstlisting}
+At \code{mem>}, issue concurrent requests, for example:
+\begin{lstlisting}
+load 0 0x100 & load 1 0x200
+\end{lstlisting}
+Repeat after rebuilding with \code{make BREAK\_FAIRNESS=1}. The broken
+arbiter may leave client 0 waiting without a directory grant or CPU response.
+
+\paragraph{Anvil implementation.}
+
+Property 8 is verified for the Anvil top-level arbiter. The relevant service
+observation is a completed \code{cpu0.rsp} or \code{cpu1.rsp}, rather than a
+request-FIFO enqueue: the two independent input FIFOs may legally accept in
+the same cycle.
+
+For each client $i$, the liveness obligation is
+\[
+GF(\text{request}_i) \Rightarrow GF(\text{service}_i).
+\]
+The correct source rotates priority using \code{last\_client}. The injected
+source removes client 0's previous-winner qualification, allowing a
+continuously pending client 1 request to starve client 0.
+
+\paragraph{Compiler capability.}
+Both sources compile. The Anvil compiler checks timing and channel lifetimes,
+but it does not prove that an arbitration policy eventually services every
+continuously requesting client.
+
+\paragraph{Formal reproduction.}
+\begin{lstlisting}[language=bash]
+cd verification/formal/cache
+make fairness_anvil BREAK_FAIRNESS_ANVIL=0
+make fairness_anvil BREAK_FAIRNESS_ANVIL=1
+\end{lstlisting}
+
+\paragraph{Formal reports.}
+\begin{itemize}
+  \item \code{property8\_anvil\_compiler\_correct.log}: accepted.
+  \item \code{property8\_anvil\_compiler\_broken.log}: accepted.
+  \item \code{property8\_anvil\_formal\_correct.log}: both clients
+        \code{PROVED} at depth 80.
+  \item \code{property8\_anvil\_formal\_broken.log}: client 0
+        \code{FAILED}, with a liveness counterexample at bound 8.
+\end{itemize}
+
+\noindent Flag: \code{BREAK\_FAIRNESS\_ANVIL=1}; COI: Anvil
+\code{last\_client} arbitration and completed service.
+
+\propertyheading{Property 9: Weak fairness between cacheable and uncacheable requests}
+
+The uncacheable bus-lock path is serialized and expected to be used rarely.
+Its primary requirement is therefore eventual service rather than equal
+bandwidth. If an uncacheable request remains asserted continuously, it must
+be accepted infinitely often:
+\[
+FG\,V_{uc} \Rightarrow GF\,(V_{uc} \land R_{uc}),
+\]
+where $V_{uc}$ is an uncacheable request and $R_{uc}$ is the directory's
+bus-lock ready signal. This is weak fairness (justice), not strong fairness:
+a request that is asserted only intermittently is not required to win.
+
+\paragraph{SVA.}
+\begin{lstlisting}[language=Verilog]
+property uncacheable_request_justice;
+    @(posedge i_clk) disable iff (!i_rst_n)
+    (s_eventually (always f_uncacheable_valid)) implies
+        (always (s_eventually
+            (f_uncacheable_valid && f_uncacheable_ready)));
+endproperty
+\end{lstlisting}
+
+The environment continuously exercises cacheable requests across four
+directory indices and permits downstream responses to make recurring
+progress. Varying the indices is important: repeatedly requesting one line
+introduces dependency bubbles that allow the bus-lock request to proceed even
+when its priority protection is removed.
+
+The directory normally blocks new cacheable acceptance while any lock
+request is pending:
+\begin{lstlisting}[language=Verilog]
+o_cache_req_READY[i] = p0_s1_READY &&
+                       !p0_s0_entry_pending[i] &&
+                       (p0_s0_winner == CACHE_ID_W'(i)) &&
+                       !p0_s0_lock_pending;
+\end{lstlisting}
+
+\paragraph{Breaking the property.} Pass
+\code{BREAK\_REQUEST\_TYPE\_FAIRNESS=1}. This defines
+\code{KILL\_REQUEST\_TYPE\_FAIRNESS}, removes the
+\code{!p0\_s0\_lock\_pending} guard, and permits cacheable traffic to keep
+the shared request pipeline occupied indefinitely. The continuously asserted
+lock request then never observes ready.
+
+\paragraph{Formal reproduction.}
+\begin{lstlisting}[language=bash]
+cd verification/formal/cache
+make type_fair FORMAL_TOOL=hwc BREAK_REQUEST_TYPE_FAIRNESS=0
+make type_fair FORMAL_TOOL=hwc BREAK_REQUEST_TYPE_FAIRNESS=1
+\end{lstlisting}
+This justice property is HWC-only. The current SymbiYosys flow does not accept
+the SVA temporal operators used by this harness.
+
+\paragraph{Formal reports.}
+\begin{itemize}
+  \item Correct RTL: \code{property9\_formal\_correct.log}: \code{PROVED} at depth 80.
+  \item Broken RTL: \code{property9\_formal\_broken.log}: \code{FAILED}; liveness counterexample found at bound 14.
+\end{itemize}
+
+The failure is starvation rather than coherence-state corruption: cacheable
+transactions continue to make progress, but the lower-priority serialized
+path can remain pending forever. A finite simulation can show a long or
+bounded stall, but cannot establish or refute this unbounded justice
+property; the reported result is therefore taken from the formal liveness
+proof.
+
+\paragraph{Anvil applicability.}
+This property is not applicable to the current Anvil implementation. Its CPU
+request type contains only \code{cpu\_load} and \code{cpu\_store}; it has
+neither a memory type field nor an uncacheable/bus-lock operation.
+Consequently, the Anvil cache and directory expose no uncacheable-valid or
+bus-lock-ready event over which the justice formula could be stated.
+
+The simulation adapter makes this boundary explicit:
+\begin{lstlisting}[language=Verilog]
+supported[0] = !i_cpu0_mem_type &&
+               ((i_cpu0_op == 4'd0) || (i_cpu0_op == 4'd1));
+\end{lstlisting}
+Unsupported atomic or uncacheable requests are accepted only by the adapter
+and completed with \code{atomic\_success = 0}; they never enter the
+generated Anvil system. This is rejection at the implementation boundary, not
+scheduling of a lower-priority Anvil request class.
+
+\paragraph{Compiler capability.}
+The compiler cannot prove cacheable-versus-uncacheable fairness because the
+second request class does not exist in the Anvil program. Adding a synthetic
+uncacheable channel merely to run this property would verify an invented
+design, not the submitted port. No compiler report is required: there is
+no applicable source-level fault. No formal reports either: there is no
+uncacheable acceptance event in the generated RTL, so neither a correct nor
+an injected Property 9 liveness run is meaningful.
+
+\propertyheading{Property 10: Every accepted GETS/GETM request eventually receives its matching response}
+
+Let \code{accept}$(q)$ denote the request ready/valid handshake and let
+\code{match}$(q,r)$ require equal requester/destination and transaction ID.
+The obligation is
+\[
+G\big(\text{accept}(q) \land (q.\mathrm{msg} \in \{GETS, GETM\})
+\Rightarrow F(\text{transfer}(r) \land \text{match}(q,r))\big).
+\]
+
+\paragraph{SVA.}
+\begin{lstlisting}[language=Verilog]
+property accepted_request_eventually_gets_matching_response;
+    @(posedge i_clk) disable iff (!i_rst_n)
+    always (f_accepted_get implies s_eventually
+        (f_rsp_valid && f_rsp_ready &&
+         (f_rsp_dst_id == accepted_dst_id) &&
+         (f_rsp_trans_id == accepted_trans_id)));
+endproperty
+\end{lstlisting}
+
+The destination and transaction ID of each accepted request are retained
+until the response transfer. Consequently, a response for another client or
+another transaction cannot discharge the obligation.
+
+The environment assumes the response consumer is ready infinitely often:
+\begin{lstlisting}[language=Verilog]
+always (s_eventually f_rsp_ready)
+\end{lstlisting}
+Without this assumption, the environment could hold \code{READY} low forever
+and no implementation could guarantee response delivery. The property is
+nevertheless not a complete deadlock-freedom proof: it checks progress from
+one accepted coherence acquisition to its response, not every possible
+combination of MSHRs, memory traffic, bus locks, and simultaneous cache
+transactions.
+
+\code{PUTS} and \code{PUTM} are excluded because they are fire-and-forget
+notifications:
+\begin{itemize}
+  \item \code{PUTS}: the cache is dropping a Shared copy.
+  \item \code{PUTM}: the cache is evicting or releasing a Modified/owned copy.
+\end{itemize}
+Neither message requires a coherence response in this protocol.
+
+\paragraph{Breaking the property.} Pass
+\code{BREAK\_REQUEST\_RESPONSE\_PROGRESS=1}. The resulting
+\code{KILL\_REQUEST\_RESPONSE\_PROGRESS} define suppresses the directory
+response valid after both the direct-grant and snoop-grant paths have
+selected their response:
+\begin{lstlisting}[language=Verilog]
+`ifdef KILL_REQUEST_RESPONSE_PROGRESS
+o_cache_rsp_VALID[i] = 1'b0;
+`endif
+\end{lstlisting}
+
+\paragraph{Failure modes detected.}
+Lost grants, a response valid that is never asserted, incorrect
+requester/transaction IDs, and pipeline states that retain an accepted
+acquisition forever. Safety properties may all remain true in such a design
+because no incorrect response is emitted; the transaction simply never
+finishes.
+
+\paragraph{Formal reproduction.}
+\begin{lstlisting}[language=bash]
+cd verification/formal/cache
+make request_progress FORMAL_TOOL=hwc BREAK_REQUEST_RESPONSE_PROGRESS=0
+make request_progress FORMAL_TOOL=hwc BREAK_REQUEST_RESPONSE_PROGRESS=1
+\end{lstlisting}
+This liveness property is HWC-only because the current SymbiYosys flow does
+not support the temporal assertion used by the progress harness.
+
+\paragraph{Simulator reproduction.}
+\begin{lstlisting}[language=bash]
+cd verification/simulation
+make clean
+make BREAK_REQUEST_RESPONSE_PROGRESS=0
+mem> load 0 0x100
+mem> quit
+
+make clean
+make BREAK_REQUEST_RESPONSE_PROGRESS=1
+mem> load 0 0x100
+mem> quit
+\end{lstlisting}
+
+\paragraph{What went wrong.}
+In the correct trace, the cold load issues \code{GETS}, receives a direct
+directory grant, fetches the line from memory, and returns to the CPU after
+219 cycles. In the broken trace, the request is accepted and reaches
+\code{directory.p0.s2 direct grant}, but the grant's \code{VALID} is
+suppressed. The cache never receives its matching coherence response and the
+interactive simulator times out with the request still waiting.
+
+\paragraph{Formal reports.}
+\begin{itemize}
+  \item Correct RTL: \code{property10\_formal\_correct.log}: \code{PROVED} at depth 80.
+  \item Broken RTL: \code{property10\_formal\_broken.log}: \code{FAILED}; liveness counterexample found at bound 6.
+\end{itemize}
+
+\paragraph{Simulator reports.} \code{property10\_simulation\_correct.log}, \code{property10\_simulation\_broken.log}.
+
+\noindent Flags: \code{BREAK\_REQUEST\_RESPONSE\_PROGRESS=1}, \code{KILL\_REQUEST\_RESPONSE\_PROGRESS}; COI: one outstanding GETS/GETM and its matching response.
+
+\paragraph{Anvil applicability.}
+Property 10 applies to Anvil \code{coh\_get\_s} and \code{coh\_get\_m}
+requests. The real Anvil coherence protocol carries an 8-bit
+\code{trans\_id} in requests, snoops, snoop responses, and grants. The cache
+copies the CPU request ID into the coherence request; the directory copies
+it into the matching response.
+
+The injected Anvil source accepts GETS/GETM but enables responses only for
+the fire-and-forget release operation. Both variants remain timing-safe and
+well-typed, so the compiler cannot distinguish them.
+
+\begin{lstlisting}[language=bash]
+cd verification/formal/cache
+make request_progress_anvil BREAK_REQUEST_PROGRESS_ANVIL=0
+make request_progress_anvil BREAK_REQUEST_PROGRESS_ANVIL=1
+\end{lstlisting}
+
+\paragraph{Anvil compiler reports.}
+\begin{itemize}
+  \item \code{property10\_anvil\_compiler\_correct.log}: accepted.
+  \item \code{property10\_anvil\_compiler\_broken.log}: accepted.
+\end{itemize}
+
+\paragraph{Anvil formal reports.}
+\begin{itemize}
+  \item \code{property10\_anvil\_formal\_correct.log}: \code{PROVED}, depth 80.
+  \item \code{property10\_anvil\_formal\_broken.log}: \code{FAILED}; liveness counterexample at bound 8.
+\end{itemize}
+
+\noindent Flag: \code{BREAK\_REQUEST\_PROGRESS\_ANVIL=1}; COI: accepted acquisition, response channel, and matching transaction ID.
+
+\subsubsection{Reachability and Cover Properties}
+
+\begin{enumerate}
+  \item \textbf{Reach the direct-grant path.}
+\begin{lstlisting}[language=Verilog]
+property reach_direct_grant_path;
+    @(posedge i_clk) disable iff (!i_rst_n)
+    f_direct_grant_reached;
+endproperty
+\end{lstlisting}
+  This covers an accepted \code{GETS} or \code{GETM} that requires no snoop,
+  followed by an accepted directory response.
+
+  \item \textbf{Reach the snoop, ACK, and grant path.}
+\begin{lstlisting}[language=Verilog]
+property reach_snoop_ack_grant_path;
+    @(posedge i_clk) disable iff (!i_rst_n)
+    f_snoop_ack_grant_reached;
+endproperty
+\end{lstlisting}
+  This covers an accepted acquisition that conflicts with another cached
+  copy, an accepted snoop, a matching acknowledgement, and the subsequent
+  grant.
+
+  \item \textbf{Reach acceptance of both clients at different times.}
+\begin{lstlisting}[language=Verilog]
+property reach_both_clients_accepted;
+    @(posedge i_clk) disable iff (!i_rst_n)
+    f_both_clients_accepted;
+endproperty
+\end{lstlisting}
+  The cover monitor records each client's acceptance independently. Mutual
+  exclusion still prevents both clients from entering the shared directory
+  pipeline in the same cycle.
+
+  \item \textbf{Reach a bus-lock transaction response.}
+\begin{lstlisting}[language=Verilog]
+property reach_bus_lock_response;
+    @(posedge i_clk) disable iff (!i_rst_n)
+    f_bus_lock_response_reached;
+endproperty
+\end{lstlisting}
+  This covers acceptance by the serialized lock path followed by delivery of
+  its response.
+\end{enumerate}
+
+The reachability model is a control-oriented COI abstraction. It retains
+request acceptance, direct and snooped grant sequencing, per-client
+acceptance history, and lock request/response sequencing. Cache-line data
+arrays and unrelated replacement state are excluded because they do not
+determine whether these control locations can be reached.
+
+\paragraph{Reproduction.}
+\begin{lstlisting}[language=bash]
+cd verification/formal/cache
+make reachability FORMAL_TOOL=hwc
+make reachability FORMAL_TOOL=yosys
+\end{lstlisting}
+
+\paragraph{Formal report.} \code{verification/formal/cache/reports/reachability\_cover.log}.
+The SymbiYosys run in \code{report\_sby/reachability} also passes and reaches
+all four cover statements.
+
+\paragraph{Results at BMC depth 12.}
+\begin{verbatim}
+reach_direct_grant_path       COVERED
+reach_snoop_ack_grant_path    COVERED
+reach_both_clients_accepted   COVERED
+reach_bus_lock_response       COVERED
+\end{verbatim}
+
+\subsection{Performance Considerations}
+
+The control paths are intentionally conservative and use explicit handshakes and backpressure throughout the SV design. This simplifies reasoning and verification, but it may introduce unnecessary synchronization and long combinational READY paths. If the design were taken through synthesis, static timing analysis, and performance optimization, some of these handshakes could be simplified or retimed once their safety has been formally established.
+The current channels between the cache, directory, and top-level components behave as cap(0) channels, i.e., synchronization occurs directly through the handshake, with no intermediate storage. For long interconnects, these combinational paths should be broken by inserting cap(1) or cap(2) elastic buffers. A common implementation is a skid buffer, which temporarily captures a transaction while backpressure propagates upstream and therefore breaks the long combinational READY chain.
+When two communicating processes have substantially different production and consumption rates, a deeper finite capacity channel can absorb temporary or bursty rate mismatch. A FIFO with capacity greater than zero is therefore commonly used in decoupled interfaces such as AXI.
+These transformations change the channel capacity and timing but not its logical transaction semantics. Consequently, most of the safety and transaction-level properties remain applicable, although properties that depend on exact cycle relationships may require corresponding timing adjustments.
+
+
+\end{document}

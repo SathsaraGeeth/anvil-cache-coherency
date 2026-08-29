@@ -1,0 +1,7 @@
+read_file -f scripts/files_exclusive_owner.f
+set_top directory_exclusive_owner
+create_clock i_clk
+set_reset i_rst_n -active_low
+set_engine bmc
+set_max_depth 16
+prove directory_exclusive_owner_invariant

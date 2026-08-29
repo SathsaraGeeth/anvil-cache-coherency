@@ -1,0 +1,110 @@
+/*
+ * req/
+ * - address valid until from the req to res
+ * - left: cpu
+ * resp/
+ * - data valid from res to res+1
+ * - right: memory
+ *
+ * sync-mode:
+ * - dyn-dyn: so both side can be dynamic about
+ *            when to make the req and accept req
+ *            -> so generates into a req_ready && req_valid??
+ *           ports {.payload, .valid, .ready}
+ * - #xmsg+n-#xmsg+m: the complier can see them consrtained so it
+ *          can may be avoid a handshake altogether??
+ *          as now complier can prove safe or not completely
+ *          ports {.payload}
+ * - #xmsg+n-dyn: then complier see one side is constrained and one
+ *         `  side is dynamic
+ *           ports {.payload, .ready}  or {.payload, .valid} if #dyn-#n??
+ *
+ *
+ * Event Graph:
+ * - event graph becomes a FSM
+ * - events bits -> reached/not reached
+ * - e.g. logic current_e1;
+ *        logic current_e2;
+ *        assign current_e2 = current_e1 && condition;
+ * - if e1 happened and condition true then e2 happens
+ * - joins/cycle delays need regs
+ * - cycle delays -> ctrs
+ * - joins (wait for both)
+ *   logic reached_A;
+ *   logic reached_B;
+ *  
+ * 
+ * **ready = ack
+ * ** when delay is written without relative to another msg
+ *    it is wrt the previous msg of itself???
+ * *** how to use with a noraml - sv module?
+ * *** the scope? to write wrappers for sv module 
+ *     or write the whole thing in .anvil?
+ * *** lowers into sv? why?
+ * *** set ... then why >>> cycle 1? doesnt set already takes 1 cy
+ *     is it becuase set is immediate
+ * *** non blocking send? paper says otherwise
+ *     from: examples/try_recv_sync_pat.anvil
+ * *** you dont have to define wires?
+ * *** treats addr_t, logic[8] as different types.
+ * *** try out other features like recursive for pipes.
+ */
+
+import "random.anvil"
+
+type addr_t = logic[8];
+type data_t = logic[8];
+
+chan mem_ch {
+    left  req: (addr_t@res)   @dyn-@dyn,
+    right res: (data_t@#1) @dyn-@dyn
+}
+
+
+proc mem(ep: left mem_ch) {
+    reg mem  : logic[256][8];   // is order reversed? [8][256]?
+    chan random_le -- random_re : pulse_ch;  // again a prand to make memory variable
+    spawn random(random_le); // Appendix chan ep_sl -- ep_sr : ch_s; spawn grandchild(ep_sl);
+    reg rd_data : data_t;
+
+    /*
+     * How to do this in .anvil??
+     * initial {
+     *   $readmemh("mem_init.hex", mem);
+     * }
+     */
+
+    reg initialized : logic;
+
+
+    /*
+     * let x = recv ep.req    "a value + lifetime?"
+     * - wire/variable?
+     *
+     * set r := t             "mutates a register"
+     * - similar to always_ff @(posedge clk) r <= t;
+     * - loan time saftey checks; this isn't mutated
+     *   while a signal depends on this
+     */
+    loop {
+        if (*initialized == 1'b0) {
+            generate (i : 0, 255, 1) {
+                set mem[i] := i
+            };
+            set initialized := 1'b1 >> cycle 1
+        } else {
+            let addr = recv ep.req >>
+            let mem_ready = recv random_re.pulse >>
+
+            if (mem_ready == 1'b0) {
+                /*
+                 * Wait
+                 */
+                cycle 1
+            } else {
+                set rd_data := <(*mem[addr])::data_t> >>
+                send ep.res(*rd_data) >> cycle 1
+            }
+        }
+    }
+}
