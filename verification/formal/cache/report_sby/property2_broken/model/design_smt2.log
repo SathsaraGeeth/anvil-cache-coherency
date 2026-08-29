@@ -58,6 +58,6 @@ Module directory_scoreboard directly or indirectly contains formal properties ->
 6.2. Executing DEMUXMAP pass.
 Creating SMT-LIBv2 representation of module directory_scoreboard.
 
-End of script. Logfile hash: 1d3b6e715b, time: 0.00s, user: 0.00s, system: 0.01s, MEM: 17.75 MB peak
+End of script. Logfile hash: 1d3b6e715b, time: 0.00s, user: 0.00s, system: 0.01s, MEM: 18.22 MB peak
 Yosys 0.67+92 (git sha1 30fe16c7f-dirty, Release, Clang /usr/bin/clang++ 18.1.8)
-Time spent: 59% 2x write_smt2 (0 sec), 11% 2x read_rtlil (0 sec), ...
+Time spent: 58% 2x write_smt2 (0 sec), 12% 2x read_rtlil (0 sec), ...

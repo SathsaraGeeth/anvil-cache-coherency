@@ -57,6 +57,6 @@ Module cache_latest_write directly or indirectly contains formal properties -> s
 6.2. Executing DEMUXMAP pass.
 Creating SMT-LIBv2 representation of module cache_latest_write.
 
-End of script. Logfile hash: 5f176106e0, time: 0.00s, user: 0.00s, system: 0.01s, MEM: 16.88 MB peak
+End of script. Logfile hash: 5f176106e0, time: 0.00s, user: 0.00s, system: 0.00s, MEM: 17.50 MB peak
 Yosys 0.67+92 (git sha1 30fe16c7f-dirty, Release, Clang /usr/bin/clang++ 18.1.8)
-Time spent: 59% 2x write_smt2 (0 sec), 18% 2x read_rtlil (0 sec), ...
+Time spent: 60% 2x write_smt2 (0 sec), 17% 2x read_rtlil (0 sec), ...

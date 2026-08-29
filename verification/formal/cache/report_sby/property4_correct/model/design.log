@@ -260,6 +260,6 @@ Module directory_ack_match directly or indirectly contains formal properties -> 
 5. Executing RTLIL backend.
 Output filename: ../model/design.il
 
-End of script. Logfile hash: 5beede4ef1, time: 0.04s, user: 0.04s, system: 0.01s, MEM: 24.31 MB peak
+End of script. Logfile hash: 5beede4ef1, time: 0.02s, user: 0.02s, system: 0.01s, MEM: 25.27 MB peak
 Yosys 0.67+92 (git sha1 30fe16c7f-dirty, Release, Clang /usr/bin/clang++ 18.1.8)
-Time spent: 32% 2x read_slang (0 sec), 19% 5x opt_clean (0 sec), ...
+Time spent: 34% 2x read_slang (0 sec), 19% 5x opt_clean (0 sec), ...

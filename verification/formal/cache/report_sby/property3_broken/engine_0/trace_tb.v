@@ -8,23 +8,23 @@ module testbench(input clock, output reg genclock);
 `endif
   reg genclock = 1;
   reg [31:0] cycle = 0;
-  reg [0:0] PI_f_owner_valid;
-  reg [1:0] PI_f_sharers;
   reg [1:0] PI_f_req_msg_1;
+  reg [1:0] PI_f_sharers;
+  reg [0:0] PI_f_owner_valid;
   reg [0:0] PI_i_clk;
-  reg [0:0] PI_i_rst_n;
-  reg [0:0] PI_f_req_valid_0;
   reg [1:0] PI_f_req_msg_0;
   reg [0:0] PI_f_req_valid_1;
+  reg [0:0] PI_i_rst_n;
+  reg [0:0] PI_f_req_valid_0;
   directory_exclusive_owner UUT (
-    .f_owner_valid(PI_f_owner_valid),
-    .f_sharers(PI_f_sharers),
     .f_req_msg_1(PI_f_req_msg_1),
+    .f_sharers(PI_f_sharers),
+    .f_owner_valid(PI_f_owner_valid),
     .i_clk(PI_i_clk),
-    .i_rst_n(PI_i_rst_n),
-    .f_req_valid_0(PI_f_req_valid_0),
     .f_req_msg_0(PI_f_req_msg_0),
-    .f_req_valid_1(PI_f_req_valid_1)
+    .f_req_valid_1(PI_f_req_valid_1),
+    .i_rst_n(PI_i_rst_n),
+    .f_req_valid_0(PI_f_req_valid_0)
   );
 `ifndef VERILATOR
   initial begin
@@ -47,26 +47,26 @@ module testbench(input clock, output reg genclock);
     // UUT.$auto$async2sync.\cc:116:execute$176  = 1'b1;
 
     // state 0
-    PI_f_owner_valid = 1'b0;
-    PI_f_sharers = 2'b01;
     PI_f_req_msg_1 = 2'b00;
+    PI_f_sharers = 2'b01;
+    PI_f_owner_valid = 1'b0;
     PI_i_clk = 1'b0;
-    PI_i_rst_n = 1'b1;
-    PI_f_req_valid_0 = 1'b1;
     PI_f_req_msg_0 = 2'b01;
     PI_f_req_valid_1 = 1'b0;
+    PI_i_rst_n = 1'b1;
+    PI_f_req_valid_0 = 1'b1;
   end
   always @(posedge clock) begin
     // state 1
     if (cycle == 0) begin
-      PI_f_owner_valid <= 1'b1;
-      PI_f_sharers <= 2'b00;
       PI_f_req_msg_1 <= 2'b00;
+      PI_f_sharers <= 2'b00;
+      PI_f_owner_valid <= 1'b1;
       PI_i_clk <= 1'b0;
-      PI_i_rst_n <= 1'b1;
-      PI_f_req_valid_0 <= 1'b0;
       PI_f_req_msg_0 <= 2'b00;
       PI_f_req_valid_1 <= 1'b0;
+      PI_i_rst_n <= 1'b1;
+      PI_f_req_valid_0 <= 1'b0;
     end
 
     genclock <= cycle < 1;

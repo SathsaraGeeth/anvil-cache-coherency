@@ -8,29 +8,29 @@ module testbench(input clock, output reg genclock);
 `endif
   reg genclock = 1;
   reg [31:0] cycle = 0;
-  reg [7:0] PI_f_req_trans_id;
-  reg [0:0] PI_f_ack_src;
   reg [0:0] PI_f_ack_valid;
   reg [0:0] PI_f_wait_valid;
-  reg [0:0] PI_i_clk;
   reg [0:0] PI_f_req_src;
-  reg [0:0] PI_i_rst_n;
-  reg [63:0] PI_f_req_addr;
   reg [63:0] PI_f_ack_addr;
+  reg [63:0] PI_f_req_addr;
   reg [7:0] PI_f_ack_trans_id;
+  reg [0:0] PI_f_ack_src;
+  reg [7:0] PI_f_req_trans_id;
   reg [0:0] PI_f_ack_requester;
+  reg [0:0] PI_i_clk;
+  reg [0:0] PI_i_rst_n;
   directory_ack_match UUT (
-    .f_req_trans_id(PI_f_req_trans_id),
-    .f_ack_src(PI_f_ack_src),
     .f_ack_valid(PI_f_ack_valid),
     .f_wait_valid(PI_f_wait_valid),
-    .i_clk(PI_i_clk),
     .f_req_src(PI_f_req_src),
-    .i_rst_n(PI_i_rst_n),
-    .f_req_addr(PI_f_req_addr),
     .f_ack_addr(PI_f_ack_addr),
+    .f_req_addr(PI_f_req_addr),
     .f_ack_trans_id(PI_f_ack_trans_id),
-    .f_ack_requester(PI_f_ack_requester)
+    .f_ack_src(PI_f_ack_src),
+    .f_req_trans_id(PI_f_req_trans_id),
+    .f_ack_requester(PI_f_ack_requester),
+    .i_clk(PI_i_clk),
+    .i_rst_n(PI_i_rst_n)
   );
 `ifndef VERILATOR
   initial begin
@@ -59,47 +59,47 @@ module testbench(input clock, output reg genclock);
     UUT.symbiyosys_ack_past_valid = 1'b0;
 
     // state 0
-    PI_f_req_trans_id = 8'b00000000;
-    PI_f_ack_src = 1'b0;
     PI_f_ack_valid = 1'b0;
     PI_f_wait_valid = 1'b0;
-    PI_i_clk = 1'b0;
     PI_f_req_src = 1'b0;
-    PI_i_rst_n = 1'b0;
-    PI_f_req_addr = 64'b0000000000000000000000000000000000000000000000000000000000000000;
     PI_f_ack_addr = 64'b0000000000000000000000000000000000000000000000000000000000000000;
+    PI_f_req_addr = 64'b0000000000000000000000000000000000000000000000000000000000000000;
     PI_f_ack_trans_id = 8'b00000000;
+    PI_f_ack_src = 1'b0;
+    PI_f_req_trans_id = 8'b00000000;
     PI_f_ack_requester = 1'b0;
+    PI_i_clk = 1'b0;
+    PI_i_rst_n = 1'b0;
   end
   always @(posedge clock) begin
     // state 1
     if (cycle == 0) begin
-      PI_f_req_trans_id <= 8'b11111111;
-      PI_f_ack_src <= 1'b1;
       PI_f_ack_valid <= 1'b1;
       PI_f_wait_valid <= 1'b1;
-      PI_i_clk <= 1'b0;
       PI_f_req_src <= 1'b1;
-      PI_i_rst_n <= 1'b1;
-      PI_f_req_addr <= 64'b1111111111111111111111111111111111111111111111111111111111111111;
       PI_f_ack_addr <= 64'b1111111111111111111111111111111111111111111111111111111111111111;
+      PI_f_req_addr <= 64'b1111111111111111111111111111111111111111111111111111111111111111;
       PI_f_ack_trans_id <= 8'b11111111;
+      PI_f_ack_src <= 1'b1;
+      PI_f_req_trans_id <= 8'b11111111;
       PI_f_ack_requester <= 1'b1;
+      PI_i_clk <= 1'b0;
+      PI_i_rst_n <= 1'b1;
     end
 
     // state 2
     if (cycle == 1) begin
-      PI_f_req_trans_id <= 8'b00000000;
-      PI_f_ack_src <= 1'b0;
       PI_f_ack_valid <= 1'b0;
       PI_f_wait_valid <= 1'b0;
-      PI_i_clk <= 1'b0;
       PI_f_req_src <= 1'b0;
-      PI_i_rst_n <= 1'b0;
-      PI_f_req_addr <= 64'b0000000000000000000000000000000000000000000000000000000000000000;
       PI_f_ack_addr <= 64'b0000000000000000000000000000000000000000000000000000000000000000;
+      PI_f_req_addr <= 64'b0000000000000000000000000000000000000000000000000000000000000000;
       PI_f_ack_trans_id <= 8'b00000000;
+      PI_f_ack_src <= 1'b0;
+      PI_f_req_trans_id <= 8'b00000000;
       PI_f_ack_requester <= 1'b0;
+      PI_i_clk <= 1'b0;
+      PI_i_rst_n <= 1'b0;
     end
 
     genclock <= cycle < 2;

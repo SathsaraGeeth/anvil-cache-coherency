@@ -8,23 +8,23 @@ module testbench(input clock, output reg genclock);
 `endif
   reg genclock = 1;
   reg [31:0] cycle = 0;
-  reg [0:0] PI_i_clk;
-  reg [0:0] PI_i_rst_n;
-  reg [0:0] PI_f_rsp_valid;
-  reg [0:0] PI_f_snp_ready;
+  reg [75:0] PI_f_snp;
   reg [0:0] PI_f_snp_valid;
   reg [0:0] PI_f_rsp_ready;
-  reg [75:0] PI_f_snp;
+  reg [0:0] PI_i_rst_n;
+  reg [0:0] PI_f_rsp_valid;
+  reg [0:0] PI_i_clk;
   reg [76:0] PI_f_rsp;
+  reg [0:0] PI_f_snp_ready;
   directory_stability UUT (
-    .i_clk(PI_i_clk),
-    .i_rst_n(PI_i_rst_n),
-    .f_rsp_valid(PI_f_rsp_valid),
-    .f_snp_ready(PI_f_snp_ready),
+    .f_snp(PI_f_snp),
     .f_snp_valid(PI_f_snp_valid),
     .f_rsp_ready(PI_f_rsp_ready),
-    .f_snp(PI_f_snp),
-    .f_rsp(PI_f_rsp)
+    .i_rst_n(PI_i_rst_n),
+    .f_rsp_valid(PI_f_rsp_valid),
+    .i_clk(PI_i_clk),
+    .f_rsp(PI_f_rsp),
+    .f_snp_ready(PI_f_snp_ready)
   );
 `ifndef VERILATOR
   initial begin
@@ -48,26 +48,26 @@ module testbench(input clock, output reg genclock);
     // UUT.$auto$async2sync.\cc:116:execute$28  = 1'b1;
 
     // state 0
-    PI_i_clk = 1'b0;
-    PI_i_rst_n = 1'b1;
-    PI_f_rsp_valid = 1'b1;
-    PI_f_snp_ready = 1'b0;
+    PI_f_snp = 76'b0000000000000000000000000000000000000000000000000000000000000000000000000000;
     PI_f_snp_valid = 1'b1;
     PI_f_rsp_ready = 1'b0;
-    PI_f_snp = 76'b0000000000000000000000000000000000000000000000000000000000000000000000000000;
+    PI_i_rst_n = 1'b1;
+    PI_f_rsp_valid = 1'b1;
+    PI_i_clk = 1'b0;
     PI_f_rsp = 77'b00000000000000000000000000000000000000000000000000000000000000000000000000000;
+    PI_f_snp_ready = 1'b0;
   end
   always @(posedge clock) begin
     // state 1
     if (cycle == 0) begin
-      PI_i_clk <= 1'b0;
-      PI_i_rst_n <= 1'b0;
-      PI_f_rsp_valid <= 1'b0;
-      PI_f_snp_ready <= 1'b0;
+      PI_f_snp <= 76'b0000000000000000000000000000000000000000000000000000000000000000000000000000;
       PI_f_snp_valid <= 1'b0;
       PI_f_rsp_ready <= 1'b0;
-      PI_f_snp <= 76'b0000000000000000000000000000000000000000000000000000000000000000000000000000;
+      PI_i_rst_n <= 1'b0;
+      PI_f_rsp_valid <= 1'b0;
+      PI_i_clk <= 1'b0;
       PI_f_rsp <= 77'b00000000000000000000000000000000000000000000000000000000000000000000000000000;
+      PI_f_snp_ready <= 1'b0;
     end
 
     genclock <= cycle < 1;

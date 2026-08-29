@@ -952,6 +952,10 @@ module directory #(
 `ifndef KILL_EXCLUSIVE_OWNER
                     next_sharers = '0;
 `endif
+`ifdef KILL_EXCLUSIVE_OWNER_RESTORE_SHARERS
+                    next_sharers = '0;
+                    next_sharers[client] = 1'b1;
+`endif
 
                     next_owner_valid = 1'b1;
                 end else if (i_cache_req[client].msg == GETS) begin
@@ -1169,6 +1173,12 @@ module directory #(
         if (i_formal_snp_valid && !i_formal_snp_ready) begin
             o_formal_snp_next.trans_id = i_formal_snp.trans_id + 1'b1;
         end
+`endif
+`ifdef KILL_STALLED_OUTPUT_DROP_VALID
+        if (i_formal_rsp_valid && !i_formal_rsp_ready)
+            o_formal_rsp_next_valid = 1'b0;
+        if (i_formal_snp_valid && !i_formal_snp_ready)
+            o_formal_snp_next_valid = 1'b0;
 `endif
     end
 `endif

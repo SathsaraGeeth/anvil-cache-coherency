@@ -22,6 +22,7 @@ quit
 run automated: 
 
 ```sh
+make clean
 SIM_REGRESSION=1 make -j64
 ```
 

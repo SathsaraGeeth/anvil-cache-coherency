@@ -353,6 +353,6 @@ Module directory_scoreboard directly or indirectly contains formal properties ->
 5. Executing RTLIL backend.
 Output filename: ../model/design.il
 
-End of script. Logfile hash: 1e12af8d43, time: 0.05s, user: 0.04s, system: 0.02s, MEM: 26.25 MB peak
+End of script. Logfile hash: 1e12af8d43, time: 0.04s, user: 0.04s, system: 0.01s, MEM: 26.81 MB peak
 Yosys 0.67+92 (git sha1 30fe16c7f-dirty, Release, Clang /usr/bin/clang++ 18.1.8)
-Time spent: 25% 2x read_slang (0 sec), 17% 5x opt_clean (0 sec), ...
+Time spent: 24% 2x read_slang (0 sec), 17% 5x opt_clean (0 sec), ...

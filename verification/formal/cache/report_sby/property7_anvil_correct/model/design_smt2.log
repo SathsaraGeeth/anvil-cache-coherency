@@ -59,6 +59,6 @@ Module latest_write_anvil directly or indirectly contains formal properties -> s
 6.2. Executing DEMUXMAP pass.
 Creating SMT-LIBv2 representation of module latest_write_anvil.
 
-End of script. Logfile hash: b0ffca21d0, time: 0.00s, user: 0.01s, system: 0.00s, MEM: 17.62 MB peak
+End of script. Logfile hash: b0ffca21d0, time: 0.00s, user: 0.00s, system: 0.01s, MEM: 17.62 MB peak
 Yosys 0.67+92 (git sha1 30fe16c7f-dirty, Release, Clang /usr/bin/clang++ 18.1.8)
-Time spent: 68% 2x write_smt2 (0 sec), 11% 2x read_rtlil (0 sec), ...
+Time spent: 69% 2x write_smt2 (0 sec), 13% 2x read_rtlil (0 sec), ...

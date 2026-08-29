@@ -13,9 +13,9 @@ module directory_fair (
     output logic f_req_ready_1
 );
 
-    // Both clients continuously request independent lines.  Responses and
+    // both clients continuously request independent lines.  Responses and
     // snoops are always consumable, so any starvation witness is due to the
-    // directory arbiter rather than a blocked environment.
+    // directory arbiter rather than a blocked environment
     localparam logic f_req_valid_0 = 1'b1;
     localparam logic f_req_valid_1 = 1'b1;
     localparam logic f_rsp_ready_0 = 1'b1;

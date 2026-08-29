@@ -56,6 +56,6 @@ Module directory_exclusive_owner directly or indirectly contains formal properti
 6.2. Executing DEMUXMAP pass.
 Creating SMT-LIBv2 representation of module directory_exclusive_owner.
 
-End of script. Logfile hash: 5b87ae409a, time: 0.00s, user: 0.00s, system: 0.01s, MEM: 17.33 MB peak
+End of script. Logfile hash: 5b87ae409a, time: 0.00s, user: 0.00s, system: 0.01s, MEM: 17.82 MB peak
 Yosys 0.67+92 (git sha1 30fe16c7f-dirty, Release, Clang /usr/bin/clang++ 18.1.8)
-Time spent: 44% 2x write_smt2 (0 sec), 16% 1x formalff (0 sec), ...
+Time spent: 43% 2x write_smt2 (0 sec), 17% 1x formalff (0 sec), ...

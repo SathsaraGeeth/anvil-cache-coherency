@@ -1,0 +1,40 @@
+rm -f results.xml
+"make" -f Makefile results.xml
+make[1]: Entering directory '/mnt/fileserver/prj/memory_system/verification/simulation'
+rm -f results.xml
+COCOTB_TEST_MODULES=simulation COCOTB_TESTCASE= COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=simulation_top TOPLEVEL_LANG=verilog \
+         sim_build/Vtop    release 
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.13.0rc1 interpreter at /home/geeth/miniconda3/bin/python3.13
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Verilator version 5.036 2025-04-27
+     0.00ns INFO     cocotb                             Seeding Python random module with 1787989717
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from /home/geeth/miniconda3/lib/python3.13/site-packages/cocotb
+     0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running simulation.run_simulation (1/1)
+Commands:
+  load CLIENT HEX_ADDRESS
+  store CLIENT HEX_ADDRESS HEX_DATA
+  amo_add CLIENT HEX_ADDRESS HEX_DATA
+  amo_add_uc CLIENT HEX_ADDRESS HEX_DATA
+  use '&' between two requests to launch them in the same cycle
+  quit
+mem> 
+CPURequest(client=0, id=0, op=0, address=0x100, write_data=0x0)
+Path:
+  cycle    0: CPU request accepted
+  cycle    0: waiting
+  cycle    3: Anvil cache transaction active
+  cycle   17: waiting
+Latency: 17 cycles
+CPUResponse(id=0, read_data=0x4, atomic_success=True)
+mem>    210.00ns INFO     cocotb.regression                  simulation.run_simulation passed
+   210.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** simulation.run_simulation      PASS         210.00           0.00     138035.39  **
+                                                        **************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                210.00           0.00     118531.00  **
+                                                        **************************************************************************************
+- :0: Verilog $finish
+make[1]: Leaving directory '/mnt/fileserver/prj/memory_system/verification/simulation'

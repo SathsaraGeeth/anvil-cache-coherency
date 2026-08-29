@@ -57,6 +57,6 @@ Module directory_stability directly or indirectly contains formal properties -> 
 6.2. Executing DEMUXMAP pass.
 Creating SMT-LIBv2 representation of module directory_stability.
 
-End of script. Logfile hash: 1ed918ce73, time: 0.00s, user: 0.01s, system: 0.00s, MEM: 17.43 MB peak
+End of script. Logfile hash: 1ed918ce73, time: 0.00s, user: 0.00s, system: 0.01s, MEM: 17.94 MB peak
 Yosys 0.67+92 (git sha1 30fe16c7f-dirty, Release, Clang /usr/bin/clang++ 18.1.8)
-Time spent: 45% 2x write_smt2 (0 sec), 16% 1x formalff (0 sec), ...
+Time spent: 45% 2x write_smt2 (0 sec), 15% 1x formalff (0 sec), ...

@@ -251,6 +251,6 @@ Module cache_writable_state directly or indirectly contains formal properties ->
 5. Executing RTLIL backend.
 Output filename: ../model/design.il
 
-End of script. Logfile hash: 184c57806b, time: 0.01s, user: 0.01s, system: 0.01s, MEM: 21.88 MB peak
+End of script. Logfile hash: 184c57806b, time: 0.01s, user: 0.01s, system: 0.01s, MEM: 22.38 MB peak
 Yosys 0.67+92 (git sha1 30fe16c7f-dirty, Release, Clang /usr/bin/clang++ 18.1.8)
 Time spent: 58% 2x read_slang (0 sec), 9% 4x opt_merge (0 sec), ...

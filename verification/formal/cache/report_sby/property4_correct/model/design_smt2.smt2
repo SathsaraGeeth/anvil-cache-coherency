@@ -76,7 +76,7 @@
 (define-fun |directory_ack_match#12| ((state |directory_ack_match_s|)) Bool (and (or  (|directory_ack_match#10| state) false) (or  (|directory_ack_match#11| state) false))) ; \f_ack_match
 ; yosys-smt2-wire dut.o_formal_ack_match 1
 (define-fun |directory_ack_match_n dut.o_formal_ack_match| ((state |directory_ack_match_s|)) Bool (|directory_ack_match#12| state))
-; yosys-smt2-anyinit directory_ack_match#13 1 directory.sv:1149.5
+; yosys-smt2-anyinit directory_ack_match#13 1 directory.sv:1153.5
 ; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_driver_dut_r_formal_conflicting_grant"], "smtname": 13, "smtoffset": 0, "type": "init", "width": 1}
 (declare-fun |directory_ack_match#13| (|directory_ack_match_s|) (_ BitVec 1)) ; \_witness_.anyinit_driver_dut_r_formal_conflicting_grant
 (define-fun |directory_ack_match#14| ((state |directory_ack_match_s|)) (_ BitVec 1) (ite (|directory_ack_match#5| state) (|directory_ack_match#13| state) #b0)) ; \dut.r_formal_conflicting_grant

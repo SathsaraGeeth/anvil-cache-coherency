@@ -63,6 +63,6 @@ Finding unused cells or wires in module \cache_latest_write..
 13. Executing RTLIL backend.
 Output filename: ../model/design_prep.il
 
-End of script. Logfile hash: 40cc26e093, time: 0.00s, user: 0.00s, system: 0.01s, MEM: 17.25 MB peak
+End of script. Logfile hash: 40cc26e093, time: 0.00s, user: 0.00s, system: 0.00s, MEM: 17.75 MB peak
 Yosys 0.67+92 (git sha1 30fe16c7f-dirty, Release, Clang /usr/bin/clang++ 18.1.8)
-Time spent: 34% 4x opt_clean (0 sec), 9% 1x check (0 sec), ...
+Time spent: 35% 4x opt_clean (0 sec), 8% 1x formalff (0 sec), ...

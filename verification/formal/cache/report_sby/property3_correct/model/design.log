@@ -314,6 +314,6 @@ Module directory_exclusive_owner directly or indirectly contains formal properti
 5. Executing RTLIL backend.
 Output filename: ../model/design.il
 
-End of script. Logfile hash: ffeca9dc6b, time: 0.04s, user: 0.04s, system: 0.02s, MEM: 26.37 MB peak
+End of script. Logfile hash: ffeca9dc6b, time: 0.03s, user: 0.03s, system: 0.01s, MEM: 26.95 MB peak
 Yosys 0.67+92 (git sha1 30fe16c7f-dirty, Release, Clang /usr/bin/clang++ 18.1.8)
-Time spent: 31% 2x read_slang (0 sec), 15% 5x opt_clean (0 sec), ...
+Time spent: 30% 2x read_slang (0 sec), 15% 5x opt_clean (0 sec), ...

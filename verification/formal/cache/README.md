@@ -4,6 +4,8 @@ Run these commands from this directory.
 Each property includes its formal run and simulator run; 
 `0` is correct and `1` is injected fault.
 
+### FORMAL_TOOL=yosys to choose SymbiYosys
+
 And for each there is a suggested sequence for the
 interactive simulator. Read more `/verification/simulation/README.md`
 

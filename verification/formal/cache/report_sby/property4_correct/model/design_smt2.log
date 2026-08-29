@@ -57,6 +57,6 @@ Module directory_ack_match directly or indirectly contains formal properties -> 
 6.2. Executing DEMUXMAP pass.
 Creating SMT-LIBv2 representation of module directory_ack_match.
 
-End of script. Logfile hash: 80a905e869, time: 0.00s, user: 0.00s, system: 0.01s, MEM: 17.35 MB peak
+End of script. Logfile hash: 80a905e869, time: 0.00s, user: 0.00s, system: 0.01s, MEM: 17.76 MB peak
 Yosys 0.67+92 (git sha1 30fe16c7f-dirty, Release, Clang /usr/bin/clang++ 18.1.8)
 Time spent: 46% 2x write_smt2 (0 sec), 15% 1x formalff (0 sec), ...

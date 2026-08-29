@@ -57,6 +57,6 @@ Module cache_writable_state directly or indirectly contains formal properties ->
 6.2. Executing DEMUXMAP pass.
 Creating SMT-LIBv2 representation of module cache_writable_state.
 
-End of script. Logfile hash: e89c6cb011, time: 0.00s, user: 0.00s, system: 0.01s, MEM: 16.88 MB peak
+End of script. Logfile hash: e89c6cb011, time: 0.00s, user: 0.00s, system: 0.00s, MEM: 17.25 MB peak
 Yosys 0.67+92 (git sha1 30fe16c7f-dirty, Release, Clang /usr/bin/clang++ 18.1.8)
-Time spent: 48% 2x write_smt2 (0 sec), 24% 2x read_rtlil (0 sec), ...
+Time spent: 46% 2x write_smt2 (0 sec), 24% 2x read_rtlil (0 sec), ...

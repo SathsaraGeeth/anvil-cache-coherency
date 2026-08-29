@@ -1,3 +1,17 @@
+rm -f results.xml
+"make" -f Makefile results.xml
+make[1]: Entering directory '/mnt/fileserver/prj/memory_system/verification/simulation'
+rm -f results.xml
+COCOTB_TEST_MODULES=simulation COCOTB_TESTCASE= COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=simulation_top TOPLEVEL_LANG=verilog \
+         sim_build/Vtop    release 
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.13.0rc1 interpreter at /home/geeth/miniconda3/bin/python3.13
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Verilator version 5.036 2025-04-27
+     0.00ns INFO     cocotb                             Seeding Python random module with 1787989839
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from /home/geeth/miniconda3/lib/python3.13/site-packages/cocotb
+     0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running simulation.run_simulation (1/1)
 Commands:
   load CLIENT HEX_ADDRESS
   store CLIENT HEX_ADDRESS HEX_DATA
@@ -8,6 +22,7 @@ Commands:
 mem> 
 CPURequest(client=0, id=0, op=1, address=0x300, write_data=0x11)
 Path:
+  cycle    0: CPU request accepted
   cycle    0: waiting
   cycle    1: cache.p0.s1 request [line=I]
   cycle    2: cache.p0.s2 lookup [line=I]
@@ -28,6 +43,7 @@ CPUResponse(id=0, read_data=0xc, atomic_success=True)
 
 CPURequest(client=1, id=1, op=1, address=0x308, write_data=0x22)
 Path:
+  cycle    0: CPU request accepted
   cycle    0: waiting
   cycle    1: cache.p0.s1 request [line=I]
   cycle    2: cache.p0.s2 lookup [line=I]
@@ -47,9 +63,9 @@ mem>   2430.00ns INFO     cocotb.regression                  simulation.run_simu
   2430.00ns INFO     cocotb.regression                  **************************************************************************************
                                                         ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
                                                         **************************************************************************************
-                                                        ** simulation.run_simulation      PASS        2430.00           0.02     139336.12  **
+                                                        ** simulation.run_simulation      PASS        2430.00           0.02     131520.21  **
                                                         **************************************************************************************
-                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0               2430.00           0.02     137249.65  **
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0               2430.00           0.02     129672.88  **
                                                         **************************************************************************************
 - :0: Verilog $finish
-make[1]: Leaving directory '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/simulation'
+make[1]: Leaving directory '/mnt/fileserver/prj/memory_system/verification/simulation'

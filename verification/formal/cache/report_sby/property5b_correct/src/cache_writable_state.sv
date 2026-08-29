@@ -15,7 +15,12 @@ module cache_writable_state (
     always_comb begin
         f_writable_state = f_line_state inside {LINE_M, LINE_E};
 `ifndef KILL_WRITABLE_STATE_CHECK
+`ifndef KILL_WRITABLE_STATE_ALLOW_SHARED
         f_write_commit = f_req_valid && f_req_write && f_writable_state;
+`else
+        f_write_commit = f_req_valid && f_req_write &&
+                         (f_writable_state || (f_line_state == LINE_S));
+`endif
 `else
         f_write_commit = f_req_valid && f_req_write;
 `endif

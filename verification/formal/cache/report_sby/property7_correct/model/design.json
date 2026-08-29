@@ -14,12 +14,12 @@
                 {
                   "name": "A",
                   "direction": "io",
-                  "range": [64, 0]
+                  "range": [0, 0]
                 },
                 {
                   "name": "B",
                   "direction": "io",
-                  "range": [64, 0]
+                  "range": [0, 0]
                 },
                 {
                   "name": "S",
@@ -29,55 +29,55 @@
                 {
                   "name": "Y",
                   "direction": "",
-                  "range": [64, 0]
+                  "range": [0, 0]
                 }
             ],
             "cells": [
                 {
+                  "name": "$procmux$1",
+                  "attributes": {
+                    "src": "cache_env_latest_write.sv:4.9-4.55|cache_env_latest_write.sv:3.5-4.55"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
                   "name": "$procmux$10",
                   "attributes": {
-                    "src": "cache_latest_write.sv:19.38-22.12|cache_latest_write.sv:19.18-22.12"
+                    "src": "cache_latest_write.sv:21.38-25.12|cache_latest_write.sv:21.18-25.12"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$15",
+                  "attributes": {
+                    "src": "cache_latest_write.sv:21.38-25.12|cache_latest_write.sv:21.18-25.12"
                   },
                   "parameters": {
                     "WIDTH": "00000000000000000000000001000000"
                   }
                 },
                 {
-                  "name": "$procmux$17",
+                  "name": "$procmux$26",
                   "attributes": {
                     "full_case": "00000000000000000000000000000001",
-                    "src": "cache_latest_write.sv:16.23-19.12|cache_latest_write.sv:16.9-22.12"
+                    "src": "cache_latest_write.sv:17.23-21.12|cache_latest_write.sv:17.9-25.12"
                   },
                   "parameters": {
                     "WIDTH": "00000000000000000000000000000001"
                   }
                 },
                 {
-                  "name": "$procmux$21",
+                  "name": "$procmux$30",
                   "attributes": {
                     "full_case": "00000000000000000000000000000001",
-                    "src": "cache_latest_write.sv:16.23-19.12|cache_latest_write.sv:16.9-22.12"
+                    "src": "cache_latest_write.sv:17.23-21.12|cache_latest_write.sv:17.9-25.12"
                   },
                   "parameters": {
                     "WIDTH": "00000000000000000000000001000000"
-                  }
-                },
-                {
-                  "name": "$procmux$3",
-                  "attributes": {
-                    "src": "cache_latest_write_properties.sv:4.9-6.54|cache_latest_write_properties.sv:3.5-6.54"
-                  },
-                  "parameters": {
-                    "WIDTH": "00000000000000000000000000000001"
-                  }
-                },
-                {
-                  "name": "$procmux$5",
-                  "attributes": {
-                    "src": "cache_latest_write.sv:19.38-22.12|cache_latest_write.sv:19.18-22.12"
-                  },
-                  "parameters": {
-                    "WIDTH": "00000000000000000000000000000001"
                   }
                 }
             ]
@@ -105,7 +105,7 @@
                 {
                   "name": "$driver$f_latest_write",
                   "attributes": {
-                    "src": "cache_latest_write.sv:15.5"
+                    "src": "cache_latest_write.sv:16.5"
                   },
                   "parameters": {
                     "CLK_POLARITY": "00000000000000000000000000000001",
@@ -115,7 +115,7 @@
                 {
                   "name": "$driver$f_latest_write_valid",
                   "attributes": {
-                    "src": "cache_latest_write.sv:15.5"
+                    "src": "cache_latest_write.sv:16.5"
                   },
                   "parameters": {
                     "CLK_POLARITY": "00000000000000000000000000000001",
@@ -140,7 +140,7 @@
             ],
             "cells": [
                 {
-                  "name": "$12",
+                  "name": "$14",
                   "attributes": {
                     "src": "cache_env_latest_write.sv:4.17-4.53"
                   },
@@ -178,9 +178,9 @@
             ],
             "cells": [
                 {
-                  "name": "_witness_.check_9",
+                  "name": "_witness_.check_11",
                   "attributes": {
-                    "hdlname": "_witness_ check_9",
+                    "hdlname": "_witness_ check_11",
                     "src": "cache_env_latest_write.sv:4.9-4.55"
                   },
                   "parameters": {
@@ -231,7 +231,7 @@
             ],
             "cells": [
                 {
-                  "name": "$11",
+                  "name": "$13",
                   "attributes": {
                     "src": "cache_env_latest_write.sv:4.19-4.52"
                   },

@@ -291,6 +291,6 @@ Module directory_reachability directly or indirectly contains formal properties 
 5. Executing RTLIL backend.
 Output filename: ../model/design.il
 
-End of script. Logfile hash: 4efcbe4857, time: 0.01s, user: 0.01s, system: 0.01s, MEM: 21.75 MB peak
+End of script. Logfile hash: 4efcbe4857, time: 0.01s, user: 0.01s, system: 0.01s, MEM: 22.62 MB peak
 Yosys 0.67+92 (git sha1 30fe16c7f-dirty, Release, Clang /usr/bin/clang++ 18.1.8)
-Time spent: 55% 2x read_slang (0 sec), 8% 5x opt_clean (0 sec), ...
+Time spent: 57% 2x read_slang (0 sec), 8% 5x opt_clean (0 sec), ...

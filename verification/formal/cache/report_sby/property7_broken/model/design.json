@@ -14,12 +14,12 @@
                 {
                   "name": "A",
                   "direction": "io",
-                  "range": [64, 0]
+                  "range": [0, 0]
                 },
                 {
                   "name": "B",
                   "direction": "io",
-                  "range": [64, 0]
+                  "range": [0, 0]
                 },
                 {
                   "name": "S",
@@ -29,37 +29,36 @@
                 {
                   "name": "Y",
                   "direction": "",
-                  "range": [64, 0]
+                  "range": [0, 0]
                 }
             ],
             "cells": [
                 {
                   "name": "$procmux$10",
                   "attributes": {
-                    "src": "cache_latest_write.sv:19.38-22.12|cache_latest_write.sv:19.18-22.12"
-                  },
-                  "parameters": {
-                    "WIDTH": "00000000000000000000000001000000"
-                  }
-                },
-                {
-                  "name": "$procmux$17",
-                  "attributes": {
-                    "full_case": "00000000000000000000000000000001",
-                    "src": "cache_latest_write.sv:16.23-19.12|cache_latest_write.sv:16.9-22.12"
+                    "src": "cache_latest_write.sv:21.38-25.12|cache_latest_write.sv:21.18-25.12"
                   },
                   "parameters": {
                     "WIDTH": "00000000000000000000000000000001"
                   }
                 },
                 {
-                  "name": "$procmux$21",
+                  "name": "$procmux$15",
                   "attributes": {
-                    "full_case": "00000000000000000000000000000001",
-                    "src": "cache_latest_write.sv:16.23-19.12|cache_latest_write.sv:16.9-22.12"
+                    "src": "cache_latest_write.sv:21.38-25.12|cache_latest_write.sv:21.18-25.12"
                   },
                   "parameters": {
                     "WIDTH": "00000000000000000000000001000000"
+                  }
+                },
+                {
+                  "name": "$procmux$26",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "cache_latest_write.sv:17.23-21.12|cache_latest_write.sv:17.9-25.12"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
                   }
                 },
                 {
@@ -72,12 +71,13 @@
                   }
                 },
                 {
-                  "name": "$procmux$5",
+                  "name": "$procmux$30",
                   "attributes": {
-                    "src": "cache_latest_write.sv:19.38-22.12|cache_latest_write.sv:19.18-22.12"
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "cache_latest_write.sv:17.23-21.12|cache_latest_write.sv:17.9-25.12"
                   },
                   "parameters": {
-                    "WIDTH": "00000000000000000000000000000001"
+                    "WIDTH": "00000000000000000000000001000000"
                   }
                 }
             ]
@@ -105,7 +105,7 @@
                 {
                   "name": "$driver$f_latest_write",
                   "attributes": {
-                    "src": "cache_latest_write.sv:15.5"
+                    "src": "cache_latest_write.sv:16.5"
                   },
                   "parameters": {
                     "CLK_POLARITY": "00000000000000000000000000000001",
@@ -115,7 +115,7 @@
                 {
                   "name": "$driver$f_latest_write_valid",
                   "attributes": {
-                    "src": "cache_latest_write.sv:15.5"
+                    "src": "cache_latest_write.sv:16.5"
                   },
                   "parameters": {
                     "CLK_POLARITY": "00000000000000000000000000000001",
@@ -140,7 +140,7 @@
             ],
             "cells": [
                 {
-                  "name": "$auto$opt_expr.cc:702:replace_const_cells$23",
+                  "name": "$auto$opt_expr.cc:702:replace_const_cells$32",
                   "attributes": {
 
                   },
@@ -173,7 +173,7 @@
             ],
             "cells": [
                 {
-                  "name": "$19",
+                  "name": "$21",
                   "attributes": {
                     "src": "cache_latest_write_properties.sv:5.21-6.52"
                   },
@@ -208,7 +208,7 @@
             ],
             "cells": [
                 {
-                  "name": "$18",
+                  "name": "$20",
                   "attributes": {
                     "src": "cache_latest_write_properties.sv:6.22-6.51"
                   },
@@ -238,7 +238,7 @@
             ],
             "cells": [
                 {
-                  "name": "$13",
+                  "name": "$15",
                   "attributes": {
                     "src": "cache_env_latest_write.sv:4.17-4.53"
                   },
@@ -249,7 +249,7 @@
                   }
                 },
                 {
-                  "name": "$17",
+                  "name": "$19",
                   "attributes": {
                     "src": "cache_latest_write_properties.sv:5.21-5.63"
                   },
@@ -287,9 +287,9 @@
             ],
             "cells": [
                 {
-                  "name": "_witness_.check_10",
+                  "name": "_witness_.check_12",
                   "attributes": {
-                    "hdlname": "_witness_ check_10",
+                    "hdlname": "_witness_ check_12",
                     "src": "cache_env_latest_write.sv:4.9-4.55"
                   },
                   "parameters": {
@@ -340,7 +340,7 @@
             ],
             "cells": [
                 {
-                  "name": "$12",
+                  "name": "$14",
                   "attributes": {
                     "src": "cache_env_latest_write.sv:4.19-4.52"
                   },
@@ -353,7 +353,7 @@
                   }
                 },
                 {
-                  "name": "$16",
+                  "name": "$18",
                   "attributes": {
                     "src": "cache_latest_write_properties.sv:5.23-5.62"
                   },

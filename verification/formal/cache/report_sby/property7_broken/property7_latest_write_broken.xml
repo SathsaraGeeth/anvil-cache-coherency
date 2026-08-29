@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <testsuites>
-<testsuite timestamp="2026-08-28T22:27:43" hostname="geeth" package="property7_latest_write" id="0" name="broken" tests="1" errors="0" failures="2" time="0" skipped="0">
+<testsuite timestamp="2026-08-29T12:12:16" hostname="geeth" package="property7_latest_write" id="0" name="broken" tests="1" errors="0" failures="2" time="0" skipped="0">
 <properties>
 <property name="os" value="Linux"/>
 <property name="expect" value="PASS"/>
@@ -12,39 +12,39 @@
 <testcase classname="broken" name="Property ASSERT in cache_latest_write at cache_latest_write_properties.sv:4.9-6.54" time="0" type="ASSERT" location="cache_latest_write_properties.sv:4.9-6.54" id="completed_read_observes_latest_write_assert" tracefile="engine_0/trace.vcd">
 <failure type="ASSERT" message="Property ASSERT in cache_latest_write at cache_latest_write_properties.sv:4.9-6.54 failed. Trace file: engine_0/trace.vcd" />
 </testcase>
-<system-out>SBY 22:27:42 [report_sby/property7_broken] Removing directory '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/cache/report_sby/property7_broken'.
-SBY 22:27:42 [report_sby/property7_broken] Copy '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/cache/../../../rtl/common/core_pkg.sv' to '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/cache/report_sby/property7_broken/src/core_pkg.sv'.
-SBY 22:27:42 [report_sby/property7_broken] Copy '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/cache/env/cache_latest_write.sv' to '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/cache/report_sby/property7_broken/src/cache_latest_write.sv'.
-SBY 22:27:42 [report_sby/property7_broken] Copy '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/cache/env/cache_env_latest_write.sv' to '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/cache/report_sby/property7_broken/src/cache_env_latest_write.sv'.
-SBY 22:27:42 [report_sby/property7_broken] Copy '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/cache/properties/cache_latest_write_properties.sv' to '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/cache/report_sby/property7_broken/src/cache_latest_write_properties.sv'.
-SBY 22:27:42 [report_sby/property7_broken] engine_0: smtbmc boolector
-SBY 22:27:42 [report_sby/property7_broken] base: starting process &quot;cd report_sby/property7_broken/src; yosys -ql ../model/design.log ../model/design.ys&quot;
-SBY 22:27:42 [report_sby/property7_broken] base: finished (returncode=0)
-SBY 22:27:42 [report_sby/property7_broken] prep: starting process &quot;cd report_sby/property7_broken/model; yosys -ql design_prep.log design_prep.ys&quot;
-SBY 22:27:42 [report_sby/property7_broken] prep: finished (returncode=0)
-SBY 22:27:42 [report_sby/property7_broken] smt2: starting process &quot;cd report_sby/property7_broken/model; yosys -ql design_smt2.log design_smt2.ys&quot;
-SBY 22:27:42 [report_sby/property7_broken] smt2: finished (returncode=0)
-SBY 22:27:42 [report_sby/property7_broken] engine_0: starting process &quot;cd report_sby/property7_broken; yosys-smtbmc -s boolector --presat --unroll --noprogress -t 8  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2&quot;
-SBY 22:27:42 [report_sby/property7_broken] engine_0: ##   0:00:00  Solver: boolector
-SBY 22:27:42 [report_sby/property7_broken] engine_0: ##   0:00:00  Checking assumptions in step 0..
-SBY 22:27:42 [report_sby/property7_broken] engine_0: ##   0:00:00  Checking assertions in step 0..
-SBY 22:27:42 [report_sby/property7_broken] engine_0: ##   0:00:00  Checking assumptions in step 1..
-SBY 22:27:42 [report_sby/property7_broken] engine_0: ##   0:00:00  Checking assertions in step 1..
-SBY 22:27:42 [report_sby/property7_broken] engine_0: ##   0:00:00  BMC failed!
-SBY 22:27:42 [report_sby/property7_broken] engine_0: ##   0:00:00  Assert failed in cache_latest_write: completed_read_observes_latest_write_assert
-SBY 22:27:42 [report_sby/property7_broken] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace.vcd
-SBY 22:27:42 [report_sby/property7_broken] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace_tb.v
-SBY 22:27:42 [report_sby/property7_broken] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace.smtc
-SBY 22:27:42 [report_sby/property7_broken] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace.yw
-SBY 22:27:42 [report_sby/property7_broken] engine_0: ##   0:00:00  Status: failed
-SBY 22:27:43 [report_sby/property7_broken] engine_0: finished (returncode=1)
-SBY 22:27:43 [report_sby/property7_broken] engine_0: Status returned by engine: FAIL
-SBY 22:27:43 [report_sby/property7_broken] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
-SBY 22:27:43 [report_sby/property7_broken] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
-SBY 22:27:43 [report_sby/property7_broken] summary: engine_0 (smtbmc boolector) returned FAIL
-SBY 22:27:43 [report_sby/property7_broken] summary: counterexample trace: report_sby/property7_broken/engine_0/trace.vcd
-SBY 22:27:43 [report_sby/property7_broken] summary:   failed assertion cache_latest_write.completed_read_observes_latest_write_assert at cache_latest_write_properties.sv:4.9-6.54 step 1
-SBY 22:27:43 [report_sby/property7_broken] DONE (FAIL, rc=2)
+<system-out>SBY 12:12:16 [report_sby/property7_broken] Removing directory '/mnt/fileserver/prj/memory_system/verification/formal/cache/report_sby/property7_broken'.
+SBY 12:12:16 [report_sby/property7_broken] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/../../../rtl/common/core_pkg.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/report_sby/property7_broken/src/core_pkg.sv'.
+SBY 12:12:16 [report_sby/property7_broken] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/env/cache_latest_write.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/report_sby/property7_broken/src/cache_latest_write.sv'.
+SBY 12:12:16 [report_sby/property7_broken] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/env/cache_env_latest_write.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/report_sby/property7_broken/src/cache_env_latest_write.sv'.
+SBY 12:12:16 [report_sby/property7_broken] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/properties/cache_latest_write_properties.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/report_sby/property7_broken/src/cache_latest_write_properties.sv'.
+SBY 12:12:16 [report_sby/property7_broken] engine_0: smtbmc boolector
+SBY 12:12:16 [report_sby/property7_broken] base: starting process &quot;cd report_sby/property7_broken/src; yosys -ql ../model/design.log ../model/design.ys&quot;
+SBY 12:12:16 [report_sby/property7_broken] base: finished (returncode=0)
+SBY 12:12:16 [report_sby/property7_broken] prep: starting process &quot;cd report_sby/property7_broken/model; yosys -ql design_prep.log design_prep.ys&quot;
+SBY 12:12:16 [report_sby/property7_broken] prep: finished (returncode=0)
+SBY 12:12:16 [report_sby/property7_broken] smt2: starting process &quot;cd report_sby/property7_broken/model; yosys -ql design_smt2.log design_smt2.ys&quot;
+SBY 12:12:16 [report_sby/property7_broken] smt2: finished (returncode=0)
+SBY 12:12:16 [report_sby/property7_broken] engine_0: starting process &quot;cd report_sby/property7_broken; yosys-smtbmc -s boolector --presat --unroll --noprogress -t 8  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2&quot;
+SBY 12:12:16 [report_sby/property7_broken] engine_0: ##   0:00:00  Solver: boolector
+SBY 12:12:16 [report_sby/property7_broken] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY 12:12:16 [report_sby/property7_broken] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY 12:12:16 [report_sby/property7_broken] engine_0: ##   0:00:00  Checking assumptions in step 1..
+SBY 12:12:16 [report_sby/property7_broken] engine_0: ##   0:00:00  Checking assertions in step 1..
+SBY 12:12:16 [report_sby/property7_broken] engine_0: ##   0:00:00  BMC failed!
+SBY 12:12:16 [report_sby/property7_broken] engine_0: ##   0:00:00  Assert failed in cache_latest_write: completed_read_observes_latest_write_assert
+SBY 12:12:16 [report_sby/property7_broken] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace.vcd
+SBY 12:12:16 [report_sby/property7_broken] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace_tb.v
+SBY 12:12:16 [report_sby/property7_broken] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace.smtc
+SBY 12:12:16 [report_sby/property7_broken] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace.yw
+SBY 12:12:16 [report_sby/property7_broken] engine_0: ##   0:00:00  Status: failed
+SBY 12:12:16 [report_sby/property7_broken] engine_0: finished (returncode=1)
+SBY 12:12:16 [report_sby/property7_broken] engine_0: Status returned by engine: FAIL
+SBY 12:12:16 [report_sby/property7_broken] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 12:12:16 [report_sby/property7_broken] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 12:12:16 [report_sby/property7_broken] summary: engine_0 (smtbmc boolector) returned FAIL
+SBY 12:12:16 [report_sby/property7_broken] summary: counterexample trace: report_sby/property7_broken/engine_0/trace.vcd
+SBY 12:12:16 [report_sby/property7_broken] summary:   failed assertion cache_latest_write.completed_read_observes_latest_write_assert at cache_latest_write_properties.sv:4.9-6.54 step 1
+SBY 12:12:16 [report_sby/property7_broken] DONE (FAIL, rc=2)
 </system-out>
 <system-err>
 </system-err>

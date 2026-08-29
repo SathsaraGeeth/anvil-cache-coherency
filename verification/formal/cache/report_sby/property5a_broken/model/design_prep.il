@@ -220,7 +220,7 @@ module \directory_stability
     connect \A $auto$async2sync.cc:116:execute$22
     connect \EN $auto$async2sync.cc:107:execute$18
   end
-  attribute \src "directory.sv:1167.13-1167.71|directory.sv:1166.9-1168.12"
+  attribute \src "directory.sv:1171.13-1171.71|directory.sv:1170.9-1172.12"
   cell $mux $procmux$4
     parameter \WIDTH 8
     connect \Y \f_rsp_next [11:4]
@@ -228,7 +228,7 @@ module \directory_stability
     connect \B $83y
     connect \A \f_rsp [11:4]
   end
-  attribute \src "directory.sv:1170.13-1170.71|directory.sv:1169.9-1171.12"
+  attribute \src "directory.sv:1174.13-1174.71|directory.sv:1173.9-1175.12"
   cell $mux $procmux$2
     parameter \WIDTH 8
     connect \Y \f_snp_next [9:2]
@@ -244,7 +244,7 @@ module \directory_stability
     connect \B 1'1
     connect \A 1'0
   end
-  attribute \src "directory.sv:1170.42-1170.70"
+  attribute \src "directory.sv:1174.42-1174.70"
   cell $add $87
     parameter \Y_WIDTH 8
     parameter \B_WIDTH 1
@@ -255,7 +255,7 @@ module \directory_stability
     connect \B 1'1
     connect \A \f_snp [9:2]
   end
-  attribute \src "directory.sv:1167.42-1167.70"
+  attribute \src "directory.sv:1171.42-1171.70"
   cell $add $83
     parameter \Y_WIDTH 8
     parameter \B_WIDTH 1

@@ -109,6 +109,6 @@ Finding unused cells or wires in module \latest_write_anvil..
 13. Executing RTLIL backend.
 Output filename: ../model/design_prep.il
 
-End of script. Logfile hash: 0c9a2d7460, time: 0.01s, user: 0.01s, system: 0.01s, MEM: 19.18 MB peak
+End of script. Logfile hash: 0c9a2d7460, time: 0.01s, user: 0.02s, system: 0.00s, MEM: 19.03 MB peak
 Yosys 0.67+92 (git sha1 30fe16c7f-dirty, Release, Clang /usr/bin/clang++ 18.1.8)
-Time spent: 44% 5x opt_clean (0 sec), 13% 2x opt_dff (0 sec), ...
+Time spent: 43% 5x opt_clean (0 sec), 13% 2x opt_dff (0 sec), ...

@@ -9,16 +9,16 @@ module testbench(input clock, output reg genclock);
   reg genclock = 1;
   reg [31:0] cycle = 0;
   reg [0:0] PI_f_req_valid;
-  reg [0:0] PI_f_req_write;
-  reg [0:0] PI_i_clk;
   reg [3:0] PI_f_line_state;
+  reg [0:0] PI_f_req_write;
   reg [0:0] PI_i_rst_n;
+  reg [0:0] PI_i_clk;
   cache_writable_state UUT (
     .f_req_valid(PI_f_req_valid),
-    .f_req_write(PI_f_req_write),
-    .i_clk(PI_i_clk),
     .f_line_state(PI_f_line_state),
-    .i_rst_n(PI_i_rst_n)
+    .f_req_write(PI_f_req_write),
+    .i_rst_n(PI_i_rst_n),
+    .i_clk(PI_i_clk)
   );
 `ifndef VERILATOR
   initial begin
@@ -42,19 +42,19 @@ module testbench(input clock, output reg genclock);
 
     // state 0
     PI_f_req_valid = 1'b1;
-    PI_f_req_write = 1'b1;
-    PI_i_clk = 1'b0;
     PI_f_line_state = 4'b0010;
+    PI_f_req_write = 1'b1;
     PI_i_rst_n = 1'b1;
+    PI_i_clk = 1'b0;
   end
   always @(posedge clock) begin
     // state 1
     if (cycle == 0) begin
       PI_f_req_valid <= 1'b0;
-      PI_f_req_write <= 1'b0;
-      PI_i_clk <= 1'b0;
       PI_f_line_state <= 4'b0011;
+      PI_f_req_write <= 1'b0;
       PI_i_rst_n <= 1'b1;
+      PI_i_clk <= 1'b0;
     end
 
     genclock <= cycle < 1;

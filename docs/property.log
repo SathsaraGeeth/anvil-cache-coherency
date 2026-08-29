@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.8.5)  29 AUG 2026 11:20
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.8.5)  29 AUG 2026 12:26
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -461,77 +461,77 @@ File: lstlang1.sty 2023/02/27 1.9 listings language file
 (/usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty
 File: lstlang1.sty 2023/02/27 1.9 listings language file
 )
-Underfull \hbox (badness 10000) in paragraph at lines 163--164
+Underfull \hbox (badness 10000) in paragraph at lines 164--165
 []\OT1/cmr/m/n/10.95 Correct RTL: \OT1/cmtt/m/n/10 verification/formal/cache/re
 ports/property1[]formal[]correct.log\OT1/cmr/m/n/10.95 :
  []
 
 [2]
-Underfull \hbox (badness 2662) in paragraph at lines 219--220
+Underfull \hbox (badness 2662) in paragraph at lines 220--221
 []\OT1/cmtt/m/n/10 verification/formal/cache/reports/property1[]anvil[]formal[]
 correct.log\OT1/cmr/m/n/10.95 : \OT1/cmtt/m/n/10 PASSED[]BOUND\OT1/cmr/m/n/10.9
 5 ,
  []
 
 [3] [4]
-Underfull \hbox (badness 10000) in paragraph at lines 332--333
+Underfull \hbox (badness 10000) in paragraph at lines 333--334
 []\OT1/cmr/m/n/10.95 Compiler: both \OT1/cmtt/m/n/10 property2[]anvil[]compiler
 []correct.log \OT1/cmr/m/n/10.95 and
  []
 
 [5] [6]
 LaTeX Font Info:    Trying to load font information for TS1+cmtt on input line 
-514.
+515.
  (/usr/share/texlive/texmf-dist/tex/latex/base/ts1cmtt.fd
 File: ts1cmtt.fd 2023/04/13 v2.5m Standard LaTeX font definitions
 ) [7] [8]
-Underfull \hbox (badness 10000) in paragraph at lines 586--587
+Underfull \hbox (badness 10000) in paragraph at lines 587--588
 \OT1/cmr/m/n/10.95 Flags: \OT1/cmtt/m/n/10 BREAK[]SNOOP[]ACK[]MATCH=1\OT1/cmr/m
 /n/10.95 , \OT1/cmtt/m/n/10 KILL[]SNOOP[]ACK[]MATCH\OT1/cmr/m/n/10.95 ; sim-u-l
 a-tor in-jec-tion
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 602--603
+Underfull \hbox (badness 10000) in paragraph at lines 603--604
 []\OT1/cmr/m/n/10.95 Compiler re-ports: \OT1/cmtt/m/n/10 property4[]anvil[]comp
 iler[]correct.log \OT1/cmr/m/n/10.95 and
  []
 
 
-Underfull \hbox (badness 1281) in paragraph at lines 603--604
+Underfull \hbox (badness 1281) in paragraph at lines 604--605
 []\OT1/cmr/m/n/10.95 Formal re-ports: \OT1/cmtt/m/n/10 property4[]anvil[]formal
 []correct.log \OT1/cmr/m/n/10.95 is \OT1/cmtt/m/n/10 PASSED[]BOUND \OT1/cmr/m/n
 /10.95 at depth 12;
  []
 
 [9]
-Underfull \hbox (badness 1348) in paragraph at lines 683--684
+Underfull \hbox (badness 1348) in paragraph at lines 684--685
 []\OT1/cmr/m/n/10.95 Correct RTL: \OT1/cmtt/m/n/10 property5[]formal[]correct.l
 og\OT1/cmr/m/n/10.95 : both re-sponse and snoop prop-er-ties
  []
 
 
-Underfull \hbox (badness 2809) in paragraph at lines 702--706
+Underfull \hbox (badness 2809) in paragraph at lines 703--707
 \OT1/cmr/m/n/10.95 It vi-o-lates the valid-retention con-junct di-rectly. The c
 or-rect run is \OT1/cmtt/m/n/10 PASSED[]BOUND\OT1/cmr/m/n/10.95 ;
  []
 
 
-Underfull \hbox (badness 1107) in paragraph at lines 702--706
+Underfull \hbox (badness 1107) in paragraph at lines 703--707
 \OT1/cmr/m/n/10.95 the in-jected run is \OT1/cmtt/m/n/10 FAILED\OT1/cmr/m/n/10.
 95 , depth 8. Re-ports: \OT1/cmtt/m/n/10 property5[]formal[]alt[]correct.log \O
 T1/cmr/m/n/10.95 and
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 707--708
+Underfull \hbox (badness 10000) in paragraph at lines 708--709
 \OT1/cmr/m/n/10.95 Flags: \OT1/cmtt/m/n/10 BREAK[]STALLED[]OUTPUT[]STABILITY=1\
 OT1/cmr/m/n/10.95 , \OT1/cmtt/m/n/10 KILL[]STALLED[]OUTPUT[]STABILITY\OT1/cmr/m
 /n/10.95 ; COI:
  []
 
 [10] [11]
-Underfull \hbox (badness 10000) in paragraph at lines 842--844
+Underfull \hbox (badness 10000) in paragraph at lines 843--845
 []$\OT1/cmtt/m/n/10.95 property5 _ write _ state _ simulation _ correct . log$ 
 \OT1/cmr/m/n/10.95 and $\OT1/cmtt/m/n/10.95 property5 _ write _ state _
  []
@@ -568,7 +568,7 @@ nts/cm/cmti10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm
 /cmtt10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt9
 .pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.
 pfb>
-Output written on property.pdf (24 pages, 268868 bytes).
+Output written on property.pdf (24 pages, 268877 bytes).
 PDF statistics:
  865 PDF objects out of 1000 (max. 8388607)
  802 compressed objects within 9 object streams

@@ -58,6 +58,6 @@ Module cache_transient_state directly or indirectly contains formal properties -
 6.2. Executing DEMUXMAP pass.
 Creating SMT-LIBv2 representation of module cache_transient_state.
 
-End of script. Logfile hash: a06b440ee2, time: 0.00s, user: 0.00s, system: 0.01s, MEM: 17.12 MB peak
+End of script. Logfile hash: a06b440ee2, time: 0.00s, user: 0.00s, system: 0.01s, MEM: 17.38 MB peak
 Yosys 0.67+92 (git sha1 30fe16c7f-dirty, Release, Clang /usr/bin/clang++ 18.1.8)
 Time spent: 65% 2x write_smt2 (0 sec), 18% 2x read_rtlil (0 sec), ...

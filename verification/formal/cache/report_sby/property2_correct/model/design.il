@@ -256,7 +256,7 @@ module \directory_scoreboard
     connect \ARGS { }
     connect \A $238y
   end
-  attribute \src "directory.sv:969.36"
+  attribute \src "directory.sv:973.36"
   attribute \hdlname "dut r_scoreboard"
   cell $mem_v2 \dut.r_scoreboard
     parameter \WR_WIDE_CONTINUATION 14'00000000000000
@@ -291,7 +291,7 @@ module \directory_scoreboard
     connect \RD_ARST 2'00
     connect \RD_ADDR 2'10
   end
-  attribute \src "directory.sv:1078.23-1081.12|directory.sv:1078.9-1101.12"
+  attribute \src "directory.sv:1082.23-1085.12|directory.sv:1082.9-1105.12"
   attribute \full_case 1
   cell $mux $procmux$90
     parameter \WIDTH 1
@@ -300,7 +300,7 @@ module \directory_scoreboard
     connect \B $procmux$63_Y
     connect \A 1'0
   end
-  attribute \src "directory.sv:1083.17-1093.20|directory.sv:1082.13-1094.16"
+  attribute \src "directory.sv:1087.17-1097.20|directory.sv:1086.13-1098.16"
   cell $mux $procmux$87
     parameter \WIDTH 1
     connect \Y $procmux$63_Y
@@ -308,7 +308,7 @@ module \directory_scoreboard
     connect \B $procmux$61_Y
     connect \A 1'0
   end
-  attribute \src "directory.sv:1083.43-1088.20|directory.sv:1083.17-1093.20"
+  attribute \src "directory.sv:1087.43-1092.20|directory.sv:1087.17-1097.20"
   attribute \full_case 1
   cell $mux $procmux$85
     parameter \WIDTH 1
@@ -317,7 +317,7 @@ module \directory_scoreboard
     connect \B 1'1
     connect \A 1'0
   end
-  attribute \src "directory.sv:1078.23-1081.12|directory.sv:1078.9-1101.12"
+  attribute \src "directory.sv:1082.23-1085.12|directory.sv:1082.9-1105.12"
   attribute \full_case 1
   cell $mux $procmux$42
     parameter \WIDTH 1
@@ -326,7 +326,7 @@ module \directory_scoreboard
     connect \B $procmux$31_Y
     connect \A 1'0
   end
-  attribute \src "directory.sv:1083.17-1093.20|directory.sv:1082.13-1094.16"
+  attribute \src "directory.sv:1087.17-1097.20|directory.sv:1086.13-1098.16"
   cell $mux $procmux$31
     parameter \WIDTH 1
     connect \Y $procmux$31_Y
@@ -334,7 +334,7 @@ module \directory_scoreboard
     connect \B $procmux$29_Y
     connect \A 1'0
   end
-  attribute \src "directory.sv:1083.43-1088.20|directory.sv:1083.17-1093.20"
+  attribute \src "directory.sv:1087.43-1092.20|directory.sv:1087.17-1097.20"
   attribute \full_case 1
   cell $mux $procmux$29
     parameter \WIDTH 1
@@ -343,7 +343,7 @@ module \directory_scoreboard
     connect \B 1'0
     connect \A 1'1
   end
-  attribute \src "directory.sv:1078.23-1081.12|directory.sv:1078.9-1101.12"
+  attribute \src "directory.sv:1082.23-1085.12|directory.sv:1082.9-1105.12"
   attribute \full_case 1
   cell $mux $procmux$26
     parameter \WIDTH 1
@@ -352,7 +352,7 @@ module \directory_scoreboard
     connect \B $procmux$13_Y
     connect \A 1'0
   end
-  attribute \src "directory.sv:1095.81-1100.16|directory.sv:1095.13-1100.16"
+  attribute \src "directory.sv:1099.81-1104.16|directory.sv:1099.13-1104.16"
   cell $mux $procmux$23
     parameter \WIDTH 1
     connect \Y $procmux$13_Y
@@ -368,7 +368,7 @@ module \directory_scoreboard
     connect \B 1'1
     connect \A 1'0
   end
-  attribute \src "directory.sv:1050.27-1050.75"
+  attribute \src "directory.sv:1054.27-1054.75"
   cell $logic_or $98
     parameter \Y_WIDTH 1
     parameter \B_WIDTH 1
@@ -379,7 +379,7 @@ module \directory_scoreboard
     connect \B $104y
     connect \A $101y
   end
-  attribute \src "directory.sv:1049.27-1049.79"
+  attribute \src "directory.sv:1053.27-1053.79"
   cell $mux $91
     parameter \WIDTH 1
     connect \Y \dut.w_free_slot [0]
@@ -387,7 +387,7 @@ module \directory_scoreboard
     connect \B 1'1
     connect \A 1'0
   end
-  attribute \src "directory.sv:977.39-977.83"
+  attribute \src "directory.sv:981.39-981.83"
   cell $eq $85
     parameter \Y_WIDTH 1
     parameter \B_WIDTH 64
@@ -439,7 +439,7 @@ module \directory_scoreboard
     connect \B \dut.o_cpu_req_allow [0]
     connect \A \f_req_valid_0
   end
-  attribute \src "directory.sv:1096.17-1096.46"
+  attribute \src "directory.sv:1100.17-1100.46"
   cell $mux $183
     parameter \WIDTH 1
     connect \Y $183y [73]
@@ -447,7 +447,7 @@ module \directory_scoreboard
     connect \B 1'1
     connect \A 1'0
   end
-  attribute \src "directory.sv:1089.21-1089.50"
+  attribute \src "directory.sv:1093.21-1093.50"
   cell $mux $169
     parameter \WIDTH 1
     connect \Y $169y [73]
@@ -455,7 +455,7 @@ module \directory_scoreboard
     connect \B 1'1
     connect \A 1'0
   end
-  attribute \src "directory.sv:1084.21-1084.50"
+  attribute \src "directory.sv:1088.21-1088.50"
   cell $mux $157
     parameter \WIDTH 1
     connect \Y $157y [73]
@@ -463,7 +463,7 @@ module \directory_scoreboard
     connect \B 1'1
     connect \A 1'0
   end
-  attribute \src "directory.sv:1083.21-1083.41"
+  attribute \src "directory.sv:1087.21-1087.41"
   cell $logic_not $154
     parameter \Y_WIDTH 1
     parameter \A_WIDTH 9
@@ -471,7 +471,7 @@ module \directory_scoreboard
     connect \Y $154y
     connect \A { 8'00000000 \dut.w_free_slot [0] }
   end
-  attribute \src "directory.sv:1079.13-1079.34"
+  attribute \src "directory.sv:1083.13-1083.34"
   cell $mux $148
     parameter \WIDTH 1
     connect \Y $148y [0]
@@ -479,7 +479,7 @@ module \directory_scoreboard
     connect \B 1'0
     connect \A 1'1
   end
-  attribute \src "directory.sv:1069.30-1070.66"
+  attribute \src "directory.sv:1073.30-1074.66"
   cell $logic_or $142
     parameter \Y_WIDTH 1
     parameter \B_WIDTH 1
@@ -490,7 +490,7 @@ module \directory_scoreboard
     connect \B $141y
     connect \A $139y
   end
-  attribute \src "directory.sv:1070.31-1070.65"
+  attribute \src "directory.sv:1074.31-1074.65"
   cell $logic_and $141
     parameter \Y_WIDTH 1
     parameter \B_WIDTH 1
@@ -501,7 +501,7 @@ module \directory_scoreboard
     connect \B \dut.w_slot_found [1]
     connect \A $140y
   end
-  attribute \src "directory.sv:1070.31-1070.46"
+  attribute \src "directory.sv:1074.31-1074.46"
   cell $logic_not $140
     parameter \Y_WIDTH 1
     parameter \A_WIDTH 1
@@ -509,7 +509,7 @@ module \directory_scoreboard
     connect \Y $140y
     connect \A \dut.w_line_busy [1]
   end
-  attribute \src "directory.sv:1069.30-1069.49"
+  attribute \src "directory.sv:1073.30-1073.49"
   cell $logic_not $139
     parameter \Y_WIDTH 1
     parameter \A_WIDTH 1
@@ -517,7 +517,7 @@ module \directory_scoreboard
     connect \Y $139y
     connect \A \f_req_valid_1
   end
-  attribute \src "directory.sv:1067.30-1068.66"
+  attribute \src "directory.sv:1071.30-1072.66"
   cell $logic_or $138
     parameter \Y_WIDTH 1
     parameter \B_WIDTH 1
@@ -528,7 +528,7 @@ module \directory_scoreboard
     connect \B $137y
     connect \A $135y
   end
-  attribute \src "directory.sv:1068.31-1068.65"
+  attribute \src "directory.sv:1072.31-1072.65"
   cell $logic_and $137
     parameter \Y_WIDTH 1
     parameter \B_WIDTH 1
@@ -539,7 +539,7 @@ module \directory_scoreboard
     connect \B \dut.w_slot_found [0]
     connect \A $136y
   end
-  attribute \src "directory.sv:1068.31-1068.46"
+  attribute \src "directory.sv:1072.31-1072.46"
   cell $logic_not $136
     parameter \Y_WIDTH 1
     parameter \A_WIDTH 1
@@ -547,7 +547,7 @@ module \directory_scoreboard
     connect \Y $136y
     connect \A \dut.w_line_busy [0]
   end
-  attribute \src "directory.sv:1067.30-1067.49"
+  attribute \src "directory.sv:1071.30-1071.49"
   cell $logic_not $135
     parameter \Y_WIDTH 1
     parameter \A_WIDTH 1
@@ -555,7 +555,7 @@ module \directory_scoreboard
     connect \Y $135y
     connect \A \f_req_valid_0
   end
-  attribute \src "directory.sv:1058.26-1064.54"
+  attribute \src "directory.sv:1062.26-1068.54"
   cell $logic_or $134
     parameter \Y_WIDTH 1
     parameter \B_WIDTH 1
@@ -566,7 +566,7 @@ module \directory_scoreboard
     connect \B \f_req_valid_0
     connect \A \dut.w_line_busy [0]
   end
-  attribute \src "directory.sv:1060.14-1061.77"
+  attribute \src "directory.sv:1064.14-1065.77"
   cell $logic_and $130
     parameter \Y_WIDTH 1
     parameter \B_WIDTH 1
@@ -577,7 +577,7 @@ module \directory_scoreboard
     connect \B $116y
     connect \A \f_slot_1_valid
   end
-  attribute \src "directory.sv:1061.14-1061.76"
+  attribute \src "directory.sv:1065.14-1065.76"
   cell $eq $129
     parameter \Y_WIDTH 1
     parameter \B_WIDTH 9
@@ -588,7 +588,7 @@ module \directory_scoreboard
     connect \B 9'100000000
     connect \A $103 [72:9]
   end
-  attribute \src "directory.sv:1054.26-1057.78"
+  attribute \src "directory.sv:1058.26-1061.78"
   cell $logic_or $118
     parameter \Y_WIDTH 1
     parameter \B_WIDTH 1
@@ -599,7 +599,7 @@ module \directory_scoreboard
     connect \B $117y
     connect \A $111y
   end
-  attribute \src "directory.sv:1054.27-1055.77"
+  attribute \src "directory.sv:1058.27-1059.77"
   cell $logic_and $111
     parameter \Y_WIDTH 1
     parameter \B_WIDTH 1
@@ -610,7 +610,7 @@ module \directory_scoreboard
     connect \B $110y
     connect \A \f_slot_0_valid
   end
-  attribute \src "directory.sv:1055.14-1055.76"
+  attribute \src "directory.sv:1059.14-1059.76"
   cell $eq $110
     parameter \Y_WIDTH 1
     parameter \B_WIDTH 9
@@ -621,7 +621,7 @@ module \directory_scoreboard
     connect \B 9'100000000
     connect \A $100 [72:9]
   end
-  attribute \src "directory.sv:1052.27-1052.75"
+  attribute \src "directory.sv:1056.27-1056.75"
   cell $logic_and $105
     parameter \Y_WIDTH 1
     parameter \B_WIDTH 1
@@ -632,7 +632,7 @@ module \directory_scoreboard
     connect \B $104y
     connect \A $101y
   end
-  attribute \src "directory.sv:1052.53-1052.75"
+  attribute \src "directory.sv:1056.53-1056.75"
   cell $logic_not $104
     parameter \Y_WIDTH 1
     parameter \A_WIDTH 1
@@ -640,7 +640,7 @@ module \directory_scoreboard
     connect \Y $104y
     connect \A \f_slot_1_valid
   end
-  attribute \src "directory.sv:1052.27-1052.49"
+  attribute \src "directory.sv:1056.27-1056.49"
   cell $logic_not $101
     parameter \Y_WIDTH 1
     parameter \A_WIDTH 1

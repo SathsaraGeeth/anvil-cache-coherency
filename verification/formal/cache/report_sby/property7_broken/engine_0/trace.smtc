@@ -1,6 +1,6 @@
 initial
-assume (= [$auto$async2sync.cc:107:execute$31] false)
-assume (= [$auto$async2sync.cc:116:execute$35] true)
+assume (= [$auto$async2sync.cc:107:execute$40] false)
+assume (= [$auto$async2sync.cc:116:execute$44] true)
 assume (= [f_latest_write] #b0000000000000000000000000000000000000000000000000000000000000000)
 assume (= [f_latest_write_valid] true)
 

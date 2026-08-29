@@ -85,16 +85,6 @@ SymbiYosys flow and are HWC-only. HWC reports are under
 \code{verification/formal/cache/reports/}; SymbiYosys work directories are
 under \code{verification/formal/cache/report\_sby/}.
 
-\paragraph{SymbiYosys revalidation (2026-08-29).}
-All currently supported SymbiYosys jobs were rerun with the pinned OSS CAD
-Suite and Boolector backend. The correct and injected-fault variants of
-Properties 1, 2, 3, 4, 5a, 5b, 6, and 7 produced the expected result in every
-case: all eight correct configurations passed and all eight faulty
-configurations produced an assertion counterexample. The generated-Anvil
-latest-write model for Property 7 was included in those eight pairs. The
-reachability job also passed and covered direct grant, snoop--ACK--grant, both
-client acceptances, and bus-lock response. Properties 8--10 were not run by
-SymbiYosys because they remain HWC-only temporal liveness checks.
 
 \bigskip
 \noindent A quick notational note used throughout: for cache $i$,
@@ -134,7 +124,7 @@ end
 \end{lstlisting}
 
 \paragraph{Failure modes detected.}
-Because the directory is a shared resource, this class of bug does not corrupt
+Event though the directory is a shared resource, this class of bug does not corrupt
 directory entries themselves (those remain protected), but responses can be
 lost. If the guards around the directory response ports and other shared
 resources are also removed, unintended requesters may update the directory,

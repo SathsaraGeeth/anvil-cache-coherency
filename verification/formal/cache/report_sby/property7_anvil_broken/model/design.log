@@ -286,6 +286,6 @@ Module latest_write_anvil directly or indirectly contains formal properties -> s
 5. Executing RTLIL backend.
 Output filename: ../model/design.il
 
-End of script. Logfile hash: 2a4c962828, time: 0.02s, user: 0.02s, system: 0.00s, MEM: 23.59 MB peak
+End of script. Logfile hash: 2a4c962828, time: 0.02s, user: 0.02s, system: 0.01s, MEM: 23.68 MB peak
 Yosys 0.67+92 (git sha1 30fe16c7f-dirty, Release, Clang /usr/bin/clang++ 18.1.8)
-Time spent: 25% 2x read_slang (0 sec), 23% 5x opt_clean (0 sec), ...
+Time spent: 24% 5x opt_clean (0 sec), 21% 2x read_slang (0 sec), ...

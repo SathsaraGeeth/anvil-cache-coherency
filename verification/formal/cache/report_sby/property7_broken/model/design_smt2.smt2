@@ -2,22 +2,22 @@
 ; yosys-smt2-module cache_latest_write
 (declare-sort |cache_latest_write_s| 0)
 (declare-fun |cache_latest_write_is| (|cache_latest_write_s|) Bool)
-; yosys-smt2-witness {"offset": 0, "path": ["$auto$async2sync.cc:107:execute$31"], "smtname": 0, "smtoffset": 0, "type": "reg", "width": 1}
-(declare-fun |cache_latest_write#0| (|cache_latest_write_s|) (_ BitVec 1)) ; $auto$async2sync.cc:107:execute$31
-; yosys-smt2-register $auto$async2sync.cc:107:execute$31 1
-(define-fun |cache_latest_write_n $auto$async2sync.cc:107:execute$31| ((state |cache_latest_write_s|)) Bool (= ((_ extract 0 0) (|cache_latest_write#0| state)) #b1))
-; yosys-smt2-witness {"offset": 0, "path": ["$auto$async2sync.cc:116:execute$35"], "smtname": 1, "smtoffset": 0, "type": "reg", "width": 1}
-(declare-fun |cache_latest_write#1| (|cache_latest_write_s|) (_ BitVec 1)) ; $auto$async2sync.cc:116:execute$35
-; yosys-smt2-register $auto$async2sync.cc:116:execute$35 1
-(define-fun |cache_latest_write_n $auto$async2sync.cc:116:execute$35| ((state |cache_latest_write_s|)) Bool (= ((_ extract 0 0) (|cache_latest_write#1| state)) #b1))
-; yosys-smt2-anyinit cache_latest_write#2 64 cache_latest_write.sv:15.5
+; yosys-smt2-witness {"offset": 0, "path": ["$auto$async2sync.cc:107:execute$40"], "smtname": 0, "smtoffset": 0, "type": "reg", "width": 1}
+(declare-fun |cache_latest_write#0| (|cache_latest_write_s|) (_ BitVec 1)) ; $auto$async2sync.cc:107:execute$40
+; yosys-smt2-register $auto$async2sync.cc:107:execute$40 1
+(define-fun |cache_latest_write_n $auto$async2sync.cc:107:execute$40| ((state |cache_latest_write_s|)) Bool (= ((_ extract 0 0) (|cache_latest_write#0| state)) #b1))
+; yosys-smt2-witness {"offset": 0, "path": ["$auto$async2sync.cc:116:execute$44"], "smtname": 1, "smtoffset": 0, "type": "reg", "width": 1}
+(declare-fun |cache_latest_write#1| (|cache_latest_write_s|) (_ BitVec 1)) ; $auto$async2sync.cc:116:execute$44
+; yosys-smt2-register $auto$async2sync.cc:116:execute$44 1
+(define-fun |cache_latest_write_n $auto$async2sync.cc:116:execute$44| ((state |cache_latest_write_s|)) Bool (= ((_ extract 0 0) (|cache_latest_write#1| state)) #b1))
+; yosys-smt2-anyinit cache_latest_write#2 64 cache_latest_write.sv:16.5
 ; yosys-smt2-witness {"offset": 0, "path": ["\\f_latest_write"], "smtname": 2, "smtoffset": 0, "type": "init", "width": 64}
 (declare-fun |cache_latest_write#2| (|cache_latest_write_s|) (_ BitVec 64)) ; \f_latest_write
 ; yosys-smt2-output f_latest_write 64
 ; yosys-smt2-register f_latest_write 64
 ; yosys-smt2-wire f_latest_write 64
 (define-fun |cache_latest_write_n f_latest_write| ((state |cache_latest_write_s|)) (_ BitVec 64) (|cache_latest_write#2| state))
-; yosys-smt2-anyinit cache_latest_write#3 1 cache_latest_write.sv:15.5
+; yosys-smt2-anyinit cache_latest_write#3 1 cache_latest_write.sv:16.5
 ; yosys-smt2-witness {"offset": 0, "path": ["\\f_latest_write_valid"], "smtname": 3, "smtoffset": 0, "type": "init", "width": 1}
 (declare-fun |cache_latest_write#3| (|cache_latest_write_s|) (_ BitVec 1)) ; \f_latest_write_valid
 ; yosys-smt2-output f_latest_write_valid 1
@@ -55,24 +55,24 @@
 ; yosys-smt2-wire i_rst_n 1
 ; yosys-smt2-witness {"offset": 0, "path": ["\\i_rst_n"], "smtname": "i_rst_n", "smtoffset": 0, "type": "input", "width": 1}
 (define-fun |cache_latest_write_n i_rst_n| ((state |cache_latest_write_s|)) Bool (|cache_latest_write#9| state))
-(define-fun |cache_latest_write#10| ((state |cache_latest_write_s|)) (_ BitVec 1) (bvnot (ite (|cache_latest_write#8| state) #b1 #b0))) ; $auto$rtlil.cc:3267:Not$50
-; yosys-smt2-assume 0 $auto$formalff.cc:987:execute$51
-(define-fun |cache_latest_write_u 0| ((state |cache_latest_write_s|)) Bool (or (= ((_ extract 0 0) (|cache_latest_write#10| state)) #b1) (not true))) ; $auto$formalff.cc:987:execute$51
-(define-fun |cache_latest_write#11| ((state |cache_latest_write_s|)) Bool (and (or  (|cache_latest_write#6| state) false) (or  (|cache_latest_write#4| state) false))) ; $12y
-(define-fun |cache_latest_write#12| ((state |cache_latest_write_s|)) Bool (not (or  (|cache_latest_write#11| state) false))) ; $13y
-(define-fun |cache_latest_write#13| ((state |cache_latest_write_s|)) (_ BitVec 1) (ite (|cache_latest_write#9| state) #b1 #b0)) ; $11
-; yosys-smt2-assume 1 _witness_.check_10 cache_env_latest_write.sv:4.9-4.55
-(define-fun |cache_latest_write_u 1| ((state |cache_latest_write_s|)) Bool (or (|cache_latest_write#12| state) (not (= ((_ extract 0 0) (|cache_latest_write#13| state)) #b1)))) ; _witness_.check_10
+(define-fun |cache_latest_write#10| ((state |cache_latest_write_s|)) (_ BitVec 1) (bvnot (ite (|cache_latest_write#8| state) #b1 #b0))) ; $auto$rtlil.cc:3267:Not$59
+; yosys-smt2-assume 0 $auto$formalff.cc:987:execute$60
+(define-fun |cache_latest_write_u 0| ((state |cache_latest_write_s|)) Bool (or (= ((_ extract 0 0) (|cache_latest_write#10| state)) #b1) (not true))) ; $auto$formalff.cc:987:execute$60
+(define-fun |cache_latest_write#11| ((state |cache_latest_write_s|)) Bool (and (or  (|cache_latest_write#6| state) false) (or  (|cache_latest_write#4| state) false))) ; $14y
+(define-fun |cache_latest_write#12| ((state |cache_latest_write_s|)) Bool (not (or  (|cache_latest_write#11| state) false))) ; $15y
+(define-fun |cache_latest_write#13| ((state |cache_latest_write_s|)) (_ BitVec 1) (ite (|cache_latest_write#9| state) #b1 #b0)) ; $13
+; yosys-smt2-assume 1 _witness_.check_12 cache_env_latest_write.sv:4.9-4.55
+(define-fun |cache_latest_write_u 1| ((state |cache_latest_write_s|)) Bool (or (|cache_latest_write#12| state) (not (= ((_ extract 0 0) (|cache_latest_write#13| state)) #b1)))) ; _witness_.check_12
 ; yosys-smt2-assert 0 completed_read_observes_latest_write_assert
 (define-fun |cache_latest_write_a 0| ((state |cache_latest_write_s|)) Bool (or (= ((_ extract 0 0) (|cache_latest_write#1| state)) #b1) (not (= ((_ extract 0 0) (|cache_latest_write#0| state)) #b1)))) ; completed_read_observes_latest_write_assert
 (define-fun |cache_latest_write#14| ((state |cache_latest_write_s|)) (_ BitVec 1) (ite (|cache_latest_write#6| state) #b1 (|cache_latest_write#3| state))) ; $f_latest_write_valid$3
-(define-fun |cache_latest_write#15| ((state |cache_latest_write_s|)) (_ BitVec 1) (ite (|cache_latest_write#9| state) (|cache_latest_write#14| state) #b0)) ; $f_latest_write_valid$5
+(define-fun |cache_latest_write#15| ((state |cache_latest_write_s|)) (_ BitVec 1) (ite (|cache_latest_write#9| state) (|cache_latest_write#14| state) #b0)) ; $f_latest_write_valid$6
 (define-fun |cache_latest_write#16| ((state |cache_latest_write_s|)) (_ BitVec 64) (ite (|cache_latest_write#6| state) (|cache_latest_write#7| state) (|cache_latest_write#2| state))) ; $f_latest_write$2
-(define-fun |cache_latest_write#17| ((state |cache_latest_write_s|)) (_ BitVec 64) (ite (|cache_latest_write#9| state) (|cache_latest_write#16| state) #b0000000000000000000000000000000000000000000000000000000000000000)) ; $f_latest_write$4
-(define-fun |cache_latest_write#18| ((state |cache_latest_write_s|)) Bool (and (or  (|cache_latest_write#4| state) false) (or  (= ((_ extract 0 0) (|cache_latest_write#3| state)) #b1) false))) ; $16y
-(define-fun |cache_latest_write#19| ((state |cache_latest_write_s|)) Bool (not (or  (|cache_latest_write#18| state) false))) ; $17y
-(define-fun |cache_latest_write#20| ((state |cache_latest_write_s|)) Bool (= (|cache_latest_write#5| state) ((_ extract 0 0) (|cache_latest_write#2| state)))) ; $18y
-(define-fun |cache_latest_write#21| ((state |cache_latest_write_s|)) Bool (or  (|cache_latest_write#19| state) false  (|cache_latest_write#20| state) false)) ; $19y
+(define-fun |cache_latest_write#17| ((state |cache_latest_write_s|)) (_ BitVec 64) (ite (|cache_latest_write#9| state) (|cache_latest_write#16| state) #b0000000000000000000000000000000000000000000000000000000000000000)) ; $f_latest_write$5
+(define-fun |cache_latest_write#18| ((state |cache_latest_write_s|)) Bool (and (or  (|cache_latest_write#4| state) false) (or  (= ((_ extract 0 0) (|cache_latest_write#3| state)) #b1) false))) ; $18y
+(define-fun |cache_latest_write#19| ((state |cache_latest_write_s|)) Bool (not (or  (|cache_latest_write#18| state) false))) ; $19y
+(define-fun |cache_latest_write#20| ((state |cache_latest_write_s|)) Bool (= (|cache_latest_write#5| state) ((_ extract 0 0) (|cache_latest_write#2| state)))) ; $20y
+(define-fun |cache_latest_write#21| ((state |cache_latest_write_s|)) Bool (or  (|cache_latest_write#19| state) false  (|cache_latest_write#20| state) false)) ; $21y
 (define-fun |cache_latest_write_a| ((state |cache_latest_write_s|)) Bool 
   (|cache_latest_write_a 0| state)
 )
@@ -81,15 +81,15 @@
   (|cache_latest_write_u 1| state)
 ))
 (define-fun |cache_latest_write_i| ((state |cache_latest_write_s|)) Bool (and
-  (= (= ((_ extract 0 0) (|cache_latest_write#0| state)) #b1) false) ; $auto$async2sync.cc:107:execute$31
-  (= (= ((_ extract 0 0) (|cache_latest_write#1| state)) #b1) true) ; $auto$async2sync.cc:116:execute$35
+  (= (= ((_ extract 0 0) (|cache_latest_write#0| state)) #b1) false) ; $auto$async2sync.cc:107:execute$40
+  (= (= ((_ extract 0 0) (|cache_latest_write#1| state)) #b1) true) ; $auto$async2sync.cc:116:execute$44
 ))
 (define-fun |cache_latest_write_h| ((state |cache_latest_write_s|)) Bool true)
 (define-fun |cache_latest_write_t| ((state |cache_latest_write_s|) (next_state |cache_latest_write_s|)) Bool (and
   (= (|cache_latest_write#15| state) (|cache_latest_write#3| next_state)) ; $driver$f_latest_write_valid \f_latest_write_valid
   (= (|cache_latest_write#17| state) (|cache_latest_write#2| next_state)) ; $driver$f_latest_write \f_latest_write
-  (= (ite (|cache_latest_write#21| state) #b1 #b0) (|cache_latest_write#1| next_state)) ; $auto$async2sync.cc:118:execute$36 $auto$async2sync.cc:116:execute$35
-  (= (|cache_latest_write#13| state) (|cache_latest_write#0| next_state)) ; $auto$async2sync.cc:110:execute$33 $auto$async2sync.cc:107:execute$31
+  (= (ite (|cache_latest_write#21| state) #b1 #b0) (|cache_latest_write#1| next_state)) ; $auto$async2sync.cc:118:execute$45 $auto$async2sync.cc:116:execute$44
+  (= (|cache_latest_write#13| state) (|cache_latest_write#0| next_state)) ; $auto$async2sync.cc:110:execute$42 $auto$async2sync.cc:107:execute$40
 )) ; end of module cache_latest_write
 ; yosys-smt2-topmod cache_latest_write
 ; end of yosys output

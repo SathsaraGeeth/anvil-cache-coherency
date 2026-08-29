@@ -212,17 +212,6 @@ The Anvil design can therefore use the same interactive simulator and UVM enviro
 as the SystemVerilog implementation, although cycle-level and performance equivalence
 are not claimed.
 
-The Anvil protocol uses explicit request, grant, invalidation, and
-acknowledgement messages. Requests are \texttt{coh\_get\_s},
-\texttt{coh\_get\_m}, and \texttt{coh\_writeback}; the directory returns
-\texttt{grant\_s}, \texttt{grant\_e}, \texttt{grant\_m}, or
-\texttt{grant\_writeback\_done}. A conflicting request uses
-\texttt{snoop\_invalidate} or \texttt{snoop\_downgrade}, with a corresponding
-\texttt{ack\_invalidate}, \texttt{ack\_downgrade}, or \texttt{ack\_not\_present}.
-The cache enters the explicit \texttt{IS} or \texttt{IM} transient state before
-issuing a GETS or GETM request and remains there while it waits across cycles
-for the matching grant. The grant installs the resulting stable state.
-
 The interactive simulation is described in~\cite{sim_readme}.
 
 \begin{lstlisting}[language={}]
@@ -480,8 +469,7 @@ buffering decisions and the associated performance cost.
 The channel--process--thread model is also elegant and maps naturally to
 hardware structures such as queues, decoupled pipelines, and interconnect
 transactions. However, expecting the type system to detect arbitrary
-high-level protocol violations is unrealistic. Coherence policy, returned-data
-correctness, fairness, and similar semantic properties still require explicit
+high-level protocol violations is unrealistic. Semantic properties still require explicit
 verification.
 
 \subsection{Limitations}
@@ -496,14 +484,11 @@ verbose when a timing or borrow error occurs.
 Several fundamental hardware constructs are currently missing or fixed:
 tri-state values, level-sensitive latches, and explicit positive- or
 negative-edge clocking. These can be implemented using SystemVerilog wrappers,
-but then that logic lies outside Anvil's source-level checks.
+but then that logic lies outside Anvil's checks.
 
 The compiler also appears to infer clock and reset behavior automatically.
-Sequential state is generated using a positive-edge clock and an active-low
-asynchronous reset. A fixed asynchronous reset is undesirable for some storage
-structures because SRAMs and technology macros often require different reset
-semantics; forcing reset behavior onto inferred storage may also prevent the
-desired memory inference and instead produce flip-flop-based logic.
+Generated process state is generated using a positive-edge clock and an active-low
+asynchronous reset.
 
 \subsection{Possible Improvements}
 
@@ -530,8 +515,8 @@ chan cache_directory_ch(sync_event: clk_edge_t) {
 \end{lstlisting}
 
 The compiler currently effectively chooses the positive clock edge
-automatically. Making the event explicit would allow positive-edge,
-negative-edge, and different clock-domain processes to be represented directly.
+automatically. Making the event explicit would allow posedge,
+negedge, and different clock-domain processes to be represented directly.
 A single process could still belong to one event domain; behavior on both edges
 could be expressed using separate communicating processes.
 
@@ -541,8 +526,13 @@ passes would be needed to simplify the graph where possible.
 
 Synchronous reset is comparatively straightforward: reset or enable can be
 made an explicit process input instead of being inferred. Asynchronous reset is
-more difficult because it is not synchronized to the normal process event and
-therefore requires explicit language and lowering support.
+more difficult.
+
+
+
+
+
+
 
 \begin{thebibliography}{10}
 \raggedright

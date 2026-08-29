@@ -51,7 +51,7 @@ Finding duplicate cells in `\cache_latest_write'.
 Removed a total of 0 cells.
 
 11.3. Executing OPT_DFF pass (perform DFF optimizations).
-Setting constant 1-bit at position 0 on $auto$async2sync.cc:118:execute$34 ($ff) from module cache_latest_write.
+Setting constant 1-bit at position 0 on $auto$async2sync.cc:118:execute$43 ($ff) from module cache_latest_write.
 
 11.4. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \cache_latest_write..
@@ -82,6 +82,6 @@ Finding unused cells or wires in module \cache_latest_write..
 13. Executing RTLIL backend.
 Output filename: ../model/design_prep.il
 
-End of script. Logfile hash: 02e713e644, time: 0.00s, user: 0.00s, system: 0.01s, MEM: 17.38 MB peak
+End of script. Logfile hash: 5763894f32, time: 0.00s, user: 0.00s, system: 0.01s, MEM: 17.75 MB peak
 Yosys 0.67+92 (git sha1 30fe16c7f-dirty, Release, Clang /usr/bin/clang++ 18.1.8)
-Time spent: 35% 5x opt_clean (0 sec), 10% 2x opt_dff (0 sec), ...
+Time spent: 36% 5x opt_clean (0 sec), 10% 2x opt_dff (0 sec), ...

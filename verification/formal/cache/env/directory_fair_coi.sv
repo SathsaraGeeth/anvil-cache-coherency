@@ -1,9 +1,5 @@
 `default_nettype none
 
-// Property 8 cone of influence.  The directory request arbiter has two
-// continuously eligible clients and alternates from the previous winner.
-// This retains the arbitration state and ready/valid boundary while omitting
-// directory data, response, snoop, and bus-lock datapaths.
 module directory_fair_coi (
     input  logic i_clk,
     input  logic i_rst_n,
@@ -29,7 +25,7 @@ module directory_fair_coi (
         f_req_ready_0 = r_previous_winner;
         f_req_ready_1 = !r_previous_winner;
 `else
-        // Equivalent fault intent: select cache 1 every cycle.
+        // select cache 1 every cycle.
         f_req_ready_0 = 1'b0;
         f_req_ready_1 = 1'b1;
 `endif

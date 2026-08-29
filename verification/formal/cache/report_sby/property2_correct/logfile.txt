@@ -1,43 +1,43 @@
-SBY 22:25:11 [report_sby/property2_correct] Removing directory '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/cache/report_sby/property2_correct'.
-SBY 22:25:11 [report_sby/property2_correct] Copy '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/cache/../../../rtl/common/core_pkg.sv' to '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/cache/report_sby/property2_correct/src/core_pkg.sv'.
-SBY 22:25:11 [report_sby/property2_correct] Copy '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/cache/../../../rtl/coherency/coherency_pkg.sv' to '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/cache/report_sby/property2_correct/src/coherency_pkg.sv'.
-SBY 22:25:11 [report_sby/property2_correct] Copy '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/cache/../../../rtl/cache/cache_pkg.sv' to '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/cache/report_sby/property2_correct/src/cache_pkg.sv'.
-SBY 22:25:11 [report_sby/property2_correct] Copy '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/cache/../../../rtl/common/interface_pkg.sv' to '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/cache/report_sby/property2_correct/src/interface_pkg.sv'.
-SBY 22:25:11 [report_sby/property2_correct] Copy '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/cache/../../../rtl/coherency/directory_pkg.sv' to '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/cache/report_sby/property2_correct/src/directory_pkg.sv'.
-SBY 22:25:11 [report_sby/property2_correct] Copy '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/cache/../../../rtl/coherency/directory.sv' to '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/cache/report_sby/property2_correct/src/directory.sv'.
-SBY 22:25:11 [report_sby/property2_correct] Copy '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/cache/env/directory_scoreboard.sv' to '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/cache/report_sby/property2_correct/src/directory_scoreboard.sv'.
-SBY 22:25:11 [report_sby/property2_correct] Copy '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/cache/env/directory_env_scoreboard.sv' to '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/cache/report_sby/property2_correct/src/directory_env_scoreboard.sv'.
-SBY 22:25:11 [report_sby/property2_correct] Copy '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/cache/properties/directory_scoreboard_properties.sv' to '/mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem/verification/formal/cache/report_sby/property2_correct/src/directory_scoreboard_properties.sv'.
-SBY 22:25:11 [report_sby/property2_correct] engine_0: smtbmc boolector
-SBY 22:25:11 [report_sby/property2_correct] base: starting process "cd report_sby/property2_correct/src; yosys -ql ../model/design.log ../model/design.ys"
-SBY 22:25:11 [report_sby/property2_correct] base: finished (returncode=0)
-SBY 22:25:11 [report_sby/property2_correct] prep: starting process "cd report_sby/property2_correct/model; yosys -ql design_prep.log design_prep.ys"
-SBY 22:25:11 [report_sby/property2_correct] prep: finished (returncode=0)
-SBY 22:25:11 [report_sby/property2_correct] smt2: starting process "cd report_sby/property2_correct/model; yosys -ql design_smt2.log design_smt2.ys"
-SBY 22:25:11 [report_sby/property2_correct] smt2: finished (returncode=0)
-SBY 22:25:11 [report_sby/property2_correct] engine_0: starting process "cd report_sby/property2_correct; yosys-smtbmc -s boolector --presat --unroll --noprogress -t 8  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
-SBY 22:25:11 [report_sby/property2_correct] engine_0: ##   0:00:00  Solver: boolector
-SBY 22:25:11 [report_sby/property2_correct] engine_0: ##   0:00:00  Checking assumptions in step 0..
-SBY 22:25:11 [report_sby/property2_correct] engine_0: ##   0:00:00  Checking assertions in step 0..
-SBY 22:25:11 [report_sby/property2_correct] engine_0: ##   0:00:00  Checking assumptions in step 1..
-SBY 22:25:11 [report_sby/property2_correct] engine_0: ##   0:00:00  Checking assertions in step 1..
-SBY 22:25:11 [report_sby/property2_correct] engine_0: ##   0:00:00  Checking assumptions in step 2..
-SBY 22:25:11 [report_sby/property2_correct] engine_0: ##   0:00:00  Checking assertions in step 2..
-SBY 22:25:11 [report_sby/property2_correct] engine_0: ##   0:00:00  Checking assumptions in step 3..
-SBY 22:25:11 [report_sby/property2_correct] engine_0: ##   0:00:00  Checking assertions in step 3..
-SBY 22:25:11 [report_sby/property2_correct] engine_0: ##   0:00:00  Checking assumptions in step 4..
-SBY 22:25:11 [report_sby/property2_correct] engine_0: ##   0:00:00  Checking assertions in step 4..
-SBY 22:25:11 [report_sby/property2_correct] engine_0: ##   0:00:00  Checking assumptions in step 5..
-SBY 22:25:11 [report_sby/property2_correct] engine_0: ##   0:00:00  Checking assertions in step 5..
-SBY 22:25:11 [report_sby/property2_correct] engine_0: ##   0:00:00  Checking assumptions in step 6..
-SBY 22:25:11 [report_sby/property2_correct] engine_0: ##   0:00:00  Checking assertions in step 6..
-SBY 22:25:11 [report_sby/property2_correct] engine_0: ##   0:00:00  Checking assumptions in step 7..
-SBY 22:25:12 [report_sby/property2_correct] engine_0: ##   0:00:00  Checking assertions in step 7..
-SBY 22:25:12 [report_sby/property2_correct] engine_0: ##   0:00:00  Status: passed
-SBY 22:25:12 [report_sby/property2_correct] engine_0: finished (returncode=0)
-SBY 22:25:12 [report_sby/property2_correct] engine_0: Status returned by engine: pass
-SBY 22:25:12 [report_sby/property2_correct] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
-SBY 22:25:12 [report_sby/property2_correct] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
-SBY 22:25:12 [report_sby/property2_correct] summary: engine_0 (smtbmc boolector) returned pass
-SBY 22:25:12 [report_sby/property2_correct] summary: engine_0 did not produce any traces
-SBY 22:25:12 [report_sby/property2_correct] DONE (PASS, rc=0)
+SBY 12:12:13 [report_sby/property2_correct] Removing directory '/mnt/fileserver/prj/memory_system/verification/formal/cache/report_sby/property2_correct'.
+SBY 12:12:13 [report_sby/property2_correct] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/../../../rtl/common/core_pkg.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/report_sby/property2_correct/src/core_pkg.sv'.
+SBY 12:12:13 [report_sby/property2_correct] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/../../../rtl/coherency/coherency_pkg.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/report_sby/property2_correct/src/coherency_pkg.sv'.
+SBY 12:12:13 [report_sby/property2_correct] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/../../../rtl/cache/cache_pkg.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/report_sby/property2_correct/src/cache_pkg.sv'.
+SBY 12:12:13 [report_sby/property2_correct] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/../../../rtl/common/interface_pkg.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/report_sby/property2_correct/src/interface_pkg.sv'.
+SBY 12:12:13 [report_sby/property2_correct] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/../../../rtl/coherency/directory_pkg.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/report_sby/property2_correct/src/directory_pkg.sv'.
+SBY 12:12:13 [report_sby/property2_correct] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/../../../rtl/coherency/directory.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/report_sby/property2_correct/src/directory.sv'.
+SBY 12:12:13 [report_sby/property2_correct] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/env/directory_scoreboard.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/report_sby/property2_correct/src/directory_scoreboard.sv'.
+SBY 12:12:13 [report_sby/property2_correct] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/env/directory_env_scoreboard.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/report_sby/property2_correct/src/directory_env_scoreboard.sv'.
+SBY 12:12:13 [report_sby/property2_correct] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/properties/directory_scoreboard_properties.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/report_sby/property2_correct/src/directory_scoreboard_properties.sv'.
+SBY 12:12:13 [report_sby/property2_correct] engine_0: smtbmc boolector
+SBY 12:12:13 [report_sby/property2_correct] base: starting process "cd report_sby/property2_correct/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 12:12:13 [report_sby/property2_correct] base: finished (returncode=0)
+SBY 12:12:13 [report_sby/property2_correct] prep: starting process "cd report_sby/property2_correct/model; yosys -ql design_prep.log design_prep.ys"
+SBY 12:12:13 [report_sby/property2_correct] prep: finished (returncode=0)
+SBY 12:12:13 [report_sby/property2_correct] smt2: starting process "cd report_sby/property2_correct/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 12:12:13 [report_sby/property2_correct] smt2: finished (returncode=0)
+SBY 12:12:13 [report_sby/property2_correct] engine_0: starting process "cd report_sby/property2_correct; yosys-smtbmc -s boolector --presat --unroll --noprogress -t 8  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 12:12:13 [report_sby/property2_correct] engine_0: ##   0:00:00  Solver: boolector
+SBY 12:12:13 [report_sby/property2_correct] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY 12:12:13 [report_sby/property2_correct] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY 12:12:13 [report_sby/property2_correct] engine_0: ##   0:00:00  Checking assumptions in step 1..
+SBY 12:12:13 [report_sby/property2_correct] engine_0: ##   0:00:00  Checking assertions in step 1..
+SBY 12:12:13 [report_sby/property2_correct] engine_0: ##   0:00:00  Checking assumptions in step 2..
+SBY 12:12:13 [report_sby/property2_correct] engine_0: ##   0:00:00  Checking assertions in step 2..
+SBY 12:12:13 [report_sby/property2_correct] engine_0: ##   0:00:00  Checking assumptions in step 3..
+SBY 12:12:13 [report_sby/property2_correct] engine_0: ##   0:00:00  Checking assertions in step 3..
+SBY 12:12:13 [report_sby/property2_correct] engine_0: ##   0:00:00  Checking assumptions in step 4..
+SBY 12:12:13 [report_sby/property2_correct] engine_0: ##   0:00:00  Checking assertions in step 4..
+SBY 12:12:13 [report_sby/property2_correct] engine_0: ##   0:00:00  Checking assumptions in step 5..
+SBY 12:12:13 [report_sby/property2_correct] engine_0: ##   0:00:00  Checking assertions in step 5..
+SBY 12:12:13 [report_sby/property2_correct] engine_0: ##   0:00:00  Checking assumptions in step 6..
+SBY 12:12:13 [report_sby/property2_correct] engine_0: ##   0:00:00  Checking assertions in step 6..
+SBY 12:12:13 [report_sby/property2_correct] engine_0: ##   0:00:00  Checking assumptions in step 7..
+SBY 12:12:13 [report_sby/property2_correct] engine_0: ##   0:00:00  Checking assertions in step 7..
+SBY 12:12:13 [report_sby/property2_correct] engine_0: ##   0:00:00  Status: passed
+SBY 12:12:13 [report_sby/property2_correct] engine_0: finished (returncode=0)
+SBY 12:12:13 [report_sby/property2_correct] engine_0: Status returned by engine: pass
+SBY 12:12:13 [report_sby/property2_correct] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 12:12:13 [report_sby/property2_correct] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 12:12:13 [report_sby/property2_correct] summary: engine_0 (smtbmc boolector) returned pass
+SBY 12:12:13 [report_sby/property2_correct] summary: engine_0 did not produce any traces
+SBY 12:12:13 [report_sby/property2_correct] DONE (PASS, rc=0)

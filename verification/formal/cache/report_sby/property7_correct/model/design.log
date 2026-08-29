@@ -16,10 +16,10 @@ Top level design units:
 Build succeeded: 0 errors, 0 warnings
 
 1.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
-Removing empty process `cache_latest_write.$6'.
+Removing empty process `cache_latest_write.$8'.
 Found and cleaned up 1 empty switch in `\cache_latest_write.$0'.
 Cleaned up 1 empty switch.
-<suppressed ~8 debug messages>
+<suppressed ~9 debug messages>
 
 1.2. Executing TRIBUF pass.
 
@@ -28,7 +28,7 @@ Marked 2 switch rules as full_case in process $0 in module cache_latest_write.
 Removed a total of 0 dead cases.
 
 1.4. Executing PROC_PRUNE pass (remove redundant assignments in processes).
-Removed 2 redundant assignments.
+Removed 3 redundant assignments.
 Promoted 0 assignments to connections.
 
 1.5. Executing PROC_INIT pass (extract init attributes).
@@ -38,28 +38,30 @@ Converted 0 switches.
 <suppressed ~5 debug messages>
 
 1.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
-Creating decoders for process `\cache_latest_write.$8'.
-     1/1: $10
-Creating decoders for process `\cache_latest_write.$13'.
-     1/1: $14
+Creating decoders for process `\cache_latest_write.$10'.
+     1/1: $12
+Creating decoders for process `\cache_latest_write.$15'.
+     1/1: $16
 Creating decoders for process `\cache_latest_write.$0'.
-     1/4: $f_latest_write_valid$3
-     2/4: $f_latest_write$2
-     3/4: $f_latest_write_valid$5
-     4/4: $f_latest_write$4
+     1/6: $f_previous_write$4
+     2/6: $f_latest_write_valid$3
+     3/6: $f_latest_write$2
+     4/6: $f_previous_write$7
+     5/6: $f_latest_write_valid$6
+     6/6: $f_latest_write$5
 
 1.8. Executing PROC_CLEAN pass (remove empty switches from decision trees).
-Found and cleaned up 1 empty switch in `\cache_latest_write.$8'.
-Removing empty process `cache_latest_write.$8'.
-Found and cleaned up 1 empty switch in `\cache_latest_write.$13'.
-Removing empty process `cache_latest_write.$13'.
+Found and cleaned up 1 empty switch in `\cache_latest_write.$10'.
+Removing empty process `cache_latest_write.$10'.
+Found and cleaned up 1 empty switch in `\cache_latest_write.$15'.
+Removing empty process `cache_latest_write.$15'.
 Found and cleaned up 3 empty switches in `\cache_latest_write.$0'.
 Removing empty process `cache_latest_write.$0'.
 Cleaned up 5 empty switches.
 
 1.9. Executing OPT_EXPR pass (perform const folding).
 Optimizing module cache_latest_write.
-<suppressed ~4 debug messages>
+<suppressed ~6 debug messages>
 
 2. Executing PREP pass.
 
@@ -113,8 +115,8 @@ Optimizing module cache_latest_write.
 
 2.5. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \cache_latest_write..
-Removed 1 unused cells and 15 unused wires.
-<suppressed ~3 debug messages>
+Removed 5 unused cells and 24 unused wires.
+<suppressed ~8 debug messages>
 
 2.6. Executing CHECK pass (checking for obvious problems).
 Checking module cache_latest_write...
@@ -137,7 +139,7 @@ Running muxtree optimizer on module \cache_latest_write..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
-    dead port 2/2 on $mux $procmux$8.
+    dead port 2/2 on $mux $procmux$18.
     dead port 2/2 on $mux $procmux$13.
 Removed 2 multiplexer ports.
 <suppressed ~12 debug messages>
@@ -255,6 +257,6 @@ Module cache_latest_write directly or indirectly contains formal properties -> s
 5. Executing RTLIL backend.
 Output filename: ../model/design.il
 
-End of script. Logfile hash: bb8f760067, time: 0.01s, user: 0.01s, system: 0.01s, MEM: 21.75 MB peak
+End of script. Logfile hash: 0968163a6e, time: 0.01s, user: 0.01s, system: 0.01s, MEM: 22.38 MB peak
 Yosys 0.67+92 (git sha1 30fe16c7f-dirty, Release, Clang /usr/bin/clang++ 18.1.8)
-Time spent: 44% 2x read_slang (0 sec), 14% 5x opt_clean (0 sec), ...
+Time spent: 40% 2x read_slang (0 sec), 14% 5x opt_clean (0 sec), ...

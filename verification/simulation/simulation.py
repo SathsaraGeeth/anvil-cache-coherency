@@ -132,6 +132,7 @@ class MemorySubsystem:
     def __init__(self, dut):
         self.dut = dut
         self.cycle = 0
+        self.rtl_impl = os.environ.get("RTL_IMPL", "rtl")
 
     def signal(self, client, name):
         inputs = {"addr", "id", "op", "mem_type", "size", "wdata",
@@ -166,6 +167,9 @@ class MemorySubsystem:
             return 0
 
     def active_path(self, client):
+        if self.rtl_impl == "anvil":
+            return self.active_path_anvil(client)
+
         cache = f"dut.g_cache[{client}].u_cache"
         active = []
 
@@ -225,6 +229,38 @@ class MemorySubsystem:
 
         return ", ".join(active) if active else "waiting"
 
+    def active_path_anvil(self, client):
+        """Report generated-Anvil channel activity, not SV pipeline stages.
+
+        The generated design deliberately has no ``g_cache``/``u_directory``
+        hierarchy.  Its useful observable progress points are the generated
+        channel valid signals at the cache-system boundary.
+        """
+        prefix = f"dut._cpu{client}"
+        active = []
+
+        def add(path, label):
+            if self.read_internal(path):
+                active.append(label)
+
+        add(f"{prefix}_cache_req_valid", "Anvil top -> cache request")
+        add(f"dut._directory{client}_req_valid",
+            "Anvil cache -> directory coherence request")
+        add(f"dut._directory{client}_snoop_valid",
+            "Anvil directory -> cache snoop")
+        add(f"dut._directory{client}_snoop_rsp_valid",
+            "Anvil cache -> directory snoop acknowledgement")
+        add(f"dut._directory{client}_rsp_valid",
+            "Anvil directory -> cache grant")
+        add(f"{prefix}_cache_rsp_valid", "Anvil cache -> top CPU response")
+
+        if self.read_internal(f"dut.cpu{client}_pending_q"):
+            active.append("Anvil top pending same-line request")
+        elif self.read_internal(f"dut.cpu{client}_active_q"):
+            active.append("Anvil cache transaction active")
+
+        return ", ".join(active) if active else "waiting"
+
     def drive_request(self, request, valid):
         client = request.client
         values = {"addr": request.address, "id": request.request_id,
@@ -261,8 +297,8 @@ class MemorySubsystem:
                 outstanding[key] = {
                     "request": active,
                     "start": self.cycle,
-                    "trace": [],
-                    "previous": None,
+                    "trace": [(0, "CPU request accepted")],
+                    "previous": "CPU request accepted",
                 }
                 self.signal(active.client, "valid").value = 0
                 active = None
@@ -331,8 +367,8 @@ class MemorySubsystem:
                     outstanding[key] = {
                         "request": request,
                         "start": self.cycle,
-                        "trace": [],
-                        "previous": None,
+                        "trace": [(0, "CPU request accepted")],
+                        "previous": "CPU request accepted",
                     }
                     self.signal(request.client, "valid").value = 0
             for item in outstanding.values():

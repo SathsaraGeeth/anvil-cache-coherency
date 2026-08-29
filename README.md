@@ -6,16 +6,17 @@ regressions, generated Anvil RTL, and the accompanying reports.
 
 ## Download options
 
-| What the recipient wants to do | Download required | What works |
-|---|---:|---|
-| Read RTL, reports, PDFs, and saved logs only | about 5--10 MiB | Source inspection only; no tools or regressions |
-| Run the default open-source regression | about 710 MiB | `./run_all.sh`: SV and Anvil simulation, SymbiYosys safety checks, and covers |
-| Run the optional HWC liveness route | about 1.1 GiB to build the Docker image, plus Docker base/OS packages | HWC Properties 8--10, as well as all default checks |
+| What the recipient wants to do | Download required | Exact commands | What works |
+|---|---:|---|---|
+| Read RTL, reports, PDFs, and saved logs only | about 5--10 MiB | `GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/SathsaraGeeth/anvil-cache-coherency.git`<br>`cd anvil-cache-coherency` | Source inspection only; no tools or regressions |
+| Run the default regression with an existing OSS CAD Suite | about 9--14 MiB | `GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/SathsaraGeeth/anvil-cache-coherency.git`<br>`cd anvil-cache-coherency`<br>`git lfs pull --include="tools/docker/vendor/anvil/anvil"`<br>`OSS_CAD_BIN=/path/to/oss-cad-suite/bin ./run_all.sh` | Same open-source regression without downloading another OSS CAD Suite |
+| Run the default open-source regression | about 710 MiB | `GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/SathsaraGeeth/anvil-cache-coherency.git`<br>`cd anvil-cache-coherency`<br>`git lfs pull --include="tools/docker/vendor/anvil/anvil"`<br>`curl -LO https://github.com/YosysHQ/oss-cad-suite-build/releases/download/2026-07-24/oss-cad-suite-linux-x64-20260724.tgz`<br>`tar -xzf oss-cad-suite-linux-x64-20260724.tgz`<br>`OSS_CAD_BIN="$PWD/oss-cad-suite/bin" ./run_all.sh` | `./run_all.sh`: SV and Anvil simulation, SymbiYosys safety checks, and covers |
+| Run the optional HWC liveness route in Docker | about 1.1 GiB, plus Docker base/OS packages | `GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/SathsaraGeeth/anvil-cache-coherency.git`<br>`cd anvil-cache-coherency`<br>`git lfs pull`<br>`tools/docker/build-image.sh` | HWC Properties 8--10, as well as all default checks |
 
-The first option does not download any tool binary. The second downloads only
-the 4 MiB Anvil compiler and the 700 MiB OSS CAD Suite. The third additionally
-downloads the HWC/Pono/Spot LFS payloads. A prebuilt exported Docker image can
-also be shared instead of building that third option locally.
+The first option downloads no tool binary. The second downloads only the 4 MiB
+Anvil compiler and the 700 MiB OSS CAD Suite. The third additionally downloads
+the HWC/Pono/Spot LFS payloads. A prebuilt exported Docker image can also be
+shared instead of building the third option locally.
 
 ## One-command open-source regression
 

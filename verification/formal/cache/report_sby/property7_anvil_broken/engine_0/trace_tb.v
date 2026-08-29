@@ -8,23 +8,23 @@ module testbench(input clock, output reg genclock);
 `endif
   reg genclock = 1;
   reg [31:0] cycle = 0;
-  reg [0:0] PI_f_req0_valid;
+  reg [0:0] PI_f_req1_valid;
+  reg [63:0] PI_f_req1_data;
   reg [0:0] PI_i_clk;
   reg [0:0] PI_f_req1_store;
   reg [0:0] PI_i_rst_n;
-  reg [63:0] PI_f_req1_data;
-  reg [0:0] PI_f_req1_valid;
   reg [63:0] PI_f_req0_data;
   reg [0:0] PI_f_req0_store;
+  reg [0:0] PI_f_req0_valid;
   latest_write_anvil UUT (
-    .f_req0_valid(PI_f_req0_valid),
+    .f_req1_valid(PI_f_req1_valid),
+    .f_req1_data(PI_f_req1_data),
     .i_clk(PI_i_clk),
     .f_req1_store(PI_f_req1_store),
     .i_rst_n(PI_i_rst_n),
-    .f_req1_data(PI_f_req1_data),
-    .f_req1_valid(PI_f_req1_valid),
     .f_req0_data(PI_f_req0_data),
-    .f_req0_store(PI_f_req0_store)
+    .f_req0_store(PI_f_req0_store),
+    .f_req0_valid(PI_f_req0_valid)
   );
 `ifndef VERILATOR
   initial begin
@@ -61,86 +61,86 @@ module testbench(input clock, output reg genclock);
     UUT.r_store_accepted = 1'b0;
 
     // state 0
-    PI_f_req0_valid = 1'b0;
+    PI_f_req1_valid = 1'b0;
+    PI_f_req1_data = 64'b0000000000000000000000000000000000000000000000000000000000000000;
     PI_i_clk = 1'b0;
     PI_f_req1_store = 1'b0;
     PI_i_rst_n = 1'b0;
-    PI_f_req1_data = 64'b0000000000000000000000000000000000000000000000000000000000000000;
-    PI_f_req1_valid = 1'b0;
     PI_f_req0_data = 64'b0000000000000000000000000000000000000000000000000000000000000000;
     PI_f_req0_store = 1'b0;
+    PI_f_req0_valid = 1'b0;
   end
   always @(posedge clock) begin
     // state 1
     if (cycle == 0) begin
-      PI_f_req0_valid <= 1'b0;
+      PI_f_req1_valid <= 1'b0;
+      PI_f_req1_data <= 64'b0000000000000000000000000000000000000000000000000000000000000000;
       PI_i_clk <= 1'b0;
       PI_f_req1_store <= 1'b0;
       PI_i_rst_n <= 1'b0;
-      PI_f_req1_data <= 64'b0000000000000000000000000000000000000000000000000000000000000000;
-      PI_f_req1_valid <= 1'b0;
       PI_f_req0_data <= 64'b0000000000000000000000000000000000000000000000000000000000000000;
       PI_f_req0_store <= 1'b0;
+      PI_f_req0_valid <= 1'b0;
     end
 
     // state 2
     if (cycle == 1) begin
-      PI_f_req0_valid <= 1'b0;
+      PI_f_req1_valid <= 1'b0;
+      PI_f_req1_data <= 64'b0000000000000000000000000000000000000000000000000000000000000000;
       PI_i_clk <= 1'b0;
       PI_f_req1_store <= 1'b0;
       PI_i_rst_n <= 1'b0;
-      PI_f_req1_data <= 64'b0000000000000000000000000000000000000000000000000000000000000000;
-      PI_f_req1_valid <= 1'b0;
       PI_f_req0_data <= 64'b0000000000000000000000000000000000000000000000000000000000000000;
       PI_f_req0_store <= 1'b0;
+      PI_f_req0_valid <= 1'b0;
     end
 
     // state 3
     if (cycle == 2) begin
-      PI_f_req0_valid <= 1'b0;
+      PI_f_req1_valid <= 1'b0;
+      PI_f_req1_data <= 64'b0000000000000000000000000000000000000000000000000000000000000000;
       PI_i_clk <= 1'b0;
       PI_f_req1_store <= 1'b0;
       PI_i_rst_n <= 1'b0;
-      PI_f_req1_data <= 64'b0000000000000000000000000000000000000000000000000000000000000000;
-      PI_f_req1_valid <= 1'b0;
       PI_f_req0_data <= 64'b0000000000000000000000000000000000000000000000000000000000000000;
       PI_f_req0_store <= 1'b0;
+      PI_f_req0_valid <= 1'b0;
     end
 
     // state 4
     if (cycle == 3) begin
-      PI_f_req0_valid <= 1'b0;
+      PI_f_req1_valid <= 1'b0;
+      PI_f_req1_data <= 64'b0000000000000000000000000000000000000000000000000000000000000000;
       PI_i_clk <= 1'b0;
       PI_f_req1_store <= 1'b0;
       PI_i_rst_n <= 1'b0;
-      PI_f_req1_data <= 64'b0000000000000000000000000000000000000000000000000000000000000000;
-      PI_f_req1_valid <= 1'b0;
       PI_f_req0_data <= 64'b0000000000000000000000000000000000000000000000000000000000000000;
       PI_f_req0_store <= 1'b0;
+      PI_f_req0_valid <= 1'b0;
     end
 
     // state 5
     if (cycle == 4) begin
-      PI_f_req0_valid <= 1'b0;
+      PI_f_req1_valid <= 1'b0;
+      PI_f_req1_data <= 64'b0000000000000000000000000000000000000000000000000000000000000000;
       PI_i_clk <= 1'b0;
       PI_f_req1_store <= 1'b0;
       PI_i_rst_n <= 1'b0;
-      PI_f_req1_data <= 64'b0000000000000000000000000000000000000000000000000000000000000000;
-      PI_f_req1_valid <= 1'b0;
       PI_f_req0_data <= 64'b0000000000000000000000000000000000000000000000000000000000000000;
       PI_f_req0_store <= 1'b0;
+      PI_f_req0_valid <= 1'b0;
     end
 
     // state 6
     if (cycle == 5) begin
-      PI_f_req0_valid <= 1'b0;
+      PI_f_req1_valid <= 1'b0;
+      PI_f_req1_data <= 64'b0000000000000000000000000000000000000000000000000000000000000000;
       PI_i_clk <= 1'b0;
       PI_f_req1_store <= 1'b0;
       PI_i_rst_n <= 1'b0;
-      PI_f_req1_data <= 64'b0000000000000000000000000000000000000000000000000000000000000000;
-      PI_f_req1_valid <= 1'b0;
       PI_f_req0_data <= 64'b0000000000000000000000000000000000000000000000000000000000000000;
       PI_f_req0_store <= 1'b0;
+      PI_f_req0_valid <= 1'b0;
     end
 
     genclock <= cycle < 6;
