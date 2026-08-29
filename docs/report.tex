@@ -333,6 +333,17 @@ Environmental assumptions and formal harnesses are kept alongside those reduced
 models. Assertions and cover properties are under \texttt{properties/}. The
 exact filenames for each property are listed in the formal README.
 For complete reproduction details, see this README~\cite{formal_readme}.
+
+\paragraph{Current SymbiYosys revalidation.}
+On 2026-08-29, every currently supported SymbiYosys job was rerun with the
+pinned OSS CAD Suite and Boolector. The correct and injected-fault variants of
+Properties 1, 2, 3, 4, 5a, 5b, 6, and 7 produced the expected outcome: eight
+correct configurations passed and eight faulty configurations produced an
+assertion counterexample. This includes the generated-Anvil latest-write model
+for Property 7. The reachability run also passed and covered direct grant,
+snoop--ACK--grant, both-client acceptance, and bus-lock response. Properties
+8--10 are temporal liveness checks and are outside the current SymbiYosys flow.
+
 \subsection{Safety Specification and Fault Experiments}
 
 Four representative safety properties from~\cite{full_formal} are summarized
