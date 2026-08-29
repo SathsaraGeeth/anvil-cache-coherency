@@ -61,11 +61,29 @@ Git LFS is required because the bundled Anvil compiler and the optional
 HWC/Pono/Spot tools are LFS objects. The default regression uses Anvil to
 regenerate the Anvil RTL; it does not invoke HWC, Pono, or Spot.
 
-After cloning, fetch those binaries:
+For the default regression, fetch only the Anvil compiler. This avoids
+downloading the optional HWC/Pono/Spot payloads:
 
 ```sh
-git lfs pull
+GIT_LFS_SKIP_SMUDGE=1 git clone git@github.com:SathsaraGeeth/anvil-cache-coherency.git
+cd anvil-cache-coherency
+git lfs pull --include="tools/docker/vendor/anvil/anvil"
 ```
+
+### Default-route download and disk budget
+
+Excluding operating-system package installation, a fresh user who does **not**
+run HWC needs approximately:
+
+| Item | Network download | Installed / checkout size |
+|---|---:|---:|
+| Repository source and Git history | about 5--10 MiB | about 11 MiB |
+| Required Anvil LFS compiler | 4 MiB | 4 MiB |
+| OSS CAD Suite `20260724` | about 700 MiB | about 2.5 GiB extracted |
+| **Total** | **about 710 MiB** | **about 2.6 GiB**, plus simulator build products |
+
+The full `git lfs pull` downloads about 377 MiB of LFS objects because it also
+fetches HWC, Pono, and Spot. That is unnecessary for the default regression.
 
 If `sby` is on `PATH`, `run_all.sh` finds it automatically. Otherwise point it
 at an existing OSS CAD Suite installation:
