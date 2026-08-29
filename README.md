@@ -1,12 +1,8 @@
 # Anvil two-client cache-coherency controller
 
 This repository contains a two-client MESI-style coherence controller in
-SystemVerilog and Anvil, its SVA/formal environments, matching simulator
-regressions, generated Anvil RTL, and the accompanying report.
-
-The protocol has explicit request, grant, invalidation, and acknowledgement
-messages. The Anvil cache also exposes `IS` and `IM` transient states while a
-GETS or GETM operation waits for its grant.
+SystemVerilog and Anvil, its SVA/formal/UVM environments, matching simulator
+regressions, generated Anvil RTL, and the accompanying reports.
 
 ## One-command open-source regression
 
@@ -26,21 +22,43 @@ It runs, in order:
    counterexample; and
 4. the SymbiYosys reachability covers.
 
-The script deliberately excludes UVM because it requires proprietary Altair
-DSim. It also excludes Properties 8--10 from SymbiYosys: they are unbounded
+The script deliberately excludes UVM because it requires proprietary
+simulator (here Altair DSim was used).
+It also excludes Properties 8--10 from SymbiYosys: they are unbounded
 temporal liveness checks supported by the HWC flow, not by the current
 SymbiYosys configuration.
 
+## Tool versions
+
+The checked environment used the following versions:
+
+| Tool | Version / identifier |
+|---|---|
+| Ubuntu Docker base | 24.04 |
+| Bash | 5.2.21 |
+| GNU Make | 4.3 |
+| C++ compiler | GCC/G++ 11.5.0 |
+| OSS CAD Suite archive | `oss-cad-suite-linux-x64-20260724` |
+| SymbiYosys | `0.67-4-gfea6e46` |
+| Yosys | `0.67+92` (`30fe16c7f-dirty`) |
+| Boolector | 3.2.4 |
+| Verilator | 5.036 (2025-04-27) |
+| Python | 3.13.9 |
+| Cocotb host regression | 2.0.1 |
+| Cocotb Docker image | 1.9.2 |
+| Git LFS | 3.4.1 |
+| Anvil binary | SHA-256 `0d59e68d03a05e5edd6f5785c6554ee8c9876f6b634b6b8577d3158c5270aeab` |
+
 ## Native prerequisites
 
-The one-command run needs:
+The one-command run needs the tools listed above. The validated baseline is
+Bash 5.2.21, GNU Make 4.3, GCC/G++ 11.5.0, Python 3.13.9, Verilator 5.036,
+Cocotb 2.0.1, OSS CAD Suite `20260724` (including `sby`, Yosys,
+`read_slang`, and Boolector 3.2.4), and Git LFS 3.4.1. Newer compatible
+versions may work, but these are the versions used for the recorded results.
 
-- Bash, GNU Make, a C++ compiler, and Python 3;
-- Verilator and Cocotb;
-- OSS CAD Suite, including `sby`, Yosys, `read_slang`, and a supported SMT
-  solver; and
-- Git LFS, because the bundled Anvil/HWC/Pono/Spot binaries are stored as LFS
-  objects.
+Git LFS is required because the bundled Anvil/HWC/Pono/Spot binaries are LFS
+objects.
 
 After cloning, fetch those binaries:
 
@@ -83,27 +101,6 @@ Run the same complete open-source suite inside the resulting image:
 docker run --rm -v "$PWD:/work" -w /work \
   memory-subsystem-tools:local shell /work/run_all.sh
 ```
-
-## Tool versions
-
-The checked environment used the following versions:
-
-| Tool | Version / identifier |
-|---|---|
-| Ubuntu Docker base | 24.04 |
-| OSS CAD Suite archive | `oss-cad-suite-linux-x64-20260724` |
-| SymbiYosys | `0.67-4-gfea6e46` |
-| Yosys | `0.67+92` (`30fe16c7f-dirty`) |
-| Boolector | 3.2.4 |
-| Verilator | 5.036 (2025-04-27) |
-| Python | 3.13.9 |
-| Cocotb host regression | 2.0.1 |
-| Cocotb Docker image | 1.9.2 |
-| Anvil binary | SHA-256 `0d59e68d03a05e5edd6f5785c6554ee8c9876f6b634b6b8577d3158c5270aeab` |
-| HWC binary | SHA-256 `8878109408ee85919cfd5fb44e18bf875f7a693bd91f64354f3f3099f4d6ac7f` |
-
-Anvil and HWC do not provide a stable command-line version option in the
-bundled binaries, so their SHA-256 values are recorded instead.
 
 ## Layout
 
