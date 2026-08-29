@@ -15,6 +15,7 @@ BREAK_FAIRNESS ?= 0
 BREAK_REQUEST_RESPONSE_PROGRESS ?= 0
 
 RTL_IMPL ?= rtl
+export RTL_IMPL
 RTL := ../../rtl
 ANVIL_RTL := ../../rtl_anvil
 ANVIL_SOURCES := $(wildcard $(ANVIL_RTL)/common/*.anvil \
