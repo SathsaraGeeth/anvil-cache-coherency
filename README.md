@@ -85,6 +85,22 @@ run HWC needs approximately:
 The full `git lfs pull` downloads about 377 MiB of LFS objects because it also
 fetches HWC, Pono, and Spot. That is unnecessary for the default regression.
 
+### Source-only checkout: no tools
+
+To read the RTL, generated Anvil RTL, reports, formal logs, and PDFs without
+downloading any tool binary or OSS CAD Suite, clone with LFS smudging disabled
+and do not run `git lfs pull`:
+
+```sh
+GIT_LFS_SKIP_SMUDGE=1 git clone git@github.com:SathsaraGeeth/anvil-cache-coherency.git
+cd anvil-cache-coherency
+```
+
+This source-only checkout is about **5--10 MiB to download** and about
+**11 MiB on disk**. It intentionally cannot run `./run_all.sh`, regenerate
+Anvil RTL, or execute formal checks, because those actions require the Anvil
+compiler and OSS CAD Suite described above.
+
 If `sby` is on `PATH`, `run_all.sh` finds it automatically. Otherwise point it
 at an existing OSS CAD Suite installation:
 
