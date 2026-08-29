@@ -11,7 +11,6 @@
 \usepackage{graphicx}
 \usepackage{cleveref}
 \usepackage{titlesec}
-\usepackage{balance}
 
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 
@@ -335,14 +334,10 @@ exact filenames for each property are listed in the formal README.
 For complete reproduction details, see this README~\cite{formal_readme}.
 
 \paragraph{Current SymbiYosys revalidation.}
-On 2026-08-29, every currently supported SymbiYosys job was rerun with the
-pinned OSS CAD Suite and Boolector. The correct and injected-fault variants of
-Properties 1, 2, 3, 4, 5a, 5b, 6, and 7 produced the expected outcome: eight
-correct configurations passed and eight faulty configurations produced an
-assertion counterexample. This includes the generated-Anvil latest-write model
-for Property 7. The reachability run also passed and covered direct grant,
-snoop--ACK--grant, both-client acceptance, and bus-lock response. Properties
-8--10 are temporal liveness checks and are outside the current SymbiYosys flow.
+On 2026-08-29, the eight supported safety models (Properties 1--7 and the
+generated-Anvil Property 7 model) passed for correct RTL and produced assertion
+counterexamples for every injected fault. The reachability job covered all four
+goals. Properties 8--10 remain HWC-only temporal liveness checks.
 
 \subsection{Safety Specification and Fault Experiments}
 
@@ -411,7 +406,7 @@ These safety properties can be checked efficiently with bounded model checking
 \label{tab:property-summary}
 \centering
 \scriptsize
-\renewcommand{\arraystretch}{1.05}
+\renewcommand{\arraystretch}{0.88}
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.09\textwidth}Y Y Y Y Y@{}}
 \toprule
 \textbf{Property} & \textbf{Fault 1} & \textbf{Fault 2} &
@@ -419,45 +414,35 @@ These safety properties can be checked efficiently with bounded model checking
 \midrule
 1: mutual exclusion & Allows both request ports to handshake (failed, depth
 8). & Not used. & Not used. & Double admission and response loss. & Rejects fault 1 \\
-\addlinespace
 2: same-line reservation & Admits a request for an occupied line (failed,
 depth 8). & Not used. & Not used. & Same-line races and stale permissions. & Does not reject \\
-\addlinespace
 3: exclusive owner & Leaves sharers set on exclusive grant (failed, depth
 16). & Re-adds requester as a sharer (failed, depth 16). & Writes the sharer
 record twice (compiler rejected). & Owner/sharer conflicts and stale copies.
 & Rejects fault 3 \\
-\addlinespace
 4: matching ACK & Drops ACK identity checks (failed, depth 8). & Grants before
 ACK in Anvil (failed, depth 12). & Not used. & Wrong ACK completes a transaction.
 & Does not reject \\
-\addlinespace
 5a: interface stability & Changes payload while stalled (failed, depth 8).
 & Drops \texttt{VALID} while stalled (failed, depth 8). & Writes a borrowed
 response register (compiler rejected). & Backpressure corruption and dropped
 transactions. & Rejects fault 3 \\
-\addlinespace
 5b: writable state & Removes the E/M write-permission gate (failed, depth 24).
 & Commits a write in Shared state (failed, depth 24). & Bypasses the permission
 path (compiler rejected). & Illegal writes, missed invalidations, divergent
 copies. & Rejects fault 3 \\
-\addlinespace
 6: transient state & Changes a held snoop ID (failed, depth 8). & Changes the
 held Anvil ID (failed, depth 16). & Not used. & Wrong response correlation and routing.
 & Does not reject \\
-\addlinespace
 7: latest coherent read & Flips a forwarded-data bit (failed, depth 8).
 & Returns the previous write value (failed, depth 8). & Allows unordered
 same-cycle read/write service (compiler rejected). & Stale or corrupted reads.
 & Rejects fault 3 \\
-\addlinespace
 8: arbitration fairness & Replaces round-robin with bias (failed, depth 80).
 & Uses fixed priority in Anvil (failed, bound 8). & Not used. & Client starvation.
 & Does not reject \\
-\addlinespace
 9: request-type fairness & Lets cacheable traffic bypass a pending lock
 (failed, bound 14). & Not used. & Not used. & Bus-lock starvation. & Not applicable \\
-\addlinespace
 10: request progress & Suppresses directory response \texttt{VALID}
 (failed, bound 6). & Suppresses Anvil GETS/GETM response (failed, bound 8).
 & Not used. & Lost responses and stalled transactions. & Does not reject \\
@@ -565,11 +550,9 @@ made an explicit process input instead of being inferred. Asynchronous reset is
 more difficult because it is not synchronized to the normal process event and
 therefore requires explicit language and lowering support.
 
-% Keep the reference list together and balance its final two-column page.
-\clearpage
-\balance
 \begin{thebibliography}{10}
 \raggedright
+\scriptsize
 
 \bibitem{amd_apm_vol2}
 AMD,
