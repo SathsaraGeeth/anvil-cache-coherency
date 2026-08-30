@@ -108,9 +108,10 @@ Looking at the broken code's graph, the leftmost and rightmost paths both accumu
 In the correct code's graph, however:
 \begin{align*}
 \text{path}_1 &:= \text{event60} \to \text{event61} \quad \text{has } \#1 \\
-\text{path}_2 &:= \text{event2} \to \text{event3} \quad \text{has } \#1
+\text{path}_2 &:= \text{event2} \to \text{event3} \quad \text{has } \#1 \\
+\text{path}_3 &:= \text{event5} \to \text{event6} \quad \text{has } \#1
 \end{align*}
-and every path through the graph must pass through either $\text{path}_1$ or $\text{path}_2$, so
+and every path through the graph must pass through either $\text{path}_1$ or $\text{path}_2$ or $\text{path}_3$, so
 \[
 \text{min distance} \ge 1 \quad\Longrightarrow\quad \text{no error about ``All paths must take at least one cycle to complete!''}
 \]
