@@ -3,7 +3,7 @@ FROM ubuntu:24.04
 ARG DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y --no-install-recommends \
     bash ca-certificates cmake curl g++ gcc git make ninja-build pkg-config \
-    python3 python3-pip python3-venv tcl iverilog verilator z3 \
+    python3 python3-dev python3-pip python3-venv tcl iverilog verilator z3 \
     libgmp10 libjson-c5 libmpfr6 \
     latexmk texlive-latex-base texlive-latex-recommended texlive-publishers \
     && rm -rf /var/lib/apt/lists/*
@@ -15,6 +15,7 @@ RUN mkdir -p /opt \
 
 COPY vendor/hwc/hwc /opt/memory-tools/bin/hwc
 COPY vendor/hwc/libvir_runtime.so /opt/memory-tools/lib/
+COPY vendor/z3/libz3.so.4 /opt/memory-tools/lib/
 COPY vendor/spot/libspot.so.0.0.0 /opt/memory-tools/lib/
 COPY vendor/spot/libbddx.so.0.0.0 /opt/memory-tools/lib/
 COPY vendor/pono/pono /opt/memory-tools/bin/pono
@@ -32,7 +33,7 @@ RUN ln -sf libspot.so.0.0.0 /opt/memory-tools/lib/libspot.so.0 \
  && python3 -c 'import cocotb'
 
 ENV PATH=/opt/memory-tools/bin:/opt/oss-cad-suite/bin:${PATH}
-ENV LD_LIBRARY_PATH=/opt/memory-tools/lib:/opt/oss-cad-suite/lib
+ENV LD_LIBRARY_PATH=/opt/memory-tools/lib
 ENV HWC=/opt/memory-tools/bin/hwc
 ENV OSS_CAD_BIN=/opt/oss-cad-suite/bin
 ENV SBY=/opt/oss-cad-suite/bin/sby

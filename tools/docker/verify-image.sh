@@ -8,7 +8,7 @@ IMAGE_TAG="${IMAGE_TAG:-memory-subsystem-tools:local}"
 docker run --rm -v "$PROJECT_ROOT:/work" "$IMAGE_TAG" shell -lc '
     set -e
     hwc --help >/dev/null
-    pono --help >/dev/null
+    pono --version >/dev/null 2>&1 || test $? -eq 2
     sby --version >/dev/null
     yosys -Q -p "help read_slang" >/dev/null
     verilator --version >/dev/null

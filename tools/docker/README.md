@@ -4,6 +4,7 @@ This packages HWC, Pono/Spot, OSS CAD Suite (SymbiYosys, Yosys with
 `read_slang`, Boolector, and `yosys-smtbmc`), Verilator, Icarus, Python/Cocotb,
 compilers, and LaTeX. Project-specific tools are vendored in
 `tools/docker/vendor/`.
+This includes the Z3 runtime library required by the vendored HWC executable.
 
 It is not required for the default native `./run_all.sh` regression. Use it for
 the HWC-only unbounded liveness properties: Properties 8, 9, and 10.
@@ -13,9 +14,13 @@ The large OSS CAD Suite is deliberately not vendored: the build accepts an exist
 The UVM uses proprietary Altair DSim, so it cannot be bundled in
 this image. The image targets Linux x86-64; Docker Desktop provides Linux on Windows and macOS.
 
+The build script defaults to ‘linux/amd64’ because the vendored Anvil binary and
+OSS CAD Suite archive are x86-64. Override this only when replacing those tools
+with compatible binaries for another architecture.
+
 
 ```sh
-cd /mnt/fileserver/prj/dmctp/EDA/emul/__SCRATCH__/memory_subsytem
+cd /mnt/fileserver/prj/memory_system
 tools/docker/build-image.sh
 ```
 

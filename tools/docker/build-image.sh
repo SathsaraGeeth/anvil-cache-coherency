@@ -3,6 +3,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 IMAGE_TAG="${IMAGE_TAG:-memory-subsystem-tools:local}"
+DOCKER_PLATFORM="${DOCKER_PLATFORM:-linux/amd64}"
 OSS_CAD_SUITE_DIR="${OSS_CAD_SUITE_DIR:-}"
 OSS_CAD_SUITE_ARCHIVE="${OSS_CAD_SUITE_ARCHIVE:-}"
 OSS_CAD_SUITE_URL="${OSS_CAD_SUITE_URL:-https://github.com/YosysHQ/oss-cad-suite-build/releases/download/2026-07-24/oss-cad-suite-linux-x64-20260724.tgz}"
@@ -43,4 +44,5 @@ if [ "${DRY_RUN:-0}" = "1" ]; then
     exit 0
 fi
 
-docker build -f "$BUILD_CONTEXT/Dockerfile" -t "$IMAGE_TAG" "$BUILD_CONTEXT"
+docker build --platform "$DOCKER_PLATFORM" \
+    -f "$BUILD_CONTEXT/Dockerfile" -t "$IMAGE_TAG" "$BUILD_CONTEXT"
