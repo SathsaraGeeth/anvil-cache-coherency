@@ -1,0 +1,8 @@
+Top level design units:
+    comb_loop
+
+[formal] task: safety
+[formal] route: pdr (validated manual override)
+[formal] engine: IC3/PDR
+[formal] property: signal_converges
+hwc: /mnt/fileserver/prj/memory_system/docs/examples/comb_loop_hwc.tcl:6: combinational dependency cycle in @comb_loop: unresolved combinational value: loop_signal

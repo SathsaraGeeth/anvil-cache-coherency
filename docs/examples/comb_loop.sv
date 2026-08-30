@@ -10,4 +10,12 @@ module comb_loop;
         $display("loop_signal = %b", loop_signal);
         $finish;
     end
+
+    property signal_converges;
+        always $stable(loop_signal);
+    endproperty: signal_converges
+
+    signal_converges_assert:
+        assert property (signal_converges)
+            else $info("signal_converges failed");
 endmodule
