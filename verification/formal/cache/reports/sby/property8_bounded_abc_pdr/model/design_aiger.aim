@@ -1,0 +1,17 @@
+input 0 0 i_rst_n
+input 1 0 i_clk
+init 2 0 f_req_ready_0
+init 2 0 f_service_0
+init 2 0 r_previous_winner
+latch 0 0 r_wait_1
+latch 1 1 r_wait_1
+latch 2 2 r_wait_1
+latch 3 3 r_wait_1
+latch 4 0 r_wait_0
+latch 5 1 r_wait_0
+latch 6 2 r_wait_0
+latch 7 3 r_wait_0
+latch 8 0 f_req_ready_0
+latch 8 0 f_service_0
+latch 8 0 r_previous_winner
+ninitff 12

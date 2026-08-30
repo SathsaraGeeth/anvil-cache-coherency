@@ -1,0 +1,15 @@
+[options]
+mode bmc
+depth 16
+
+[engines]
+smtbmc boolector
+
+[script]
+read_slang --top directory_fair_coi -D FORMAL -D FORMAL_FAIR -D SYMBIYOSYS_COMPATIBLE -D SYMBIYOSYS_BOUNDED_FAIRNESS -I . core_pkg.sv coi.sv
+prep -top directory_fair_coi
+
+[files]
+../../../rtl/common/core_pkg.sv
+property8_fairness/sv/coi.sv
+property8_fairness/property.sv

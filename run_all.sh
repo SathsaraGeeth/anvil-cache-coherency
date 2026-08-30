@@ -9,8 +9,6 @@ cd "$ROOT"
 if [[ -z "${OSS_CAD_BIN:-}" ]]; then
     if command -v sby >/dev/null 2>&1; then
         OSS_CAD_BIN="$(dirname "$(command -v sby)")"
-    elif [[ -x /opt/oss-cad-suite/bin/sby ]]; then
-        OSS_CAD_BIN=/opt/oss-cad-suite/bin
     else
         echo "error: set OSS_CAD_BIN to the directory containing sby" >&2
         exit 2
@@ -63,11 +61,8 @@ run_formal_pair() {
         formal "$target" "${fault_flag}=1"
 }
 
-run_simulation rtl
-run_simulation anvil
-
 echo
-echo "== SymbiYosys safety and reachability suite =="
+echo "== SymbiYosys BMC safety suite =="
 run_formal_pair muexc BREAK_MUEXC_CACHE_REQ
 run_formal_pair scoreboard BREAK_SCOREBOARD_SAME_LINE
 run_formal_pair exclusive_owner BREAK_EXCLUSIVE_OWNER
@@ -79,13 +74,26 @@ run_formal_pair latest_write BREAK_LATEST_COHERENT_WRITE
 run_formal_pair latest_write_anvil BREAK_LATEST_WRITE_ANVIL
 
 echo
+echo "== SymbiYosys k-induction suite =="
+formal induction
+
+echo
+echo "== SymbiYosys bounded Property 8 suite =="
+formal fairness_bounded PROOF_BACKEND=bmc BREAK_FAIRNESS=0
+formal fairness_bounded PROOF_BACKEND=bmc BREAK_FAIRNESS=1
+formal fairness_bounded PROOF_BACKEND=kind BREAK_FAIRNESS=0
+formal fairness_bounded PROOF_BACKEND=pdr BREAK_FAIRNESS=0
+
+echo
 echo "== SymbiYosys reachability covers =="
 formal reachability
 
+run_simulation rtl
+run_simulation anvil
+
 cat <<'EOF'
 
+PASS: SymbiYosys BMC, k-induction, bounded Property 8, and reachability runs completed.
 PASS: SystemVerilog and Anvil simulation regressions completed.
-PASS: Supported SymbiYosys safety, counterexample, and reachability runs completed.
-NOTE: Properties 8--10 are temporal liveness checks and remain HWC-only; the
-      current SymbiYosys flow does not support their temporal operators.
+NOTE: Unbounded Properties 8--10 remain HWC-only temporal/liveness checks.
 EOF

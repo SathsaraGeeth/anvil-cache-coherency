@@ -1,0 +1,8 @@
+# running in reports/sby/property8_bounded_induction/src/
+read_slang --top directory_fair_coi -D FORMAL -D FORMAL_FAIR -D SYMBIYOSYS_COMPATIBLE -D SYMBIYOSYS_BOUNDED_FAIRNESS -I . core_pkg.sv coi.sv
+prep -top directory_fair_coi
+
+hierarchy -smtcheck
+rename -witness
+write_jny -no-connections ../model/design.json
+write_rtlil ../model/design.il

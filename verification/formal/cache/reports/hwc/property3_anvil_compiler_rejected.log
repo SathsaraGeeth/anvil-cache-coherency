@@ -1,0 +1,74 @@
+{"success":false,"errors":[{"type":"error","path":"property3_exclusive_owner/anvil/source/variants/compiler_rejected/property3_owner_compiler_fault.anvil","description":[{"kind":"text","text":"Borrow checking failed:"},{"kind":"text","text":"Non-linearizable register assignment!"},{"kind":"codespan","text":"     14|                 set sharers := 2'b00;\n       |                 ^^^^^^^^^^^^^^^^^^^^\n","trace":{"path":"property3_exclusive_owner/anvil/source/variants/compiler_rejected/property3_owner_compiler_fault.anvil","start":{"line":14,"col":16},"end":{"line":14,"col":36}}},{"kind":"text","text":"Conflicting with:"},{"kind":"codespan","text":"     15|                 set sharers := 2'b11;\n       |                 ^^^^^^^^^^^^^^^^^^^^\n","trace":{"path":"property3_exclusive_owner/anvil/source/variants/compiler_rejected/property3_owner_compiler_fault.anvil","start":{"line":15,"col":16},"end":{"line":15,"col":36}}}]}],"output":null}
+==== Lifetime Check Details ====
+> 22: seq 21 C 1
+> 21: branch 11
+> 20: branch 15
+> 19: seq 18 C 1
+> 18: branch-root 0 15
+> 17: seq 16 C 1
+> 16: branch-root 1 15
+> 15: seq 14 R
+> 14: branch-root 0 11
+> 13: seq 12 C 1
+> 12: branch-root 1 11
+> 11: seq 10 C 1
+> 10: branch 0
+> 9: branch 4
+> 8: seq 7 C 1
+> 7: branch-root 0 4
+> 6: seq 5 C 1
+> 5: branch-root 1 4
+> 4: seq 3 R
+> 3: branch-root 0 0
+> 2: seq 1 C 1
+> 1: branch-root 1 0
+> 0: root
+// BEGIN GRAPH IN DOT FORMAT
+// can render to PDF with 'dot -Tpdf -O <filename>'
+digraph {
+  event22 [peripheries=2];
+  event21 -> event22 [label = "#1"];
+  event20 -> event21 [label = "B"];
+  event13 -> event21 [label = "B"];
+  event19 -> event20 [label = "B"];
+  event17 -> event20 [label = "B"];
+  event18 -> event19 [label = "#1"];
+  event15 -> event18 [label = "0"];
+  event16 -> event17 [label = "#1"];
+  event15 -> event16 [label = "1"];
+  event14 -> event15 [label = "R"];
+  event11 -> event14 [label = "0"];
+  event12 -> event13 [label = "#1"];
+  event11 -> event12 [label = "1"];
+  event10 -> event11 [label = "#1"];
+  event9 -> event10 [label = "B"];
+  event2 -> event10 [label = "B"];
+  event8 -> event9 [label = "B"];
+  event6 -> event9 [label = "B"];
+  event7 -> event8 [label = "#1"];
+  event4 -> event7 [label = "0"];
+  event5 -> event6 [label = "#1"];
+  event4 -> event5 [label = "1"];
+  event3 -> event4 [label = "R"];
+  event0 -> event3 [label = "0"];
+  event1 -> event2 [label = "#1"];
+  event0 -> event1 [label = "1"];
+}
+// END GRAPH IN DOT FORMAT
+RegAssign at 18 to sharers[0, 2]
+RegAssign at 18 to sharers[0, 2]
+RegAssign at 18 to owner[0, 1]
+RegAssign at 18 to owner_valid[0, 1]
+RegAssign at 16 to owner_valid[0, 1]
+RegAssign at 16 to sharers[0, 2]
+RegAssign at 12 to noop[0, 1]
+RegAssign at 7 to sharers[0, 2]
+RegAssign at 7 to sharers[0, 2]
+RegAssign at 7 to owner[0, 1]
+RegAssign at 7 to owner_valid[0, 1]
+RegAssign at 5 to owner_valid[0, 1]
+RegAssign at 5 to sharers[0, 2]
+RegAssign at 1 to noop[0, 1]
+Uses of cache.req:
+  14 -> 15
+  3 -> 4

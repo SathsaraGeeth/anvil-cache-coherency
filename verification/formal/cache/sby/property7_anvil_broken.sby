@@ -6,10 +6,10 @@ depth 16
 smtbmc boolector
 
 [script]
-read_slang --top latest_write_anvil -D FORMAL -D SYMBIYOSYS_COMPATIBLE -I . latest_write.sv.anvil.sv latest_write_anvil.sv
+read_slang --top latest_write_anvil -D FORMAL -D SYMBIYOSYS_COMPATIBLE -I . latest_write.sv.anvil.sv harness.sv
 prep -top latest_write_anvil
 
 [files]
-env_anvil/__anvil/__gen/property7/broken/latest_write.sv.anvil.sv
-env_anvil/latest_write_anvil.sv
-properties/latest_write_anvil_properties.sv
+property7_latest_write/anvil/generated/variants/broken/latest_write.sv.anvil.sv
+property7_latest_write/anvil/harness.sv
+property7_latest_write/anvil/property.sv

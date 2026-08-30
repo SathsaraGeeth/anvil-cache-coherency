@@ -1,0 +1,15 @@
+%Warning-ALWCOMBORDER: docs/examples/comb_loop.sv:10:9: Always_comb variable driven after use: 'loop_signal'
+                                                      : ... note: In instance 'comb_loop'
+   10 |         loop_signal = ~loop_signal;
+      |         ^~~~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/ALWCOMBORDER?v=5.036
+                       ... Use "/* verilator lint_off ALWCOMBORDER */" and lint_on around source to disable this message.
+%Warning-UNOPTFLAT: docs/examples/comb_loop.sv:7:11: Signal unoptimizable: Circular combinational logic: 'comb_loop.loop_signal'
+    7 |     logic loop_signal;
+      |           ^~~~~~~~~~~
+                    ... For warning description see https://verilator.org/warn/UNOPTFLAT?v=5.036
+                    ... Use "/* verilator lint_off UNOPTFLAT */" and lint_on around source to disable this message.
+                    docs/examples/comb_loop.sv:7:11:      Example path: comb_loop.loop_signal
+                    docs/examples/comb_loop.sv:10:21:      Example path: ASSIGNW
+                    docs/examples/comb_loop.sv:7:11:      Example path: comb_loop.loop_signal
+%Error: Exiting due to 2 warning(s)

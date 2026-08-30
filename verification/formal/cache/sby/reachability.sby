@@ -4,13 +4,13 @@ depth 12
 [engines]
 smtbmc boolector
 [script]
-read_slang --top directory_reachability -D SYMBIYOSYS_COMPATIBLE -I . core_pkg.sv coherency_pkg.sv cache_pkg.sv interface_pkg.sv directory_reachability.sv
+read_slang --top directory_reachability -D SYMBIYOSYS_COMPATIBLE -I . core_pkg.sv coherency_pkg.sv cache_pkg.sv interface_pkg.sv harness.sv
 prep -top directory_reachability
 [files]
 ../../../rtl/common/core_pkg.sv
 ../../../rtl/coherency/coherency_pkg.sv
 ../../../rtl/cache/cache_pkg.sv
 ../../../rtl/common/interface_pkg.sv
-env/directory_reachability.sv
-env/directory_env_reachability.sv
-properties/directory_reachability_properties.sv
+reachability/sv/harness.sv
+reachability/sv/environment.sv
+reachability/property.sv

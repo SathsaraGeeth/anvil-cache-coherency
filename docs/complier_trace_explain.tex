@@ -1,0 +1,197 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{amsmath, amssymb}
+\usepackage{hyperref}
+\usepackage{parskip}
+\usepackage{graphicx}
+
+\definecolor{codebg}{rgb}{0.95,0.95,0.95}
+
+\lstdefinestyle{plain}{
+    backgroundcolor=\color{codebg},
+    basicstyle=\normalsize\ttfamily,
+    breaklines=true,
+    frame=single,
+    columns=fullflexible,
+    showstringspaces=false
+}
+
+\lstset{style=plain}
+
+\title{Anvil Compiler Trace for Property 1 \\ \large Part 4 --- Two-Client Coherence-Controller Assignment}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section*{Trace Source}
+
+The trace is from an \texttt{anvil -verbose} compiler run in:
+
+\begin{lstlisting}
+verification/formal/cache/reports/hwc/property1_anvil_compiler_broken.log
+\end{lstlisting}
+
+\section*{Event Graphs}
+
+\begin{lstlisting}
+docs/property1_anvil_compiler_correct_graph.pdf
+docs/property1_anvil_compiler_broken_graph.pdf
+\end{lstlisting}
+
+\section*{Source Code}
+
+In the correct code, only one client request is selected:
+
+\begin{lstlisting}
+if ready cache0.req {
+    let request = recv cache0.req >>
+    ...
+} else if ready cache1.req {
+    let request = recv cache1.req >>
+    ...
+}
+\end{lstlisting}
+\begin{lstlisting}
+rtl_anvil/coherency/directory.sv
+\end{lstlisting}
+
+The broken code lets both client requests be selected independently:
+
+\begin{lstlisting}
+if ready cache0.req {
+    let request = recv cache0.req >>
+    ...
+};
+
+if ready cache1.req {
+    let request = recv cache1.req >>
+    ...
+}
+\end{lstlisting}
+\begin{lstlisting}
+verification/formal/cache/property1_muexc/anvil/source/variants/broken/
+coherency/directory.anvil
+\end{lstlisting}
+
+\section*{Compiler Report}
+
+\begin{lstlisting}
+Borrow checking failed:
+All paths must take at least one cycle to complete!
+\end{lstlisting}
+
+\section*{Why All Paths Must Take at Least One Cycle to Complete}
+
+The compiler (\texttt{lib/lifetimeCheck.ml}) computes
+\[
+d = \min\{\text{distance from the root event to the final recursive event, over all paths}\}
+\]
+where the \emph{final recursive event} is the ellipse with a double border at the end of the graph.
+
+The compiler calculates the minimum distance conservatively:
+\begin{itemize}
+    \item Dynamic events count as $0$.
+    \item Other events, such as $G$, $B$, $L$, and the predicate outputs, count as $0$, because these do not take time - they exist only to encode control flow.
+    \item An edge with $n$ cycles contributes $+n$ to the distance along that path.
+\end{itemize}
+
+Looking at the broken code's graph, the leftmost and rightmost paths both accumulate $0$ cycles:
+\[
+\text{min distance} = 0 \quad\Longrightarrow\quad \text{``All paths must take at least one cycle to complete!''}
+\]
+
+In the correct code's graph, however:
+\begin{align*}
+\text{path}_1 &:= \text{event60} \to \text{event61} \quad \text{has } \#1 \\
+\text{path}_2 &:= \text{event2} \to \text{event3} \quad \text{has } \#1
+\end{align*}
+and every path through the graph must pass through either $\text{path}_1$ or $\text{path}_2$, so
+\[
+\text{min distance} \ge 1 \quad\Longrightarrow\quad \text{no error about ``All paths must take at least one cycle to complete!''}
+\]
+
+\section*{Why This Matters}
+In synchronous RTL, combinational feedback should be avoided. 
+Anvil enforces this by requiring every recursive path 
+to cross at least one cycle boundary.
+
+\subsection*{Example: \texttt{docs/examples/comb\_loop.sv}}
+
+\begin{lstlisting}
+always_comb begin
+    loop_signal = ~loop_signal;
+end
+\end{lstlisting}
+
+Compiling this with Verilator gives:
+
+\begin{lstlisting}
+%Warning-ALWCOMBORDER: Always_comb variable driven after use: 'loop_signal'
+%Warning-UNOPTFLAT: Signal unoptimizable: Circular combinational logic
+\end{lstlisting}
+
+Simulating and \texttt{\$display}-ing:
+
+\begin{lstlisting}
+%Error: docs/examples/comb_loop.sv:6: Settle region did not converge.
+Aborting...
+\end{lstlisting}
+
+% \subsection*{Why: $a = \lnot a$ Has No Stable Solution}
+
+% \textbf{Proof.} Assume $a \in \mathbb{B} := \{0,1\}$.
+
+% \begin{enumerate}
+%     \item[I.] Assume $a = 0 \Rightarrow a = \lnot a = 1 \Rightarrow 0 = 1$, a contradiction.
+%     \item[II.] Similarly, assume $a = 1 \Rightarrow a = \lnot a = 0 \Rightarrow 1 = 0$, a contradiction.
+% \end{enumerate}
+
+% Hence $a = \lnot a$ has no stable solution. $\blacksquare$
+
+% \bigskip
+% \noindent
+% This is different from the clocked case $a \le \lnot a$ (i.e., \texttt{a <= ~a}).
+
+% \textbf{Proof.} Assume $a[0] = A$ for some $A \in \mathbb{B} := \{0,1\}$. Assume $a[t] = \lnot a[t-1]$ for $t > 0$, $t \in \mathbb{N}$. Then
+% \[
+% a[t+1] = \lnot a[t] = \lnot(\lnot a[t-1]) = \cdots =
+% \begin{cases}
+% \lnot A & \text{if } t \text{ is even} \\
+% A & \text{if } t \text{ is odd}
+% \end{cases}
+% \]
+% so
+% \[
+% \{a[n]\} = \{A, \lnot A, A, \lnot A, \ldots\}
+% \]
+% which is either $\{0,1,0,1,\ldots\}$ or $\{1,0,1,0,\ldots\}$. In each clock cycle, the signal has a stable solution, either $0$ or $1$. $\blacksquare$
+
+\clearpage
+\section*{Appendix: Compiler Event Graphs}
+
+\subsection*{Correct source event graph}
+
+\begin{center}
+\includegraphics[width=\textwidth,height=0.88\textheight,keepaspectratio]{property1_anvil_compiler_correct_graph.pdf}
+\end{center}
+
+\clearpage
+\subsection*{Broken source event graph}
+
+\begin{center}
+\includegraphics[width=\textwidth,height=0.88\textheight,keepaspectratio]{property1_anvil_compiler_broken_graph.pdf}
+\end{center}
+
+\clearpage
+\section*{Appendix: Complete Raw Compiler Output}
+
+The following is the unmodified output from the verbose Anvil compiler run.
+
+\lstinputlisting{../verification/formal/cache/reports/hwc/property1_anvil_compiler_broken.log}
+
+\end{document}

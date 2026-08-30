@@ -1,5 +1,6 @@
 # Generated simulator, formal, and Anvil build products.
 **/sim_build/
+verification/simulation/sim_build*/
 **/build/
 **/__pycache__/
 verification/uvm/cache_subsytem/build_*/

@@ -1,0 +1,35 @@
+=== property6_formal: HWC IC3/PDR ===
+Top level design units:
+    cache_transient_state
+
+[formal] task: safety
+[formal] route: pdr (validated manual override)
+[formal] engine: IC3/PDR
+[formal] property: transient_state_stable_until_completion
+[formal] solver: Pono over generated BTOR2
+[formal] transition system: /tmp/eirc-formal-uAdIgW.btor2
+Solving property: term106
+Starting static cone-of-influence (COI) analysis:
+  - input variables: 6
+  - state variables: 15
+  - constraints: 4
+COI analysis
+COI analysis: constraints
+COI analysis: next-state functions, iteration 1
+COI analysis: next-state functions, iteration 2
+COI analysis completed: 6 remaining input variables, 6 original
+COI analysis completed: 15 remaining state variables, 15 original
+COI analysis note: state variables occurring in init will not be removed from system
+Checking if initial states satisfy property
+Checking if property can be violated in one-step
+Blocking phase at frame 2
+Propagation phase at frame 2
+Blocking phase at frame 3
+Propagation phase at frame 3
+Blocking phase at frame 4
+Propagation phase at frame 4
+Blocking phase at frame 5
+Propagation phase at frame 5
+unsat
+b0
+[formal] result: PROVED (depth 8)

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+<testsuite timestamp="2026-08-30T05:47:10" hostname="geeth" package="property7_latest_write" id="0" name="correct" tests="1" errors="0" failures="0" time="0" skipped="0">
+<properties>
+<property name="os" value="Linux"/>
+<property name="expect" value="PASS"/>
+<property name="status" value="PASS"/>
+</properties>
+<testcase classname="correct" name="build execution" time="0">
+</testcase>
+<testcase classname="correct" name="Property ASSERT in cache_latest_write at property.sv:20.9-22.54" time="0" type="ASSERT" location="property.sv:20.9-22.54" id="completed_read_observes_latest_write_assert">
+</testcase>
+<system-out>SBY  5:47:10 [reports/sby/property7_correct] Removing directory '/mnt/fileserver/prj/memory_system/verification/formal/cache/reports/sby/property7_correct'.
+SBY  5:47:10 [reports/sby/property7_correct] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/../../../rtl/common/core_pkg.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/reports/sby/property7_correct/src/core_pkg.sv'.
+SBY  5:47:10 [reports/sby/property7_correct] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/property7_latest_write/sv/harness.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/reports/sby/property7_correct/src/harness.sv'.
+SBY  5:47:10 [reports/sby/property7_correct] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/property7_latest_write/sv/environment.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/reports/sby/property7_correct/src/environment.sv'.
+SBY  5:47:10 [reports/sby/property7_correct] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/property7_latest_write/property.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/reports/sby/property7_correct/src/property.sv'.
+SBY  5:47:10 [reports/sby/property7_correct] engine_0: smtbmc boolector
+SBY  5:47:10 [reports/sby/property7_correct] base: starting process &quot;cd reports/sby/property7_correct/src; yosys -ql ../model/design.log ../model/design.ys&quot;
+SBY  5:47:10 [reports/sby/property7_correct] base: finished (returncode=0)
+SBY  5:47:10 [reports/sby/property7_correct] prep: starting process &quot;cd reports/sby/property7_correct/model; yosys -ql design_prep.log design_prep.ys&quot;
+SBY  5:47:10 [reports/sby/property7_correct] prep: finished (returncode=0)
+SBY  5:47:10 [reports/sby/property7_correct] smt2: starting process &quot;cd reports/sby/property7_correct/model; yosys -ql design_smt2.log design_smt2.ys&quot;
+SBY  5:47:10 [reports/sby/property7_correct] smt2: finished (returncode=0)
+SBY  5:47:10 [reports/sby/property7_correct] engine_0: starting process &quot;cd reports/sby/property7_correct; yosys-smtbmc -s boolector --presat --unroll --noprogress -t 8  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2&quot;
+SBY  5:47:10 [reports/sby/property7_correct] engine_0: ##   0:00:00  Solver: boolector
+SBY  5:47:10 [reports/sby/property7_correct] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY  5:47:10 [reports/sby/property7_correct] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY  5:47:10 [reports/sby/property7_correct] engine_0: ##   0:00:00  Checking assumptions in step 1..
+SBY  5:47:10 [reports/sby/property7_correct] engine_0: ##   0:00:00  Checking assertions in step 1..
+SBY  5:47:10 [reports/sby/property7_correct] engine_0: ##   0:00:00  Checking assumptions in step 2..
+SBY  5:47:10 [reports/sby/property7_correct] engine_0: ##   0:00:00  Checking assertions in step 2..
+SBY  5:47:10 [reports/sby/property7_correct] engine_0: ##   0:00:00  Checking assumptions in step 3..
+SBY  5:47:10 [reports/sby/property7_correct] engine_0: ##   0:00:00  Checking assertions in step 3..
+SBY  5:47:10 [reports/sby/property7_correct] engine_0: ##   0:00:00  Checking assumptions in step 4..
+SBY  5:47:10 [reports/sby/property7_correct] engine_0: ##   0:00:00  Checking assertions in step 4..
+SBY  5:47:10 [reports/sby/property7_correct] engine_0: ##   0:00:00  Checking assumptions in step 5..
+SBY  5:47:10 [reports/sby/property7_correct] engine_0: ##   0:00:00  Checking assertions in step 5..
+SBY  5:47:10 [reports/sby/property7_correct] engine_0: ##   0:00:00  Checking assumptions in step 6..
+SBY  5:47:10 [reports/sby/property7_correct] engine_0: ##   0:00:00  Checking assertions in step 6..
+SBY  5:47:10 [reports/sby/property7_correct] engine_0: ##   0:00:00  Checking assumptions in step 7..
+SBY  5:47:10 [reports/sby/property7_correct] engine_0: ##   0:00:00  Checking assertions in step 7..
+SBY  5:47:10 [reports/sby/property7_correct] engine_0: ##   0:00:00  Status: passed
+SBY  5:47:10 [reports/sby/property7_correct] engine_0: finished (returncode=0)
+SBY  5:47:10 [reports/sby/property7_correct] engine_0: Status returned by engine: pass
+SBY  5:47:10 [reports/sby/property7_correct] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  5:47:10 [reports/sby/property7_correct] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  5:47:10 [reports/sby/property7_correct] summary: engine_0 (smtbmc boolector) returned pass
+SBY  5:47:10 [reports/sby/property7_correct] summary: engine_0 did not produce any traces
+SBY  5:47:10 [reports/sby/property7_correct] DONE (PASS, rc=0)
+</system-out>
+<system-err>
+</system-err>
+</testsuite>
+</testsuites>

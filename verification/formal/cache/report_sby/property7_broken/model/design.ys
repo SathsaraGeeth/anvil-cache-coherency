@@ -1,7 +1,0 @@
-# running in report_sby/property7_broken/src/
-read_slang --top cache_latest_write -D SYMBIYOSYS_COMPATIBLE -D KILL_LATEST_COHERENT_WRITE -I . core_pkg.sv cache_latest_write.sv
-prep -top cache_latest_write
-hierarchy -smtcheck
-rename -witness
-write_jny -no-connections ../model/design.json
-write_rtlil ../model/design.il

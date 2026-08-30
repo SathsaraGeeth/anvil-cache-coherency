@@ -1,0 +1,15 @@
+[options]
+mode bmc
+depth 16
+
+[engines]
+smtbmc boolector
+
+[script]
+read_slang --top latest_write_anvil -D FORMAL -D SYMBIYOSYS_COMPATIBLE -I . latest_write.sv.anvil.sv harness.sv
+prep -top latest_write_anvil
+
+[files]
+property7_latest_write/anvil/generated/variants/correct/latest_write.sv.anvil.sv
+property7_latest_write/anvil/harness.sv
+property7_latest_write/anvil/property.sv

@@ -1,0 +1,37 @@
+=== property3_formal: HWC IC3/PDR ===
+property3_exclusive_owner/sv/harness.sv:96:38: warning: output port 'o_formal_slot_0_valid' has no connection [-Wunconnected-output-port]
+    directory #(.NUM_DIR_ENTRIES(2)) dut (
+                                     ^
+property3_exclusive_owner/sv/harness.sv:96:38: warning: output port 'o_formal_slot_1_valid' has no connection [-Wunconnected-output-port]
+    directory #(.NUM_DIR_ENTRIES(2)) dut (
+                                     ^
+property3_exclusive_owner/sv/harness.sv:96:38: warning: output port 'o_formal_slot_addr_equal' has no connection [-Wunconnected-output-port]
+    directory #(.NUM_DIR_ENTRIES(2)) dut (
+                                     ^
+Top level design units:
+    directory_exclusive_owner
+
+[formal] task: safety
+[formal] route: pdr (validated manual override)
+[formal] engine: IC3/PDR
+[formal] property: directory_exclusive_owner_invariant
+[formal] solver: Pono over generated BTOR2
+[formal] transition system: /tmp/eirc-formal-805cMb.btor2
+Solving property: term1548
+Starting static cone-of-influence (COI) analysis:
+  - input variables: 0
+  - state variables: 524
+  - constraints: 5
+COI analysis
+COI analysis: constraints
+COI analysis: next-state functions, iteration 1
+COI analysis completed: 0 remaining input variables, 0 original
+COI analysis completed: 12 remaining state variables, 524 original
+COI analysis note: state variables occurring in init will not be removed from system
+Checking if initial states satisfy property
+Checking if property can be violated in one-step
+Blocking phase at frame 2
+Propagation phase at frame 2
+unsat
+b0
+[formal] result: PROVED (depth 16)

@@ -1,0 +1,101 @@
+Top level design units:
+    cache_system_scoreboard_anvil
+
+[formal] task: safety
+[formal] route: bmc (validated manual override)
+[formal] engine: BMC
+[formal] property: unique_outstanding_line_anvil
+[formal] solver: Pono over generated BTOR2
+[formal] transition system: /tmp/eirc-formal-64aNOl.btor2
+Solving property: term219
+Starting static cone-of-influence (COI) analysis:
+  - input variables: 0
+  - state variables: 20
+  - constraints: 5
+COI analysis
+COI analysis: constraints
+COI analysis: next-state functions, iteration 1
+COI analysis: next-state functions, iteration 2
+COI analysis completed: 0 remaining input variables, 0 original
+COI analysis completed: 19 remaining state variables, 20 original
+COI analysis note: state variables occurring in init will not be removed from system
+BMC bound_start_: 0 
+BMC bound_step_: 16 
+
+BMC checking at bound: 0
+  BMC check at bound 0 unsatisfiable
+
+BMC checking at bound: 16
+  BMC check at bound 16 satisfiable
+sat
+b0
+#0
+1 000 cache_system_scoreboard_anvil.f_cycle@0
+2 0 cache_system_scoreboard_anvil.i_clk_prev@0
+3 0 cache_system_scoreboard_anvil.i_rst_n_prev@0
+4 0 cache_system_scoreboard_anvil.dut._thread_0_event_counter_8_1_q@0
+5 0 cache_system_scoreboard_anvil.dut._thread_0_event_syncstate_2_q@0
+6 0 cache_system_scoreboard_anvil.dut._thread_0_event_counter_9_1_q@0
+8 0 cache_system_scoreboard_anvil.dut._thread_0_event_syncstate_6_q@0
+9 0000000000000000000000000000000000000000000000000000000000 cache_system_scoreboard_anvil.dut.cpu1_line_q@0
+10 0 cache_system_scoreboard_anvil.dut.cpu1_active_q@0
+11 0000000000000000000000000000000000000000000000000000000000 cache_system_scoreboard_anvil.dut.cpu0_line_q@0
+12 0 cache_system_scoreboard_anvil.dut.cpu0_active_q@0
+13 0 cache_system_scoreboard_anvil.dut._init_0@0
+14 0 cache_system_scoreboard_anvil.dut.clk_i_prev@0
+15 0 cache_system_scoreboard_anvil.dut.rst_ni_prev@0
+16 0 unique_outstanding_line_anvil.clock_previous@0
+@0
+0 0 i_clk@0
+1 0 i_rst_n@0
+@1
+0 1 i_clk@1
+1 0 i_rst_n@1
+@2
+0 0 i_clk@2
+1 1 i_rst_n@2
+@3
+0 1 i_clk@3
+1 1 i_rst_n@3
+@4
+0 0 i_clk@4
+1 1 i_rst_n@4
+@5
+0 1 i_clk@5
+1 1 i_rst_n@5
+@6
+0 0 i_clk@6
+1 1 i_rst_n@6
+@7
+0 1 i_clk@7
+1 1 i_rst_n@7
+@8
+0 0 i_clk@8
+1 1 i_rst_n@8
+@9
+0 1 i_clk@9
+1 1 i_rst_n@9
+@10
+0 0 i_clk@10
+1 1 i_rst_n@10
+@11
+0 1 i_clk@11
+1 1 i_rst_n@11
+@12
+0 0 i_clk@12
+1 1 i_rst_n@12
+@13
+0 1 i_clk@13
+1 1 i_rst_n@13
+@14
+0 0 i_clk@14
+1 1 i_rst_n@14
+@15
+0 1 i_clk@15
+1 1 i_rst_n@15
+@16
+0 0 i_clk@16
+1 1 i_rst_n@16
+.
+[formal] result: FAILED (depth 16)
+hwc: /mnt/fileserver/prj/memory_system/verification/formal/cache/scripts/run_scoreboard_anvil.tcl:7: prove failed

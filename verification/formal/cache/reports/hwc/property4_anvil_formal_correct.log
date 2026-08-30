@@ -1,0 +1,32 @@
+Top level design units:
+    directory_ack_order_anvil
+
+[formal] task: safety
+[formal] route: bmc (validated manual override)
+[formal] engine: BMC
+[formal] property: matching_ack_precedes_grant_anvil
+[formal] solver: Pono over generated BTOR2
+[formal] transition system: /tmp/eirc-formal-Jgg2CI.btor2
+Solving property: term246
+Starting static cone-of-influence (COI) analysis:
+  - input variables: 1
+  - state variables: 23
+  - constraints: 4
+COI analysis
+COI analysis: constraints
+COI analysis: next-state functions, iteration 1
+COI analysis: next-state functions, iteration 2
+COI analysis completed: 1 remaining input variables, 1 original
+COI analysis completed: 20 remaining state variables, 23 original
+COI analysis note: state variables occurring in init will not be removed from system
+BMC bound_start_: 0 
+BMC bound_step_: 12 
+
+BMC checking at bound: 0
+  BMC check at bound 0 unsatisfiable
+
+BMC checking at bound: 12
+  BMC check at bound 12 unsatisfiable
+unknown
+b0
+[formal] result: PASSED_BOUND (depth 12)

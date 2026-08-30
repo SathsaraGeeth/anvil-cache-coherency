@@ -1,6 +1,6 @@
 +incdir+../../../rtl/coherency
-+incdir+env
-+incdir+properties
++incdir+property5b_writable_state
 ../../../rtl/common/core_pkg.sv
 ../../../rtl/coherency/coherency_pkg.sv
-env/cache_writable_state.sv
+property5b_writable_state/sv/harness.sv
++incdir+property5b_writable_state

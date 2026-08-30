@@ -1,0 +1,583 @@
+{"success":false,"errors":[{"type":"error","path":"property1_muexc/anvil/source/variants/broken/coherency/directory.anvil","description":[{"kind":"text","text":"Borrow checking failed:"},{"kind":"text","text":"All paths must take at least one cycle to complete!"},{"kind":"codespan","text":"     20|         if ready cache0.req {\n       |         ^^^^^^^^^^^^^^^^^^^^^\n     21| \n       | \n     22| \n       | \n     23| \n       | \n     24| \n       | \n     25| \n       | \n     26| \n       | \n     27| \n       | \n     28| \n       | \n     29| \n       | \n     30| \n       | \n     31| \n       | \n     32| \n       | \n     33| \n       | \n     34| \n       | \n     35| \n       | \n     36| \n       | \n     37| \n       | \n     38| \n       | \n     39| \n       | \n     40| \n       | \n     41| \n       | \n     42| \n       | \n     43| \n       | \n     44| \n       | \n     45| \n       | \n     46| \n       | \n     47| \n       | \n     48| \n       | \n     49| \n       | \n     50| \n       | \n     51| \n       | \n     52| \n       | \n     53| \n       | \n     54| \n       | \n     55| \n       | \n     56| \n       | \n     57| \n       | \n     58| \n       | \n     59| \n       | \n     60| \n       | \n     61| \n       | \n     62| \n       | \n     63| \n       | \n     64| \n       | \n     65| \n       | \n     66| \n       | \n     67| \n       | \n     68| \n       | \n     69| \n       | \n     70| \n       | \n     71| \n       | \n     72| \n       | \n     73| \n       | \n     74| \n       | \n     75| \n       | \n     76| \n       | \n     77| \n       | \n     78| \n       | \n     79| \n       | \n     80| \n       | \n     81| \n       | \n     82| \n       | \n     83| \n       | \n     84| \n       | \n     85| \n       | \n     86| \n       | \n     87| \n       | \n     88| \n       | \n     89| \n       | \n     90| \n       | \n     91| \n       | \n     92| \n       | \n     93| \n       | \n     94| \n       | \n     95| \n       | \n     96| \n       | \n     97| \n       | \n     98| \n       | \n     99| \n       | \n    100| \n       | \n    101| \n       | \n    102| \n       | \n    103| \n       | \n    104| \n       | \n    105| \n       | \n    106| \n       | \n    107| \n       | \n    108| \n       | \n    109| \n       | \n    110| \n       | \n    111| \n       | \n    112| \n       | \n    113| \n       | \n    114| \n       | \n    115| \n       | \n    116| \n       | \n    117| \n       | \n    118| \n       | \n    119| \n       | \n    120| \n       | \n    121| \n       | \n    122| \n       | \n    123| \n       | \n    124| \n       | \n    125| \n       | \n    126| \n       | \n    127| \n       | \n    128| \n       | \n    129| \n       | \n    130| \n       | \n    131| \n       | \n    132| \n       | \n    133| \n       | \n    134| \n       | \n    135| \n       | \n    136| \n       | \n    137| \n       | \n    138| \n       | \n    139| \n       | \n    140| \n       | \n    141| \n       | \n    142| \n       | \n    143| \n       | \n    144| \n       | \n    145| \n       | \n    146| \n       | \n    147| \n       | \n    148| \n       | \n    149| \n       | \n    150| \n       | \n    151| \n       | \n    152| \n       | \n    153| \n       | \n    154| \n       | \n    155| \n       | \n    156| \n       | \n    157| \n       | \n    158| \n       | \n    159| \n       | \n    160| \n       | \n    161| \n       | \n    162| \n       | \n    163| \n       | \n    164| \n       | \n    165| \n       | ^^^^^^^^^^^^^^^^^^^^\n","trace":{"path":"property1_muexc/anvil/source/variants/broken/coherency/directory.anvil","start":{"line":20,"col":8},"end":{"line":165,"col":20}}}]}],"output":null}
+[Warning] The offset is not a constant value for valids, borrowing full range
+[Warning] The offset is not a constant value for tags, borrowing full range
+[Warning] The offset is not a constant value for sharers, borrowing full range
+[Warning] The offset is not a constant value for owner_valids, borrowing full range
+[Warning] The offset is not a constant value for owners, borrowing full range
+[Warning] The offset is not a constant value for valids, borrowing full range
+[Warning] The offset is not a constant value for tags, borrowing full range
+[Warning] The offset is not a constant value for sharers, borrowing full range
+[Warning] The offset is not a constant value for valids, borrowing full range
+[Warning] The offset is not a constant value for tags, borrowing full range
+[Warning] The offset is not a constant value for sharers, borrowing full range
+[Warning] The offset is not a constant value for owner_valids, borrowing full range
+[Warning] The offset is not a constant value for owners, borrowing full range
+[Warning] The offset is not a constant value for valids, borrowing full range
+[Warning] The offset is not a constant value for tags, borrowing full range
+[Warning] The offset is not a constant value for sharers, borrowing full range
+[Warning] The offset is not a constant value for valids, borrowing full range
+[Warning] The offset is not a constant value for tags, borrowing full range
+[Warning] The offset is not a constant value for sharers, borrowing full range
+[Warning] The offset is not a constant value for owner_valids, borrowing full range
+[Warning] The offset is not a constant value for owners, borrowing full range
+[Warning] The offset is not a constant value for valids, borrowing full range
+[Warning] The offset is not a constant value for tags, borrowing full range
+[Warning] The offset is not a constant value for sharers, borrowing full range
+[Warning] The offset is not a constant value for valids, borrowing full range
+[Warning] The offset is not a constant value for tags, borrowing full range
+[Warning] The offset is not a constant value for sharers, borrowing full range
+[Warning] The offset is not a constant value for owner_valids, borrowing full range
+[Warning] The offset is not a constant value for owners, borrowing full range
+[Warning] The offset is not a constant value for valids, borrowing full range
+[Warning] The offset is not a constant value for tags, borrowing full range
+[Warning] The offset is not a constant value for sharers, borrowing full range
+[Warning] The offset is not a constant value for valids, borrowing full range
+[Warning] The offset is not a constant value for tags, borrowing full range
+[Warning] The offset is not a constant value for sharers, borrowing full range
+[Warning] The offset is not a constant value for owner_valids, borrowing full range
+[Warning] The offset is not a constant value for owners, borrowing full range
+[Warning] The offset is not a constant value for valids, borrowing full range
+[Warning] The offset is not a constant value for tags, borrowing full range
+[Warning] The offset is not a constant value for sharers, borrowing full range
+[Warning] The offset is not a constant value for valids, borrowing full range
+[Warning] The offset is not a constant value for tags, borrowing full range
+[Warning] The offset is not a constant value for sharers, borrowing full range
+[Warning] The offset is not a constant value for owner_valids, borrowing full range
+[Warning] The offset is not a constant value for owners, borrowing full range
+[Warning] The offset is not a constant value for valids, borrowing full range
+[Warning] The offset is not a constant value for tags, borrowing full range
+[Warning] The offset is not a constant value for sharers, borrowing full range
+==== Lifetime Check Details ====
+> 230: later 229 173
+> 229: branch 115
+> 228: later 227 226
+> 227: seq 177 C 1
+> 226: seq 225 S
+> 225: branch 177
+> 224: later 219 223
+> 223: later 219 222
+> 222: seq 221 C 1
+> 221: seq 220 R
+> 220: seq 219 S
+> 219: seq 218 C 1
+> 218: branch-root 0 177
+> 217: later 179 216
+> 216: later 179 215
+> 215: later 214 213
+> 214: seq 181 C 1
+> 213: branch 204
+> 212: seq 211 C 1
+> 211: branch-root 0 204
+> 210: branch 205
+> 209: seq 208 C 1
+> 208: branch-root 0 205
+> 207: seq 206 C 1
+> 206: branch-root 1 205
+> 205: branch-root 1 204
+> 204: branch 181
+> 203: later 202 197
+> 202: branch 184
+> 201: seq 200 C 1
+> 200: branch-root 0 184
+> 199: seq 198 C 1
+> 198: branch-root 1 184
+> 197: later 185 196
+> 196: branch 187
+> 195: later 191 194
+> 194: seq 193 C 1
+> 193: seq 192 R
+> 192: seq 191 S
+> 191: seq 190 C 1
+> 190: branch-root 0 187
+> 189: seq 188 C 1
+> 188: branch-root 1 187
+> 187: seq 186 R
+> 186: seq 185 S
+> 185: seq 184 C 1
+> 184: branch-root 0 181
+> 183: seq 182 C 1
+> 182: branch-root 1 181
+> 181: seq 180 R
+> 180: seq 179 S
+> 179: seq 178 C 1
+> 178: branch-root 1 177
+> 177: seq 176 C 1
+> 176: seq 175 R
+> 175: branch-root 0 115
+> 174: branch-root 1 115
+> 173: seq 172 C 1
+> 172: branch 115
+> 171: later 170 169
+> 170: seq 120 C 1
+> 169: seq 168 S
+> 168: branch 120
+> 167: later 162 166
+> 166: later 162 165
+> 165: seq 164 C 1
+> 164: seq 163 R
+> 163: seq 162 S
+> 162: seq 161 C 1
+> 161: branch-root 0 120
+> 160: later 122 159
+> 159: later 122 158
+> 158: later 157 156
+> 157: seq 124 C 1
+> 156: branch 147
+> 155: seq 154 C 1
+> 154: branch-root 0 147
+> 153: branch 148
+> 152: seq 151 C 1
+> 151: branch-root 0 148
+> 150: seq 149 C 1
+> 149: branch-root 1 148
+> 148: branch-root 1 147
+> 147: branch 124
+> 146: later 145 140
+> 145: branch 127
+> 144: seq 143 C 1
+> 143: branch-root 0 127
+> 142: seq 141 C 1
+> 141: branch-root 1 127
+> 140: later 128 139
+> 139: branch 130
+> 138: later 134 137
+> 137: seq 136 C 1
+> 136: seq 135 R
+> 135: seq 134 S
+> 134: seq 133 C 1
+> 133: branch-root 0 130
+> 132: seq 131 C 1
+> 131: branch-root 1 130
+> 130: seq 129 R
+> 129: seq 128 S
+> 128: seq 127 C 1
+> 127: branch-root 0 124
+> 126: seq 125 C 1
+> 125: branch-root 1 124
+> 124: seq 123 R
+> 123: seq 122 S
+> 122: seq 121 C 1
+> 121: branch-root 1 120
+> 120: seq 119 C 1
+> 119: seq 118 R
+> 118: branch-root 0 115
+> 117: seq 116 C 1
+> 116: branch-root 1 115
+> 115: later 114 58
+> 114: branch 0
+> 113: later 112 111
+> 112: seq 62 C 1
+> 111: seq 110 S
+> 110: branch 62
+> 109: later 104 108
+> 108: later 104 107
+> 107: seq 106 C 1
+> 106: seq 105 R
+> 105: seq 104 S
+> 104: seq 103 C 1
+> 103: branch-root 0 62
+> 102: later 64 101
+> 101: later 64 100
+> 100: later 99 98
+> 99: seq 66 C 1
+> 98: branch 89
+> 97: seq 96 C 1
+> 96: branch-root 0 89
+> 95: branch 90
+> 94: seq 93 C 1
+> 93: branch-root 0 90
+> 92: seq 91 C 1
+> 91: branch-root 1 90
+> 90: branch-root 1 89
+> 89: branch 66
+> 88: later 87 82
+> 87: branch 69
+> 86: seq 85 C 1
+> 85: branch-root 0 69
+> 84: seq 83 C 1
+> 83: branch-root 1 69
+> 82: later 70 81
+> 81: branch 72
+> 80: later 76 79
+> 79: seq 78 C 1
+> 78: seq 77 R
+> 77: seq 76 S
+> 76: seq 75 C 1
+> 75: branch-root 0 72
+> 74: seq 73 C 1
+> 73: branch-root 1 72
+> 72: seq 71 R
+> 71: seq 70 S
+> 70: seq 69 C 1
+> 69: branch-root 0 66
+> 68: seq 67 C 1
+> 67: branch-root 1 66
+> 66: seq 65 R
+> 65: seq 64 S
+> 64: seq 63 C 1
+> 63: branch-root 1 62
+> 62: seq 61 C 1
+> 61: seq 60 R
+> 60: branch-root 0 0
+> 59: branch-root 1 0
+> 58: seq 57 C 1
+> 57: branch 0
+> 56: later 55 54
+> 55: seq 5 C 1
+> 54: seq 53 S
+> 53: branch 5
+> 52: later 47 51
+> 51: later 47 50
+> 50: seq 49 C 1
+> 49: seq 48 R
+> 48: seq 47 S
+> 47: seq 46 C 1
+> 46: branch-root 0 5
+> 45: later 7 44
+> 44: later 7 43
+> 43: later 42 41
+> 42: seq 9 C 1
+> 41: branch 32
+> 40: seq 39 C 1
+> 39: branch-root 0 32
+> 38: branch 33
+> 37: seq 36 C 1
+> 36: branch-root 0 33
+> 35: seq 34 C 1
+> 34: branch-root 1 33
+> 33: branch-root 1 32
+> 32: branch 9
+> 31: later 30 25
+> 30: branch 12
+> 29: seq 28 C 1
+> 28: branch-root 0 12
+> 27: seq 26 C 1
+> 26: branch-root 1 12
+> 25: later 13 24
+> 24: branch 15
+> 23: later 19 22
+> 22: seq 21 C 1
+> 21: seq 20 R
+> 20: seq 19 S
+> 19: seq 18 C 1
+> 18: branch-root 0 15
+> 17: seq 16 C 1
+> 16: branch-root 1 15
+> 15: seq 14 R
+> 14: seq 13 S
+> 13: seq 12 C 1
+> 12: branch-root 0 9
+> 11: seq 10 C 1
+> 10: branch-root 1 9
+> 9: seq 8 R
+> 8: seq 7 S
+> 7: seq 6 C 1
+> 6: branch-root 1 5
+> 5: seq 4 C 1
+> 4: seq 3 R
+> 3: branch-root 0 0
+> 2: seq 1 C 1
+> 1: branch-root 1 0
+> 0: root
+// BEGIN GRAPH IN DOT FORMAT
+// can render to PDF with 'dot -Tpdf -O <filename>'
+digraph {
+  event230 [peripheries=2];
+  event229 -> event230 [label = "L"];
+  event173 -> event230 [label = "L"];
+  event228 -> event229 [label = "B"];
+  event174 -> event229 [label = "B"];
+  event227 -> event228 [label = "L"];
+  event226 -> event228 [label = "L"];
+  event177 -> event227 [label = "#1"];
+  event225 -> event226 [label = "S"];
+  event224 -> event225 [label = "B"];
+  event217 -> event225 [label = "B"];
+  event219 -> event224 [label = "L"];
+  event223 -> event224 [label = "L"];
+  event219 -> event223 [label = "L"];
+  event222 -> event223 [label = "L"];
+  event221 -> event222 [label = "#1"];
+  event220 -> event221 [label = "R"];
+  event219 -> event220 [label = "S"];
+  event218 -> event219 [label = "#1"];
+  event177 -> event218 [label = "0"];
+  event179 -> event217 [label = "L"];
+  event216 -> event217 [label = "L"];
+  event179 -> event216 [label = "L"];
+  event215 -> event216 [label = "L"];
+  event214 -> event215 [label = "L"];
+  event213 -> event215 [label = "L"];
+  event181 -> event214 [label = "#1"];
+  event212 -> event213 [label = "B"];
+  event210 -> event213 [label = "B"];
+  event211 -> event212 [label = "#1"];
+  event204 -> event211 [label = "0"];
+  event209 -> event210 [label = "B"];
+  event207 -> event210 [label = "B"];
+  event208 -> event209 [label = "#1"];
+  event205 -> event208 [label = "0"];
+  event206 -> event207 [label = "#1"];
+  event205 -> event206 [label = "1"];
+  event204 -> event205 [label = "1"];
+  event203 -> event204 [label = "B"];
+  event183 -> event204 [label = "B"];
+  event202 -> event203 [label = "L"];
+  event197 -> event203 [label = "L"];
+  event201 -> event202 [label = "B"];
+  event199 -> event202 [label = "B"];
+  event200 -> event201 [label = "#1"];
+  event184 -> event200 [label = "0"];
+  event198 -> event199 [label = "#1"];
+  event184 -> event198 [label = "1"];
+  event185 -> event197 [label = "L"];
+  event196 -> event197 [label = "L"];
+  event195 -> event196 [label = "B"];
+  event189 -> event196 [label = "B"];
+  event191 -> event195 [label = "L"];
+  event194 -> event195 [label = "L"];
+  event193 -> event194 [label = "#1"];
+  event192 -> event193 [label = "R"];
+  event191 -> event192 [label = "S"];
+  event190 -> event191 [label = "#1"];
+  event187 -> event190 [label = "0"];
+  event188 -> event189 [label = "#1"];
+  event187 -> event188 [label = "1"];
+  event186 -> event187 [label = "R"];
+  event185 -> event186 [label = "S"];
+  event184 -> event185 [label = "#1"];
+  event181 -> event184 [label = "0"];
+  event182 -> event183 [label = "#1"];
+  event181 -> event182 [label = "1"];
+  event180 -> event181 [label = "R"];
+  event179 -> event180 [label = "S"];
+  event178 -> event179 [label = "#1"];
+  event177 -> event178 [label = "1"];
+  event176 -> event177 [label = "#1"];
+  event175 -> event176 [label = "R"];
+  event115 -> event175 [label = "0"];
+  event115 -> event174 [label = "1"];
+  event172 -> event173 [label = "#1"];
+  event171 -> event172 [label = "B"];
+  event117 -> event172 [label = "B"];
+  event170 -> event171 [label = "L"];
+  event169 -> event171 [label = "L"];
+  event120 -> event170 [label = "#1"];
+  event168 -> event169 [label = "S"];
+  event167 -> event168 [label = "B"];
+  event160 -> event168 [label = "B"];
+  event162 -> event167 [label = "L"];
+  event166 -> event167 [label = "L"];
+  event162 -> event166 [label = "L"];
+  event165 -> event166 [label = "L"];
+  event164 -> event165 [label = "#1"];
+  event163 -> event164 [label = "R"];
+  event162 -> event163 [label = "S"];
+  event161 -> event162 [label = "#1"];
+  event120 -> event161 [label = "0"];
+  event122 -> event160 [label = "L"];
+  event159 -> event160 [label = "L"];
+  event122 -> event159 [label = "L"];
+  event158 -> event159 [label = "L"];
+  event157 -> event158 [label = "L"];
+  event156 -> event158 [label = "L"];
+  event124 -> event157 [label = "#1"];
+  event155 -> event156 [label = "B"];
+  event153 -> event156 [label = "B"];
+  event154 -> event155 [label = "#1"];
+  event147 -> event154 [label = "0"];
+  event152 -> event153 [label = "B"];
+  event150 -> event153 [label = "B"];
+  event151 -> event152 [label = "#1"];
+  event148 -> event151 [label = "0"];
+  event149 -> event150 [label = "#1"];
+  event148 -> event149 [label = "1"];
+  event147 -> event148 [label = "1"];
+  event146 -> event147 [label = "B"];
+  event126 -> event147 [label = "B"];
+  event145 -> event146 [label = "L"];
+  event140 -> event146 [label = "L"];
+  event144 -> event145 [label = "B"];
+  event142 -> event145 [label = "B"];
+  event143 -> event144 [label = "#1"];
+  event127 -> event143 [label = "0"];
+  event141 -> event142 [label = "#1"];
+  event127 -> event141 [label = "1"];
+  event128 -> event140 [label = "L"];
+  event139 -> event140 [label = "L"];
+  event138 -> event139 [label = "B"];
+  event132 -> event139 [label = "B"];
+  event134 -> event138 [label = "L"];
+  event137 -> event138 [label = "L"];
+  event136 -> event137 [label = "#1"];
+  event135 -> event136 [label = "R"];
+  event134 -> event135 [label = "S"];
+  event133 -> event134 [label = "#1"];
+  event130 -> event133 [label = "0"];
+  event131 -> event132 [label = "#1"];
+  event130 -> event131 [label = "1"];
+  event129 -> event130 [label = "R"];
+  event128 -> event129 [label = "S"];
+  event127 -> event128 [label = "#1"];
+  event124 -> event127 [label = "0"];
+  event125 -> event126 [label = "#1"];
+  event124 -> event125 [label = "1"];
+  event123 -> event124 [label = "R"];
+  event122 -> event123 [label = "S"];
+  event121 -> event122 [label = "#1"];
+  event120 -> event121 [label = "1"];
+  event119 -> event120 [label = "#1"];
+  event118 -> event119 [label = "R"];
+  event115 -> event118 [label = "0"];
+  event116 -> event117 [label = "#1"];
+  event115 -> event116 [label = "1"];
+  event114 -> event115 [label = "L"];
+  event58 -> event115 [label = "L"];
+  event113 -> event114 [label = "B"];
+  event59 -> event114 [label = "B"];
+  event112 -> event113 [label = "L"];
+  event111 -> event113 [label = "L"];
+  event62 -> event112 [label = "#1"];
+  event110 -> event111 [label = "S"];
+  event109 -> event110 [label = "B"];
+  event102 -> event110 [label = "B"];
+  event104 -> event109 [label = "L"];
+  event108 -> event109 [label = "L"];
+  event104 -> event108 [label = "L"];
+  event107 -> event108 [label = "L"];
+  event106 -> event107 [label = "#1"];
+  event105 -> event106 [label = "R"];
+  event104 -> event105 [label = "S"];
+  event103 -> event104 [label = "#1"];
+  event62 -> event103 [label = "0"];
+  event64 -> event102 [label = "L"];
+  event101 -> event102 [label = "L"];
+  event64 -> event101 [label = "L"];
+  event100 -> event101 [label = "L"];
+  event99 -> event100 [label = "L"];
+  event98 -> event100 [label = "L"];
+  event66 -> event99 [label = "#1"];
+  event97 -> event98 [label = "B"];
+  event95 -> event98 [label = "B"];
+  event96 -> event97 [label = "#1"];
+  event89 -> event96 [label = "0"];
+  event94 -> event95 [label = "B"];
+  event92 -> event95 [label = "B"];
+  event93 -> event94 [label = "#1"];
+  event90 -> event93 [label = "0"];
+  event91 -> event92 [label = "#1"];
+  event90 -> event91 [label = "1"];
+  event89 -> event90 [label = "1"];
+  event88 -> event89 [label = "B"];
+  event68 -> event89 [label = "B"];
+  event87 -> event88 [label = "L"];
+  event82 -> event88 [label = "L"];
+  event86 -> event87 [label = "B"];
+  event84 -> event87 [label = "B"];
+  event85 -> event86 [label = "#1"];
+  event69 -> event85 [label = "0"];
+  event83 -> event84 [label = "#1"];
+  event69 -> event83 [label = "1"];
+  event70 -> event82 [label = "L"];
+  event81 -> event82 [label = "L"];
+  event80 -> event81 [label = "B"];
+  event74 -> event81 [label = "B"];
+  event76 -> event80 [label = "L"];
+  event79 -> event80 [label = "L"];
+  event78 -> event79 [label = "#1"];
+  event77 -> event78 [label = "R"];
+  event76 -> event77 [label = "S"];
+  event75 -> event76 [label = "#1"];
+  event72 -> event75 [label = "0"];
+  event73 -> event74 [label = "#1"];
+  event72 -> event73 [label = "1"];
+  event71 -> event72 [label = "R"];
+  event70 -> event71 [label = "S"];
+  event69 -> event70 [label = "#1"];
+  event66 -> event69 [label = "0"];
+  event67 -> event68 [label = "#1"];
+  event66 -> event67 [label = "1"];
+  event65 -> event66 [label = "R"];
+  event64 -> event65 [label = "S"];
+  event63 -> event64 [label = "#1"];
+  event62 -> event63 [label = "1"];
+  event61 -> event62 [label = "#1"];
+  event60 -> event61 [label = "R"];
+  event0 -> event60 [label = "0"];
+  event0 -> event59 [label = "1"];
+  event57 -> event58 [label = "#1"];
+  event56 -> event57 [label = "B"];
+  event2 -> event57 [label = "B"];
+  event55 -> event56 [label = "L"];
+  event54 -> event56 [label = "L"];
+  event5 -> event55 [label = "#1"];
+  event53 -> event54 [label = "S"];
+  event52 -> event53 [label = "B"];
+  event45 -> event53 [label = "B"];
+  event47 -> event52 [label = "L"];
+  event51 -> event52 [label = "L"];
+  event47 -> event51 [label = "L"];
+  event50 -> event51 [label = "L"];
+  event49 -> event50 [label = "#1"];
+  event48 -> event49 [label = "R"];
+  event47 -> event48 [label = "S"];
+  event46 -> event47 [label = "#1"];
+  event5 -> event46 [label = "0"];
+  event7 -> event45 [label = "L"];
+  event44 -> event45 [label = "L"];
+  event7 -> event44 [label = "L"];
+  event43 -> event44 [label = "L"];
+  event42 -> event43 [label = "L"];
+  event41 -> event43 [label = "L"];
+  event9 -> event42 [label = "#1"];
+  event40 -> event41 [label = "B"];
+  event38 -> event41 [label = "B"];
+  event39 -> event40 [label = "#1"];
+  event32 -> event39 [label = "0"];
+  event37 -> event38 [label = "B"];
+  event35 -> event38 [label = "B"];
+  event36 -> event37 [label = "#1"];
+  event33 -> event36 [label = "0"];
+  event34 -> event35 [label = "#1"];
+  event33 -> event34 [label = "1"];
+  event32 -> event33 [label = "1"];
+  event31 -> event32 [label = "B"];
+  event11 -> event32 [label = "B"];
+  event30 -> event31 [label = "L"];
+  event25 -> event31 [label = "L"];
+  event29 -> event30 [label = "B"];
+  event27 -> event30 [label = "B"];
+  event28 -> event29 [label = "#1"];
+  event12 -> event28 [label = "0"];
+  event26 -> event27 [label = "#1"];
+  event12 -> event26 [label = "1"];
+  event13 -> event25 [label = "L"];
+  event24 -> event25 [label = "L"];
+  event23 -> event24 [label = "B"];
+  event17 -> event24 [label = "B"];
+  event19 -> event23 [label = "L"];
+  event22 -> event23 [label = "L"];
+  event21 -> event22 [label = "#1"];
+  event20 -> event21 [label = "R"];
+  event19 -> event20 [label = "S"];
+  event18 -> event19 [label = "#1"];
+  event15 -> event18 [label = "0"];
+  event16 -> event17 [label = "#1"];
+  event15 -> event16 [label = "1"];
+  event14 -> event15 [label = "R"];
+  event13 -> event14 [label = "S"];
+  event12 -> event13 [label = "#1"];
+  event9 -> event12 [label = "0"];
+  event10 -> event11 [label = "#1"];
+  event9 -> event10 [label = "1"];
+  event8 -> event9 [label = "R"];
+  event7 -> event8 [label = "S"];
+  event6 -> event7 [label = "#1"];
+  event5 -> event6 [label = "1"];
+  event4 -> event5 [label = "#1"];
+  event3 -> event4 [label = "R"];
+  event0 -> event3 [label = "0"];
+  event1 -> event2 [label = "#1"];
+  event0 -> event1 [label = "1"];
+}
+// END GRAPH IN DOT FORMAT

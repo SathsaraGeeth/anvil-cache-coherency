@@ -1,7 +1,0 @@
-# running in report_sby/property5a_broken/src/
-read_slang --top directory_stability -D FORMAL -D FORMAL_MUEXC -D FORMAL_STABILITY -D DUMB_COMPILER -D SYMBIYOSYS_COMPATIBLE -D KILL_STALLED_OUTPUT_STABILITY -I . core_pkg.sv coherency_pkg.sv cache_pkg.sv interface_pkg.sv directory_pkg.sv directory.sv directory_stability.sv
-prep -top directory_stability
-hierarchy -smtcheck
-rename -witness
-write_jny -no-connections ../model/design.json
-write_rtlil ../model/design.il

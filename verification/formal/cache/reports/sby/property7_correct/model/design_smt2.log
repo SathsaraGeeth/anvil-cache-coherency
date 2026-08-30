@@ -1,0 +1,60 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.67+92 (git sha1 30fe16c7f-dirty, Release, Clang /usr/bin/clang++ 18.1.8)
+
+-- Executing script file `design_smt2.ys' --
+
+1. Executing RTLIL frontend.
+Input filename: design_prep.il
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `cache_latest_write'. Setting top module to cache_latest_write.
+
+2.1. Analyzing design hierarchy..
+Top module:  \cache_latest_write
+
+2.2. Analyzing design hierarchy..
+Top module:  \cache_latest_write
+Removed 0 unused modules.
+Module cache_latest_write directly or indirectly contains formal properties -> setting "keep" attribute.
+
+3. Executing FORMALFF pass.
+
+4. Executing DFFUNMAP pass (unmap clock enable and synchronous reset from FFs).
+
+5. Printing statistics.
+
+=== cache_latest_write ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       17 wires
+      332 wire bits
+        8 public wires
+      197 public wire bits
+        8 ports
+      197 port bits
+       14 cells
+        2   $anyinit
+        1   $assert
+        2   $assume
+        1   $ff
+        1   $logic_and
+        1   $logic_not
+        5   $mux
+        1   $not
+
+6. Executing SMT2 backend.
+
+6.1. Executing BMUXMAP pass.
+
+6.2. Executing DEMUXMAP pass.
+Creating SMT-LIBv2 representation of module cache_latest_write.
+
+End of script. Logfile hash: e29749e919, time: 0.00s, user: 0.00s, system: 0.00s, MEM: 17.00 MB peak
+Yosys 0.67+92 (git sha1 30fe16c7f-dirty, Release, Clang /usr/bin/clang++ 18.1.8)
+Time spent: 57% 2x write_smt2 (0 sec), 17% 2x read_rtlil (0 sec), ...

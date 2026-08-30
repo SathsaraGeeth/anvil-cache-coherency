@@ -1,0 +1,13 @@
+[options]
+mode bmc
+depth 8
+[engines]
+smtbmc boolector
+[script]
+read_slang --top cache_transient_state -D SYMBIYOSYS_COMPATIBLE -D KILL_TRANSIENT_STATE_STABILITY -I . core_pkg.sv harness.sv
+prep -top cache_transient_state
+[files]
+../../../rtl/common/core_pkg.sv
+property6_transient_state/sv/harness.sv
+property6_transient_state/sv/environment.sv
+property6_transient_state/property.sv

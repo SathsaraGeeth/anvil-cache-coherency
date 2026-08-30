@@ -1,4 +1,4 @@
 +define+FORMAL
 +define+FORMAL_FAIR
-+incdir+properties
-env/directory_fair_coi.sv
+property8_fairness/sv/coi.sv
++incdir+property8_fairness

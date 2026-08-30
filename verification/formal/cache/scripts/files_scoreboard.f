@@ -1,12 +1,12 @@
 +define+FORMAL
 +define+FORMAL_SCOREBOARD
 +define+DUMB_COMPILER
-+incdir+env
-+incdir+properties
++incdir+property2_scoreboard
 ../../../rtl/common/core_pkg.sv
 ../../../rtl/coherency/coherency_pkg.sv
 ../../../rtl/cache/cache_pkg.sv
 ../../../rtl/common/interface_pkg.sv
 ../../../rtl/coherency/directory_pkg.sv
 ../../../rtl/coherency/directory.sv
-env/directory_scoreboard.sv
+property2_scoreboard/sv/harness.sv
++incdir+property2_scoreboard

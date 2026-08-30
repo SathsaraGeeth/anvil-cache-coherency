@@ -1,0 +1,73 @@
+{"success":false,"errors":[{"type":"error","path":"property5a_stability/anvil/source/variants/compiler_rejected/property5_stability_compiler_fault.anvil","description":[{"kind":"text","text":"Borrow checking failed:"},{"kind":"text","text":"Attempted assignment to a borrowed register!"},{"kind":"codespan","text":"     17|             set response.rdata := request.wdata ^ 64'b1\n       |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n","trace":{"path":"property5a_stability/anvil/source/variants/compiler_rejected/property5_stability_compiler_fault.anvil","start":{"line":17,"col":12},"end":{"line":17,"col":55}}},{"kind":"text","text":"Borrowed at:"},{"kind":"codespan","text":"     16|             send port.rsp(*response);\n       |                           ^^^^^^^^^\n","trace":{"path":"property5a_stability/anvil/source/variants/compiler_rejected/property5_stability_compiler_fault.anvil","start":{"line":16,"col":26},"end":{"line":16,"col":35}}}]}],"output":null}
+==== Lifetime Check Details ====
+> 22: seq 21 C 1
+> 21: branch 11
+> 20: later 16 19
+> 19: later 18 17
+> 18: seq 16 S
+> 17: seq 16 C 1
+> 16: seq 15 C 1
+> 15: seq 14 R
+> 14: branch-root 0 11
+> 13: seq 12 C 1
+> 12: branch-root 1 11
+> 11: seq 10 C 1
+> 10: branch 0
+> 9: later 5 8
+> 8: later 7 6
+> 7: seq 5 S
+> 6: seq 5 C 1
+> 5: seq 4 C 1
+> 4: seq 3 R
+> 3: branch-root 0 0
+> 2: seq 1 C 1
+> 1: branch-root 1 0
+> 0: root
+// BEGIN GRAPH IN DOT FORMAT
+// can render to PDF with 'dot -Tpdf -O <filename>'
+digraph {
+  event22 [peripheries=2];
+  event21 -> event22 [label = "#1"];
+  event20 -> event21 [label = "B"];
+  event13 -> event21 [label = "B"];
+  event16 -> event20 [label = "L"];
+  event19 -> event20 [label = "L"];
+  event18 -> event19 [label = "L"];
+  event17 -> event19 [label = "L"];
+  event16 -> event18 [label = "S"];
+  event16 -> event17 [label = "#1"];
+  event15 -> event16 [label = "#1"];
+  event14 -> event15 [label = "R"];
+  event11 -> event14 [label = "0"];
+  event12 -> event13 [label = "#1"];
+  event11 -> event12 [label = "1"];
+  event10 -> event11 [label = "#1"];
+  event9 -> event10 [label = "B"];
+  event2 -> event10 [label = "B"];
+  event5 -> event9 [label = "L"];
+  event8 -> event9 [label = "L"];
+  event7 -> event8 [label = "L"];
+  event6 -> event8 [label = "L"];
+  event5 -> event7 [label = "S"];
+  event5 -> event6 [label = "#1"];
+  event4 -> event5 [label = "#1"];
+  event3 -> event4 [label = "R"];
+  event0 -> event3 [label = "0"];
+  event1 -> event2 [label = "#1"];
+  event0 -> event1 [label = "1"];
+}
+// END GRAPH IN DOT FORMAT
+RegAssign at 16 to response[0, 64]
+RegAssign at 15 to response[64, 8]
+RegAssign at 15 to response[0, 64]
+RegAssign at 12 to noop[0, 1]
+RegAssign at 5 to response[0, 64]
+RegAssign at 4 to response[64, 8]
+RegAssign at 4 to response[0, 64]
+RegAssign at 1 to noop[0, 1]
+Uses of port.req:
+  14 -> 15
+  3 -> 4
+Uses of port.rsp:
+  16 -> 18
+  5 -> 7

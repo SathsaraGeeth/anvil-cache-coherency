@@ -1,0 +1,28 @@
+=== property1_formal: HWC IC3/PDR ===
+Top level design units:
+    directory_muexc
+
+[formal] task: safety
+[formal] route: pdr (validated manual override)
+[formal] engine: IC3/PDR
+[formal] property: muexc_cache_req_accepted
+[formal] solver: Pono over generated BTOR2
+[formal] transition system: /tmp/eirc-formal-eMQkSs.btor2
+Solving property: term299
+Starting static cone-of-influence (COI) analysis:
+  - input variables: 0
+  - state variables: 7
+  - constraints: 3
+COI analysis
+COI analysis: constraints
+COI analysis: next-state functions, iteration 1
+COI analysis completed: 0 remaining input variables, 0 original
+COI analysis completed: 7 remaining state variables, 7 original
+COI analysis note: state variables occurring in init will not be removed from system
+Checking if initial states satisfy property
+Checking if property can be violated in one-step
+Blocking phase at frame 2
+Propagation phase at frame 2
+unsat
+b0
+[formal] result: PROVED (depth 8)

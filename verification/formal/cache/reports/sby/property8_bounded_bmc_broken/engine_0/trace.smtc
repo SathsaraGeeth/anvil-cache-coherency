@@ -1,0 +1,44 @@
+initial
+assume (= [$auto$async2sync.cc:107:execute$34] false)
+assume (= [$auto$async2sync.cc:116:execute$32] true)
+assume (= [r_wait_0] #b0000)
+
+state 0
+assume (= [i_clk] false)
+assume (= [i_rst_n] true)
+
+state 1
+assume (= [i_clk] false)
+assume (= [i_rst_n] true)
+
+state 2
+assume (= [i_clk] false)
+assume (= [i_rst_n] true)
+
+state 3
+assume (= [i_clk] false)
+assume (= [i_rst_n] true)
+
+state 4
+assume (= [i_clk] false)
+assume (= [i_rst_n] true)
+
+state 5
+assume (= [i_clk] false)
+assume (= [i_rst_n] true)
+
+state 6
+assume (= [i_clk] false)
+assume (= [i_rst_n] true)
+
+state 7
+assume (= [i_clk] false)
+assume (= [i_rst_n] true)
+
+state 8
+assume (= [i_clk] false)
+assume (= [i_rst_n] true)
+
+state 9
+assume (= [i_clk] false)
+assume (= [i_rst_n] false)

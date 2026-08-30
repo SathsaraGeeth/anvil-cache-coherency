@@ -7,11 +7,11 @@ depth 8
 [engines]
 smtbmc boolector
 [script]
-correct: read_slang --top cache_latest_write -D SYMBIYOSYS_COMPATIBLE -I . core_pkg.sv cache_latest_write.sv
-broken: read_slang --top cache_latest_write -D SYMBIYOSYS_COMPATIBLE -D KILL_LATEST_COHERENT_WRITE -I . core_pkg.sv cache_latest_write.sv
+correct: read_slang --top cache_latest_write -D SYMBIYOSYS_COMPATIBLE -I . core_pkg.sv harness.sv
+broken: read_slang --top cache_latest_write -D SYMBIYOSYS_COMPATIBLE -D KILL_LATEST_COHERENT_WRITE -I . core_pkg.sv harness.sv
 prep -top cache_latest_write
 [files]
 ../../../rtl/common/core_pkg.sv
-env/cache_latest_write.sv
-env/cache_env_latest_write.sv
-properties/cache_latest_write_properties.sv
+property7_latest_write/sv/harness.sv
+property7_latest_write/sv/environment.sv
+property7_latest_write/property.sv

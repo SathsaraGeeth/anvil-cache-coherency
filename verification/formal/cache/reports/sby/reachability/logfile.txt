@@ -1,0 +1,57 @@
+SBY  5:47:13 [reports/sby/reachability] Removing directory '/mnt/fileserver/prj/memory_system/verification/formal/cache/reports/sby/reachability'.
+SBY  5:47:13 [reports/sby/reachability] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/../../../rtl/common/core_pkg.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/reports/sby/reachability/src/core_pkg.sv'.
+SBY  5:47:13 [reports/sby/reachability] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/../../../rtl/coherency/coherency_pkg.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/reports/sby/reachability/src/coherency_pkg.sv'.
+SBY  5:47:13 [reports/sby/reachability] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/../../../rtl/cache/cache_pkg.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/reports/sby/reachability/src/cache_pkg.sv'.
+SBY  5:47:13 [reports/sby/reachability] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/../../../rtl/common/interface_pkg.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/reports/sby/reachability/src/interface_pkg.sv'.
+SBY  5:47:13 [reports/sby/reachability] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/reachability/sv/harness.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/reports/sby/reachability/src/harness.sv'.
+SBY  5:47:13 [reports/sby/reachability] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/reachability/sv/environment.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/reports/sby/reachability/src/environment.sv'.
+SBY  5:47:13 [reports/sby/reachability] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/reachability/property.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/reports/sby/reachability/src/property.sv'.
+SBY  5:47:13 [reports/sby/reachability] engine_0: smtbmc boolector
+SBY  5:47:13 [reports/sby/reachability] base: starting process "cd reports/sby/reachability/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  5:47:13 [reports/sby/reachability] base: finished (returncode=0)
+SBY  5:47:13 [reports/sby/reachability] prep: starting process "cd reports/sby/reachability/model; yosys -ql design_prep.log design_prep.ys"
+SBY  5:47:13 [reports/sby/reachability] prep: finished (returncode=0)
+SBY  5:47:13 [reports/sby/reachability] smt2: starting process "cd reports/sby/reachability/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY  5:47:13 [reports/sby/reachability] smt2: finished (returncode=0)
+SBY  5:47:13 [reports/sby/reachability] engine_0: starting process "cd reports/sby/reachability; yosys-smtbmc -s boolector --presat --unroll -c --noprogress -t 12  --append 0 --dump-vcd engine_0/trace%.vcd --dump-yw engine_0/trace%.yw --dump-vlogtb engine_0/trace%_tb.v --dump-smtc engine_0/trace%.smtc model/design_smt2.smt2"
+SBY  5:47:13 [reports/sby/reachability] engine_0: ##   0:00:00  Solver: boolector
+SBY  5:47:13 [reports/sby/reachability] engine_0: ##   0:00:00  Checking cover reachability in step 0..
+SBY  5:47:13 [reports/sby/reachability] engine_0: ##   0:00:00  Checking cover reachability in step 1..
+SBY  5:47:13 [reports/sby/reachability] engine_0: ##   0:00:00  Reached cover statement in step 1 at directory_reachability: snoop_ack_grant_cover
+SBY  5:47:13 [reports/sby/reachability] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace0.vcd
+SBY  5:47:13 [reports/sby/reachability] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace0_tb.v
+SBY  5:47:13 [reports/sby/reachability] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace0.smtc
+SBY  5:47:13 [reports/sby/reachability] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace0.yw
+SBY  5:47:13 [reports/sby/reachability] engine_0: ##   0:00:00  Checking cover reachability in step 1..
+SBY  5:47:13 [reports/sby/reachability] engine_0: ##   0:00:00  Reached cover statement in step 1 at directory_reachability: direct_grant_cover
+SBY  5:47:13 [reports/sby/reachability] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace1.vcd
+SBY  5:47:13 [reports/sby/reachability] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace1_tb.v
+SBY  5:47:13 [reports/sby/reachability] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace1.smtc
+SBY  5:47:13 [reports/sby/reachability] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace1.yw
+SBY  5:47:13 [reports/sby/reachability] engine_0: ##   0:00:00  Checking cover reachability in step 1..
+SBY  5:47:13 [reports/sby/reachability] engine_0: ##   0:00:00  Reached cover statement in step 1 at directory_reachability: bus_lock_response_cover
+SBY  5:47:13 [reports/sby/reachability] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace2.vcd
+SBY  5:47:13 [reports/sby/reachability] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace2_tb.v
+SBY  5:47:13 [reports/sby/reachability] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace2.smtc
+SBY  5:47:13 [reports/sby/reachability] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace2.yw
+SBY  5:47:13 [reports/sby/reachability] engine_0: ##   0:00:00  Checking cover reachability in step 1..
+SBY  5:47:13 [reports/sby/reachability] engine_0: ##   0:00:00  Reached cover statement in step 1 at directory_reachability: both_clients_accepted_cover
+SBY  5:47:13 [reports/sby/reachability] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace3.vcd
+SBY  5:47:13 [reports/sby/reachability] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace3_tb.v
+SBY  5:47:13 [reports/sby/reachability] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace3.smtc
+SBY  5:47:13 [reports/sby/reachability] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace3.yw
+SBY  5:47:13 [reports/sby/reachability] engine_0: ##   0:00:00  Status: passed
+SBY  5:47:13 [reports/sby/reachability] engine_0: finished (returncode=0)
+SBY  5:47:13 [reports/sby/reachability] engine_0: Status returned by engine: pass
+SBY  5:47:13 [reports/sby/reachability] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  5:47:13 [reports/sby/reachability] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  5:47:13 [reports/sby/reachability] summary: engine_0 (smtbmc boolector) returned pass
+SBY  5:47:13 [reports/sby/reachability] summary: cover trace: reports/sby/reachability/engine_0/trace0.vcd
+SBY  5:47:13 [reports/sby/reachability] summary:   reached cover statement directory_reachability.snoop_ack_grant_cover at property.sv:5.9-5.66 step 1
+SBY  5:47:13 [reports/sby/reachability] summary: cover trace: reports/sby/reachability/engine_0/trace1.vcd
+SBY  5:47:13 [reports/sby/reachability] summary:   reached cover statement directory_reachability.direct_grant_cover at property.sv:4.9-4.60 step 1
+SBY  5:47:13 [reports/sby/reachability] summary: cover trace: reports/sby/reachability/engine_0/trace2.vcd
+SBY  5:47:13 [reports/sby/reachability] summary:   reached cover statement directory_reachability.bus_lock_response_cover at property.sv:7.9-7.70 step 1
+SBY  5:47:13 [reports/sby/reachability] summary: cover trace: reports/sby/reachability/engine_0/trace3.vcd
+SBY  5:47:13 [reports/sby/reachability] summary:   reached cover statement directory_reachability.both_clients_accepted_cover at property.sv:6.9-6.70 step 1
+SBY  5:47:13 [reports/sby/reachability] DONE (PASS, rc=0)

@@ -1,0 +1,24 @@
+
+[formal] requested property: cache_0_justice
+warning: include directory '/mnt/fileserver/prj/memory_system/verification/formal/cache/scripts/property8_fairness': No such file or directory [-Wcommand-line]
+error: '/mnt/fileserver/prj/memory_system/verification/formal/cache/scripts/property8_fairness/sv/coi.sv': No such file or directory
+hwc: /tmp/tmp.0ULmFalkar/cache_0_justice.tcl:7: Slang could not parse the inputs
+[formal] command status: 1
+
+[formal] requested property: cache_1_justice
+warning: include directory '/mnt/fileserver/prj/memory_system/verification/formal/cache/scripts/property8_fairness': No such file or directory [-Wcommand-line]
+error: '/mnt/fileserver/prj/memory_system/verification/formal/cache/scripts/property8_fairness/sv/coi.sv': No such file or directory
+hwc: /tmp/tmp.0ULmFalkar/cache_1_justice.tcl:7: Slang could not parse the inputs
+[formal] command status: 1
+
+[formal] requested property: cache_0_strong_fairness
+warning: include directory '/mnt/fileserver/prj/memory_system/verification/formal/cache/scripts/property8_fairness': No such file or directory [-Wcommand-line]
+error: '/mnt/fileserver/prj/memory_system/verification/formal/cache/scripts/property8_fairness/sv/coi.sv': No such file or directory
+hwc: /tmp/tmp.0ULmFalkar/cache_0_strong_fairness.tcl:7: Slang could not parse the inputs
+[formal] command status: 1
+
+[formal] requested property: cache_1_strong_fairness
+warning: include directory '/mnt/fileserver/prj/memory_system/verification/formal/cache/scripts/property8_fairness': No such file or directory [-Wcommand-line]
+error: '/mnt/fileserver/prj/memory_system/verification/formal/cache/scripts/property8_fairness/sv/coi.sv': No such file or directory
+hwc: /tmp/tmp.0ULmFalkar/cache_1_strong_fairness.tcl:7: Slang could not parse the inputs
+[formal] command status: 1

@@ -1,0 +1,13 @@
+[options]
+mode bmc
+depth 8
+[engines]
+smtbmc boolector
+[script]
+read_slang --top cache_latest_write -D SYMBIYOSYS_COMPATIBLE -I . core_pkg.sv harness.sv
+prep -top cache_latest_write
+[files]
+../../../rtl/common/core_pkg.sv
+property7_latest_write/sv/harness.sv
+property7_latest_write/sv/environment.sv
+property7_latest_write/property.sv

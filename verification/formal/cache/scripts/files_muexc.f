@@ -1,12 +1,12 @@
 +define+FORMAL
 +define+FORMAL_MUEXC
 +define+DUMB_COMPILER
-+incdir+env
-+incdir+properties
++incdir+property1_muexc
 ../../../rtl/common/core_pkg.sv
 ../../../rtl/coherency/coherency_pkg.sv
 ../../../rtl/cache/cache_pkg.sv
 ../../../rtl/common/interface_pkg.sv
 ../../../rtl/coherency/directory_pkg.sv
 ../../../rtl/coherency/directory.sv
-env/directory_muexc.sv
+property1_muexc/sv/harness.sv
++incdir+property1_muexc

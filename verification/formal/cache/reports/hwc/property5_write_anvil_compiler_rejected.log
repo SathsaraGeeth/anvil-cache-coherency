@@ -1,0 +1,59 @@
+{"success":false,"errors":[{"type":"error","path":"property5b_writable_state/anvil/source/variants/compiler_rejected/property5_write_compiler_fault.anvil","description":[{"kind":"text","text":"Borrow checking failed:"},{"kind":"text","text":"Non-linearizable message use!"},{"kind":"codespan","text":"     14|             let request = recv port.attempt;\n       |                           ^^^^^^^^^^^^^^^^^\n","trace":{"path":"property5b_writable_state/anvil/source/variants/compiler_rejected/property5_write_compiler_fault.anvil","start":{"line":14,"col":26},"end":{"line":14,"col":43}}},{"kind":"text","text":"Conflicting with:"},{"kind":"codespan","text":"     14|             let request = recv port.attempt;\n       |                           ^^^^^^^^^^^^^^^^^\n","trace":{"path":"property5b_writable_state/anvil/source/variants/compiler_rejected/property5_write_compiler_fault.anvil","start":{"line":14,"col":26},"end":{"line":14,"col":43}}}]}],"output":null}
+==== Lifetime Check Details ====
+> 18: seq 17 C 1
+> 17: branch 9
+> 16: seq 15 C 1
+> 15: branch-root 1 9
+> 14: later 12 13
+> 13: seq 10 S
+> 12: seq 10 C 1
+> 11: seq 10 R
+> 10: branch-root 0 9
+> 9: seq 8 C 1
+> 8: branch 0
+> 7: seq 6 C 1
+> 6: branch-root 1 0
+> 5: later 3 4
+> 4: seq 1 S
+> 3: seq 1 C 1
+> 2: seq 1 R
+> 1: branch-root 0 0
+> 0: root
+// BEGIN GRAPH IN DOT FORMAT
+// can render to PDF with 'dot -Tpdf -O <filename>'
+digraph {
+  event18 [peripheries=2];
+  event17 -> event18 [label = "#1"];
+  event14 -> event17 [label = "B"];
+  event16 -> event17 [label = "B"];
+  event15 -> event16 [label = "#1"];
+  event9 -> event15 [label = "1"];
+  event12 -> event14 [label = "L"];
+  event13 -> event14 [label = "L"];
+  event10 -> event13 [label = "S"];
+  event10 -> event12 [label = "#1"];
+  event10 -> event11 [label = "R"];
+  event9 -> event10 [label = "0"];
+  event8 -> event9 [label = "#1"];
+  event5 -> event8 [label = "B"];
+  event7 -> event8 [label = "B"];
+  event6 -> event7 [label = "#1"];
+  event0 -> event6 [label = "1"];
+  event3 -> event5 [label = "L"];
+  event4 -> event5 [label = "L"];
+  event1 -> event4 [label = "S"];
+  event1 -> event3 [label = "#1"];
+  event1 -> event2 [label = "R"];
+  event0 -> event1 [label = "0"];
+}
+// END GRAPH IN DOT FORMAT
+RegAssign at 15 to noop[0, 1]
+RegAssign at 10 to committed[0, 67]
+RegAssign at 6 to noop[0, 1]
+RegAssign at 1 to committed[0, 67]
+Uses of port.commit:
+  10 -> 13
+  1 -> 4
+Uses of port.attempt:
+  10 -> 11
+  1 -> 2

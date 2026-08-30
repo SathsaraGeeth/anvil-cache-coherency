@@ -1,0 +1,44 @@
+SBY  5:17:51 [report_sby/property8_bounded_abc_pdr] Removing directory '/mnt/fileserver/prj/memory_system/verification/formal/cache/report_sby/property8_bounded_abc_pdr'.
+SBY  5:17:51 [report_sby/property8_bounded_abc_pdr] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/../../../rtl/common/core_pkg.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/report_sby/property8_bounded_abc_pdr/src/core_pkg.sv'.
+SBY  5:17:51 [report_sby/property8_bounded_abc_pdr] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/property8_fairness/sv/coi.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/report_sby/property8_bounded_abc_pdr/src/coi.sv'.
+SBY  5:17:51 [report_sby/property8_bounded_abc_pdr] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/property8_fairness/property.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/report_sby/property8_bounded_abc_pdr/src/property.sv'.
+SBY  5:17:51 [report_sby/property8_bounded_abc_pdr] engine_0: abc pdr
+SBY  5:17:51 [report_sby/property8_bounded_abc_pdr] base: starting process "cd report_sby/property8_bounded_abc_pdr/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  5:17:51 [report_sby/property8_bounded_abc_pdr] base: finished (returncode=0)
+SBY  5:17:51 [report_sby/property8_bounded_abc_pdr] prep: starting process "cd report_sby/property8_bounded_abc_pdr/model; yosys -ql design_prep.log design_prep.ys"
+SBY  5:17:51 [report_sby/property8_bounded_abc_pdr] prep: finished (returncode=0)
+SBY  5:17:51 [report_sby/property8_bounded_abc_pdr] aig: starting process "cd report_sby/property8_bounded_abc_pdr/model; yosys -ql design_aiger.log design_aiger.ys"
+SBY  5:17:51 [report_sby/property8_bounded_abc_pdr] aig: finished (returncode=0)
+SBY  5:17:51 [report_sby/property8_bounded_abc_pdr] engine_0: starting process "cd report_sby/property8_bounded_abc_pdr; yosys-abc -c 'read_aiger model/design_aiger.aig; fold; strash; pdr -v -l; write_cex -a engine_0/trace.aiw'"
+SBY  5:17:51 [report_sby/property8_bounded_abc_pdr] engine_0: ======== ABC command line "read_aiger model/design_aiger.aig; fold; strash; pdr -v -l; write_cex -a engine_0/trace.aiw"
+SBY  5:17:51 [report_sby/property8_bounded_abc_pdr] engine_0: Warning: The last output is interpreted as a constraint.
+SBY  5:17:51 [report_sby/property8_bounded_abc_pdr] engine_0: VarMax = 300. FrameMax = 10000. QueMax = 0. TimeMax = 139. MonoCNF = no. SkipGen = no. SolveAll = no.
+SBY  5:17:51 [report_sby/property8_bounded_abc_pdr] engine_0: Frame Clauses                                                     Max Queue Flops Time
+SBY  5:17:51 [report_sby/property8_bounded_abc_pdr] engine_0: 1 : 0 2                                                                 1     2      0.00 sec  T/O =  0  PRV =  0
+SBY  5:17:51 [report_sby/property8_bounded_abc_pdr] engine_0: 2 : 0 6 6                                                               3     8      0.00 sec  T/O =  0  PRV =  0
+SBY  5:17:51 [report_sby/property8_bounded_abc_pdr] engine_0: 3 : 0 2 2 4                                                             0     8      0.01 sec  T/O =  0  PRV =  0
+SBY  5:17:51 [report_sby/property8_bounded_abc_pdr] engine_0: 4 : 0 2 2 2 2                                                           0     8      0.01 sec  T/O =  0  PRV =  0
+SBY  5:17:51 [report_sby/property8_bounded_abc_pdr] engine_0: 5 : 0 2 2 2 2 8                                                         3    10      0.01 sec  T/O =  0  PRV =  0
+SBY  5:17:51 [report_sby/property8_bounded_abc_pdr] engine_0: Proved output 0 in frame 5.
+SBY  5:17:51 [report_sby/property8_bounded_abc_pdr] engine_0: Proved output 1 in frame 5.
+SBY  5:17:51 [report_sby/property8_bounded_abc_pdr] engine_0: 6 : 0 0 0 0 0 0 2 ~8                                                     0    10      0.01 sec  T/O =  0  PRV =  2
+SBY  5:17:51 [report_sby/property8_bounded_abc_pdr] engine_0: Block =    6  Oblig =    30  Clause =    20  Call =   123 (sat=39.8%)  Cex =   0  Start =   0
+SBY  5:17:51 [report_sby/property8_bounded_abc_pdr] engine_0: SAT solving =     0.00 sec (  5.26 %)
+SBY  5:17:51 [report_sby/property8_bounded_abc_pdr] engine_0: unsat     =     0.00 sec (  0.13 %)
+SBY  5:17:51 [report_sby/property8_bounded_abc_pdr] engine_0: sat       =     0.00 sec (  5.13 %)
+SBY  5:17:51 [report_sby/property8_bounded_abc_pdr] engine_0: Generalize  =     0.00 sec (  2.08 %)
+SBY  5:17:51 [report_sby/property8_bounded_abc_pdr] engine_0: Push clause =     0.00 sec (  2.34 %)
+SBY  5:17:51 [report_sby/property8_bounded_abc_pdr] engine_0: Ternary sim =     0.00 sec (  0.10 %)
+SBY  5:17:51 [report_sby/property8_bounded_abc_pdr] engine_0: Containment =     0.00 sec (  0.02 %)
+SBY  5:17:51 [report_sby/property8_bounded_abc_pdr] engine_0: CNF compute =     0.00 sec (  0.38 %)
+SBY  5:17:51 [report_sby/property8_bounded_abc_pdr] engine_0: Refinement  =     0.00 sec (  0.00 %)
+SBY  5:17:51 [report_sby/property8_bounded_abc_pdr] engine_0: TOTAL       =     0.01 sec (100.00 %)
+SBY  5:17:51 [report_sby/property8_bounded_abc_pdr] engine_0: Property proved.  Time =     0.01 sec
+SBY  5:17:51 [report_sby/property8_bounded_abc_pdr] engine_0: Counter-example is not available.
+SBY  5:17:51 [report_sby/property8_bounded_abc_pdr] engine_0: finished (returncode=0)
+SBY  5:17:51 [report_sby/property8_bounded_abc_pdr] engine_0: Status returned by engine: PASS
+SBY  5:17:51 [report_sby/property8_bounded_abc_pdr] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  5:17:51 [report_sby/property8_bounded_abc_pdr] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  5:17:51 [report_sby/property8_bounded_abc_pdr] summary: engine_0 (abc pdr) returned PASS
+SBY  5:17:51 [report_sby/property8_bounded_abc_pdr] summary: engine_0 did not produce any traces
+SBY  5:17:51 [report_sby/property8_bounded_abc_pdr] DONE (PASS, rc=0)

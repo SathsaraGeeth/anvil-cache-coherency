@@ -6,7 +6,10 @@
 \usepackage{xcolor}
 \usepackage{tabularx}
 \usepackage{booktabs}
-\usepackage{hyperref}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{pdflscape}
+\usepackage[hidelinks]{hyperref}
 \usepackage{geometry}
 \geometry{margin=1in}
 \setlength{\emergencystretch}{3em}
@@ -35,7 +38,11 @@
 
 \newcommand{\code}[1]{%
   \ifmmode\mathtt{#1}\else{\small\texttt{#1}}\fi}
-\newcommand{\propertyheading}[1]{\medskip\noindent\textbf{#1}\par\smallskip}
+% Keep property titles visually compact while also making every property a
+% clickable table-of-contents destination.
+\newcommand{\propertyheading}[1]{%
+  \medskip\phantomsection\addcontentsline{toc}{subsubsection}{#1}%
+  \noindent\textbf{#1}\par\smallskip}
 
 % The article class makes \paragraph a run-in heading.  Formal listings that
 % follow it would then begin beside the heading, splitting their frame.  Make
@@ -53,6 +60,68 @@
 
 \begin{document}
 \maketitle
+
+\begin{center}
+\fbox{\parbox{0.88\textwidth}{\centering\Large\bfseries
+Disclaimer\par\smallskip
+\normalsize\normalfont
+This document was generated from a draft, Anvil compiler logs, formal-proof-run logs, simulator logs, and the property definitions themselves using an LLM.}}
+\end{center}
+
+\begin{landscape}
+\section*{Property Summary}
+\renewcommand{\arraystretch}{1.00}
+\setlength{\tabcolsep}{0.5pt}
+\fontsize{6.4pt}{7.2pt}\selectfont
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.09\linewidth}>{\raggedright\arraybackslash}p{0.085\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.145\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}@{}}
+\toprule
+Property & Category & LTL & Protects against & COI and assumptions & Proof engines & Injected fault & Compiler rejected \\
+\midrule
+\endfirsthead
+\toprule
+Property & Category & LTL & Protects against & COI and assumptions & Proof engines & Injected fault & Compiler rejected \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+P1: request mutual exclusion & Safety & $G\neg(accept_0 \land accept_1)$ & Two clients entering the shared directory stage together; lost or misrouted responses & Directory request arbitration COI. Reset and legal handshake model only. & BMC and IC3/PDR; SBY BMC and $k$-induction. & Arbitration gate removed; concurrent receive & Concurrent receive \\
+\midrule
+
+P2: outstanding-line reservation & Safety & $G\neg(reserve_0 \land reserve_1)$ & Duplicate reservations for one line and conflicting miss tracking & Scoreboard reservation COI. Reset and legal handshake model only. & BMC and IC3/PDR; SBY BMC and $k$-induction. & Duplicate line reservation & None \\
+\midrule
+
+P3: exclusive owner & Safety & $G\neg V_{exclusive}$ & An exclusive owner coexisting with sharers & Directory owner and sharer COI. Assumes a valid owner is not already accompanied by sharers. & BMC and IC3/PDR; SBY BMC and $k$-induction. & Sharer clear omitted; sharers restored; conflicting updates & Conflicting updates \\
+\midrule
+
+P4: matching snoop acknowledgement & Safety & $G(snoopComplete \rightarrow ackMatch) \land G(conflictGrant \rightarrow Y\,ackMatch)$ & Completion on a wrong acknowledgement; grant before the required snoop acknowledgement & Snoop request, acknowledgement, and grant-order COI. Reset and legal channel model. & BMC and IC3/PDR; SBY BMC and $k$-induction. & Nonmatching ACK; early grant & None \\
+\midrule
+
+P5a: stalled-output stability & Safety & $G(stall \rightarrow X\,stable)$ & Response or snoop payload changing while its receiver stalls & Response and snoop channel COI. Reset and legal channel model. & BMC and IC3/PDR; SBY BMC and $k$-induction. & Stalled payload mutation; valid withdrawal; post-send mutation & Post-send mutation \\
+\midrule
+
+P5b: writable state & Safety & $G(writeCommit \rightarrow writableState)$ & A write committing from Invalid or Shared state & Write-commit and coherence-state COI. Assumes the state encoding is one of I, E, S, or M. & BMC and IC3/PDR; SBY BMC and $k$-induction. & Unguarded write; Shared-state write; zero-cycle write & Zero-cycle write \\
+\midrule
+
+P6: transient-state stability & Safety & $G(stallTransaction \rightarrow X\,sameTransaction)$ & Address, requester, or transaction ID changing before an in-flight operation completes & Retained pipeline-transaction COI. Reset and legal handshake model. & BMC and IC3/PDR; SBY BMC and $k$-induction. & Retained transaction-ID change & None \\
+\midrule
+
+P7: latest coherent write & Safety & $G(readComplete \land latestWriteValid \rightarrow readData=latestWrite)$ & A completed read returning stale data & Write history and completed-read COI. Assumes a read completion and write commit do not coincide. & BMC and IC3/PDR; SBY BMC and $k$-induction. & Corrupted forwarded data; stale previous write; concurrent forwarding & Concurrent forwarding \\
+\midrule
+
+P8: request arbitration & Fairness plus bounded safety & $GF(request_i) \rightarrow GF(accept_i)$; bounded form $G(wait_i < B)$ & Persistent requester starvation and bounded-service failures & Arbiter and per-client wait-counter COI. Assumes recurring requests and eventual downstream response and snoop acceptance. & Temporal IC3/PDR; SBY BMC, $k$-induction, and ABC PDR for the bounded monitor. & Fixed priority; forced winner; starvation & None \\
+\midrule
+
+P9: uncacheable request fairness & Fairness & $FG(Ureq) \rightarrow GF(Uacc)$ & Permanent starvation of a persistent uncacheable request & Bus-lock and uncacheable request COI. Assumes downstream cache, lock, and memory interfaces make progress. & Temporal IC3/PDR. & Bus-lock guard removed & None \\
+\midrule
+
+P10: GETS/GETM response progress & Liveness & $G(acceptedGet \rightarrow F\,matchingResponse)$ & An accepted coherent request never receiving its matching response & Accepted-request identity and response-channel COI. Assumes the response sink is eventually ready. & Temporal IC3/PDR. & Response-valid suppression; missing response & None \\
+\end{longtable}
+\normalsize
+\end{landscape}
+
+\setcounter{tocdepth}{3}
+\tableofcontents
+\clearpage
 
 \section{Model Checking}
 \subsection{Concurrency and Shared Resources: Safety and Fairness}
@@ -72,18 +141,32 @@ TS \models P_{\mathrm{safe}}
 i.e., if an infinite execution violates the property, a finite prefix already
 witnesses that violation. Bounded model checking can therefore find a
 counterexample directly. A \code{PASSED\_BOUND} result establishes the stated
-depth only; it is not an unbounded safety proof.
+depth only; it is not an unbounded safety proof. For the correct variants, the
+eight SystemVerilog safety COI models are also checked in SymbiYosys
+\code{mode prove}: both their finite base cases and their inductive steps pass,
+giving an unbounded $k$-induction proof for each abstraction.
+The same eight models pass HWC's \code{pdr} route, which reports
+\code{engine: IC3/PDR} and constructs an inductive invariant using Pono.
+
+In practice, BMC is the first safety-verification step: it finds short,
+concrete bug traces quickly and is particularly effective for validating an
+injected fault. A passing BMC result is then followed by an unbounded method,
+such as $k$-induction or IC3/PDR, to establish that no bad prefix is reachable
+at any depth.
 
 Properties 8 to 10 are \emph{liveness} properties. Their violations may require
 an infinite execution, so this flow uses HWC's temporal IC3/PDR route together
 with explicit environment-progress assumptions.
 
-Properties 1 to 7 are run with both HWC and SymbiYosys. The saved runs agree:
-each correct variant passes the configured BMC depth and each injected variant
-fails. Properties 8 to 10 use temporal operators not supported by the current
-SymbiYosys flow and are HWC-only. HWC reports are under
-\code{verification/formal/cache/reports/}; SymbiYosys work directories are
-under \code{verification/formal/cache/report\_sby/}.
+Properties 1 to 7 are run with both HWC and SymbiYosys. The saved bounded runs
+agree: each correct variant passes the configured BMC depth and each injected
+variant fails. The correct SystemVerilog COI models also pass SymbiYosys
+$k$-induction and HWC IC3/PDR. The full temporal forms of Properties 8 to 10
+use operators not supported by the current SymbiYosys live flow and are
+HWC-only. Property 8 additionally has the bounded-service safety
+strengthening described below. Reports are under
+\code{verification/formal/cache/reports/hwc/} and
+\code{verification/formal/cache/reports/sby/}.
 
 
 \bigskip
@@ -161,10 +244,13 @@ receives its CPU response.
 
 \paragraph{Formal reports.}
 \begin{itemize}
-  \item Correct RTL: \code{verification/formal/cache/reports/property1\_formal\_correct.log}: \code{PASSED\_BOUND} at BMC depth 8.
-  \item Broken RTL: \code{verification/formal/cache/reports/property1\_formal\_broken.log}: \code{FAILED} at BMC depth 8.
-  \item SymbiYosys: \code{report\_sby/property1\_correct} passes and
-        \code{report\_sby/property1\_broken} fails at the same bound.
+  \item Correct RTL: \code{verification/formal/cache/reports/hwc/property1\_formal\_correct.log}: \code{PASSED\_BOUND} at BMC depth 8.
+  \item Broken RTL: \code{verification/formal/cache/reports/hwc/property1\_formal\_broken.log}: \code{FAILED} at BMC depth 8.
+  \item SymbiYosys: \code{reports/sby/property1\_correct} passes and
+        \code{reports/sby/property1\_broken} fails at the same bound.
+        \code{reports/hwc/property1\_formal\_induction.log} records the successful
+        unbounded $k$-induction proof.
+        \code{reports/hwc/property1\_formal\_pdr.log} records the HWC IC3/PDR proof.
 \end{itemize}
 
 \paragraph{Simulator reports.}
@@ -173,7 +259,7 @@ receives its CPU response.
   \item Broken RTL: \code{verification/simulation/reports/property1\_simulation\_broken.log}
 \end{itemize}
 
-\noindent Flags: \code{BREAK\_MUEXC\_CACHE\_REQ=1}, \code{KILL\_MUEXC\_CACHE\_REQ\_ACCEPT}.
+\noindent Injected variants: \code{BREAK\_MUEXC\_CACHE\_REQ=1}; Anvil compiler fault target \code{muexc\_anvil\_compiler\_fault}.
 
 \paragraph{Anvil applicability.}
 The property applies at the directory dequeue boundary, where \code{recv
@@ -212,12 +298,12 @@ Anvil compiler; no generated-RTL formal result is claimed for that source.
 
 \paragraph{Compiler reports.}
 \begin{itemize}
-  \item \code{verification/formal/cache/reports/property1\_anvil\_compiler\_correct.log}: accepted.
-  \item \code{verification/formal/cache/reports/property1\_anvil\_compiler\_broken.log}: rejected by lifetime/borrow checking.
+  \item \code{verification/formal/cache/reports/hwc/property1\_anvil\_compiler\_correct.log}: accepted.
+  \item \code{verification/formal/cache/reports/hwc/property1\_anvil\_compiler\_broken.log}: rejected by lifetime/borrow checking.
 \end{itemize}
 
 \paragraph{Formal reports.}
-\code{verification/formal/cache/reports/property1\_anvil\_formal\_correct.log}: \code{PASSED\_BOUND}, depth 8.
+\code{verification/formal/cache/reports/hwc/property1\_anvil\_formal\_correct.log}: \code{PASSED\_BOUND}, depth 8.
 
 \propertyheading{Property 2: No two outstanding CPU transactions reserve the same line}
 
@@ -304,13 +390,16 @@ snoop sequence to resolve.
 \begin{itemize}
   \item Correct RTL: \code{property2\_formal\_correct.log}: \code{PASSED\_BOUND}, depth 8.
   \item Broken RTL: \code{property2\_formal\_broken.log}: \code{FAILED}, depth 8.
-  \item SymbiYosys: \code{report\_sby/property2\_correct} passes and
-        \code{report\_sby/property2\_broken} fails at depth 8.
+  \item SymbiYosys: \code{reports/sby/property2\_correct} passes and
+        \code{reports/sby/property2\_broken} fails at depth 8.
+        \code{reports/hwc/property2\_formal\_induction.log} records the successful
+        unbounded $k$-induction proof.
+        \code{reports/hwc/property2\_formal\_pdr.log} records the HWC IC3/PDR proof.
 \end{itemize}
 
 \paragraph{Simulator reports.} \code{property2\_simulation\_correct.log}, \code{property2\_simulation\_broken.log}.
 
-\noindent Flags: \code{BREAK\_SCOREBOARD\_SAME\_LINE=1}, \code{KILL\_SCOREBOARD\_SAME\_LINE}; COI: \code{FORMAL\_SCOREBOARD}, two scoreboard entries.
+\noindent Injected variants: \code{BREAK\_SCOREBOARD\_SAME\_LINE=1}, \code{BREAK\_SCOREBOARD\_SAME\_LINE\_ANVIL=1}; COI: \code{FORMAL\_SCOREBOARD}, two scoreboard entries.
 
 \paragraph{Anvil applicability.}
 The Anvil top now records one active cache-line address for each client and
@@ -418,8 +507,11 @@ violated.
 \begin{itemize}
   \item Correct RTL: \code{property3\_formal\_correct.log}: \code{PASSED\_BOUND}, depth 16.
   \item Broken RTL: \code{property3\_formal\_broken.log}: \code{FAILED}, depth 16.
-  \item SymbiYosys: \code{report\_sby/property3\_correct} passes and
-        \code{report\_sby/property3\_broken} fails at depth 16.
+  \item SymbiYosys: \code{reports/sby/property3\_correct} passes and
+        \code{reports/sby/property3\_broken} fails at depth 16.
+        \code{reports/hwc/property3\_formal\_induction.log} records the successful
+        unbounded $k$-induction proof.
+        \code{reports/hwc/property3\_formal\_pdr.log} records the HWC IC3/PDR proof.
 \end{itemize}
 
 \paragraph{Simulator reports.} \code{property3\_simulation\_correct.log}, \code{property3\_simulation\_broken.log}.
@@ -440,7 +532,7 @@ is \code{PASSED\_BOUND}; the injected run is \code{FAILED}, depth 16. Reports:
 \code{property3\_formal\_alt\_correct.log} and
 \code{property3\_formal\_alt\_broken.log}.
 
-\noindent Flags: \code{BREAK\_EXCLUSIVE\_OWNER=1}, \code{KILL\_EXCLUSIVE\_OWNER}; COI: \code{FORMAL\_EXCLUSIVE\_OWNER}, one abstract directory entry.
+\noindent Injected variants: \code{BREAK\_EXCLUSIVE\_OWNER=1}, \code{BREAK\_EXCLUSIVE\_OWNER\_ALT=1}, \code{BREAK\_EXCLUSIVE\_OWNER\_ANVIL=1}; Anvil compiler fault target \code{exclusive\_owner\_anvil\_compiler\_fault}. COI: \code{FORMAL\_EXCLUSIVE\_OWNER}, one abstract directory entry.
 
 \paragraph{Anvil applicability.}
 The Anvil directory now represents both dimensions of the invariant with a
@@ -578,13 +670,16 @@ safety rule has been violated.
 \begin{itemize}
   \item Correct RTL: \code{property4\_formal\_correct.log}: \code{PASSED\_BOUND}, depth 8.
   \item Broken RTL: \code{property4\_formal\_broken.log}: \code{FAILED}, depth 8.
-  \item SymbiYosys: \code{report\_sby/property4\_correct} passes and
-        \code{report\_sby/property4\_broken} fails at depth 8.
+  \item SymbiYosys: \code{reports/sby/property4\_correct} passes and
+        \code{reports/sby/property4\_broken} fails at depth 8.
+        \code{reports/hwc/property4\_formal\_induction.log} records the successful
+        unbounded $k$-induction proof.
+        \code{reports/hwc/property4\_formal\_pdr.log} records the HWC IC3/PDR proof.
 \end{itemize}
 
 \paragraph{Simulator reports.} \code{property4\_simulation\_correct.log}, \code{property4\_simulation\_broken.log}.
 
-\noindent Flags: \code{BREAK\_SNOOP\_ACK\_MATCH=1}, \code{KILL\_SNOOP\_ACK\_MATCH}; simulator injection \code{INJECT\_BAD\_SNOOP\_ACK}; COI: \code{FORMAL\_ACK\_MATCH}.
+\noindent Injected variants: \code{BREAK\_SNOOP\_ACK\_MATCH=1}, \code{BREAK\_SNOOP\_ACK\_ORDER\_ANVIL=1}; simulator injection \code{INJECT\_BAD\_SNOOP\_ACK}; COI: \code{FORMAL\_ACK\_MATCH}.
 
 \paragraph{Anvil applicability.}
 The Anvil protocol carries \code{trans\_id}, and the corresponding property
@@ -683,8 +778,11 @@ formal abstraction.
 \begin{itemize}
   \item Correct RTL: \code{property5\_formal\_correct.log}: both response and snoop properties \code{PASSED\_BOUND}, depth 8.
   \item Broken RTL: \code{property5\_formal\_broken.log}: \code{FAILED}, depth 8.
-  \item SymbiYosys: \code{report\_sby/property5a\_correct} passes and
-        \code{report\_sby/property5a\_broken} fails at depth 8.
+  \item SymbiYosys: \code{reports/sby/property5a\_correct} passes and
+        \code{reports/sby/property5a\_broken} fails at depth 8.
+        \code{reports/hwc/property5\_formal\_induction.log} records the successful
+        unbounded $k$-induction proof.
+        \code{reports/hwc/property5\_formal\_pdr.log} records the HWC IC3/PDR proof.
 \end{itemize}
 
 \paragraph{Simulator reports.} None. The previously generated Property 5 simulator logs were invalidated.
@@ -705,7 +803,7 @@ It violates the valid-retention conjunct directly. The correct run is
 \code{property5\_formal\_alt\_correct.log} and
 \code{property5\_formal\_alt\_broken.log}.
 
-\noindent Flags: \code{BREAK\_STALLED\_OUTPUT\_STABILITY=1}, \code{KILL\_STALLED\_OUTPUT\_STABILITY}; COI: \code{FORMAL\_STABILITY}.
+\noindent Injected variants: \code{BREAK\_STALLED\_OUTPUT\_STABILITY=1}, \code{BREAK\_STALLED\_OUTPUT\_STABILITY\_ALT=1}, \code{BREAK\_STALLED\_OUTPUT\_STABILITY\_ANVIL=1}; Anvil compiler fault target \code{stability\_anvil\_compiler\_fault}. COI: \code{FORMAL\_STABILITY}.
 
 \paragraph{Anvil applicability.}
 The \code{send} operation cannot complete while its \code{@dyn-@dyn} receiver
@@ -835,8 +933,12 @@ invalidated: its final load returns stale \code{0x10}, while client 1 returns
 \begin{itemize}
   \item Correct RTL: \code{property5\_write\_state\_formal\_correct.log}: \code{PASSED\_BOUND}, depth 24.
   \item Broken RTL: \code{property5\_write\_state\_formal\_broken.log}: \code{FAILED}, depth 24, with a write committed in \code{S}.
-  \item SymbiYosys: \code{report\_sby/property5b\_correct} passes and
-        \code{report\_sby/property5b\_broken} fails at depth 24.
+  \item SymbiYosys: \code{reports/sby/property5b\_correct} passes and
+        \code{reports/sby/property5b\_broken} fails at depth 24.
+        \code{reports/hwc/property5\_write\_state\_formal\_induction.log} records
+        the successful unbounded $k$-induction proof.
+        \code{reports/hwc/property5\_write\_state\_formal\_pdr.log} records the
+        HWC IC3/PDR proof.
 \end{itemize}
 
 \paragraph{Simulator reports.}
@@ -857,7 +959,7 @@ run is \code{PASSED\_BOUND}; the injected run is \code{FAILED}, depth 24.
 Reports: \code{property5\_write\_state\_formal\_alt\_correct.log} and
 \code{property5\_write\_state\_formal\_alt\_broken.log}.
 
-\noindent Flags: \code{BREAK\_WRITABLE\_STATE\_CHECK=1}, \code{KILL\_WRITABLE\_STATE\_CHECK}; COI: stable MESI states and the cache write-permission gate.
+\noindent Injected variants: \code{BREAK\_WRITABLE\_STATE\_CHECK=1}, \code{BREAK\_WRITABLE\_STATE\_ALT=1}, \code{BREAK\_WRITABLE\_STATE\_ANVIL=1}; Anvil compiler fault target \code{writable\_state\_anvil\_compiler\_fault}. COI: stable MESI states and the cache write-permission gate.
 
 \paragraph{Anvil applicability.}
 The property applies directly to the permission branch in \code{cache.anvil}.
@@ -982,13 +1084,16 @@ data. The directory rejects the nonmatching ACK, and client 1 times out at
 \begin{itemize}
   \item Correct RTL: \code{property6\_formal\_correct.log}: \code{PASSED\_BOUND}, depth 8.
   \item Broken RTL: \code{property6\_formal\_broken.log}: \code{FAILED}, depth 8.
-  \item SymbiYosys: \code{report\_sby/property6\_correct} passes and
-        \code{report\_sby/property6\_broken} fails at depth 8.
+  \item SymbiYosys: \code{reports/sby/property6\_correct} passes and
+        \code{reports/sby/property6\_broken} fails at depth 8.
+        \code{reports/hwc/property6\_formal\_induction.log} records the successful
+        unbounded $k$-induction proof.
+        \code{reports/hwc/property6\_formal\_pdr.log} records the HWC IC3/PDR proof.
 \end{itemize}
 
 \paragraph{Simulator reports.} \code{property6\_simulation\_correct.log}, \code{property6\_simulation\_broken.log}.
 
-\noindent Flags: \code{BREAK\_TRANSIENT\_STATE\_STABILITY=1}, \code{KILL\_TRANSIENT\_STATE\_STABILITY}; COI: P3 valid/fire and transaction identity registers.
+\noindent Injected variants: \code{BREAK\_TRANSIENT\_STATE\_STABILITY=1}, \code{BREAK\_TRANSIENT\_STATE\_ANVIL=1}; COI: P3 valid/fire and transaction identity registers.
 
 \paragraph{Anvil applicability.}
 The Anvil implementation retains a complete \code{current\_request} and
@@ -1085,8 +1190,11 @@ agree on the latest coherent value.
 \begin{itemize}
   \item Correct RTL: \code{property7\_formal\_correct.log}: \code{PASSED\_BOUND}, depth 8.
   \item Broken RTL: \code{property7\_formal\_broken.log}: \code{FAILED}, depth 8.
-  \item SymbiYosys: \code{report\_sby/property7\_correct} passes and
-        \code{report\_sby/property7\_broken} fails at depth 8.
+  \item SymbiYosys: \code{reports/sby/property7\_correct} passes and
+        \code{reports/sby/property7\_broken} fails at depth 8.
+        \code{reports/hwc/property7\_formal\_induction.log} records the successful
+        unbounded $k$-induction proof.
+        \code{reports/hwc/property7\_formal\_pdr.log} records the HWC IC3/PDR proof.
 \end{itemize}
 
 \paragraph{Simulator reports.} \code{property7\_simulation\_correct.log}, \code{property7\_simulation\_broken.log}.
@@ -1105,7 +1213,7 @@ run is \code{FAILED}, depth 8. Reports:
 \code{property7\_formal\_alt\_correct.log} and
 \code{property7\_formal\_alt\_broken.log}.
 
-\noindent Flags: \code{BREAK\_LATEST\_COHERENT\_WRITE=1}, \code{KILL\_LATEST\_COHERENT\_WRITE}; COI: one observed line and its latest committed value.
+\noindent Injected variants: \code{BREAK\_LATEST\_COHERENT\_WRITE=1}, \code{BREAK\_LATEST\_COHERENT\_WRITE\_ALT=1}, \code{BREAK\_LATEST\_WRITE\_ANVIL=1}; Anvil compiler fault target \code{latest\_write\_anvil\_compiler\_fault}. COI: one observed line and its latest committed value.
 
 \paragraph{Anvil applicability.}
 The property applies to the Anvil data path. The reduced model forces a
@@ -1115,10 +1223,13 @@ zero only in completed read responses. Both the correct and injected sources
 are well typed and compile, because Anvil's type and lifetime checks do not
 encode equality between the stored and returned data.
 
-The generated-RTL SymbiYosys run passes the correct implementation through
-depth 16. The injected implementation fails at step 6 when client 1 receives a
-read response whose data differs from the retained expected value. The reports
-are \code{property7\_anvil\_formal\_correct.log} and
+The generated-RTL SymbiYosys BMC run passes the correct implementation through
+depth 16. Its corresponding \code{mode prove} run also passes both the base
+case and the inductive step; the concise induction log is
+\code{property7\_anvil\_formal\_induction.log}. The injected implementation
+fails at step 6 when client 1 receives a read response whose data differs from
+the retained expected value. The bounded reports are
+\code{property7\_anvil\_formal\_correct.log} and
 \code{property7\_anvil\_formal\_broken.log}.
 
 \paragraph{Compiler-rejected ordering fault.}
@@ -1152,26 +1263,25 @@ always getting a chance while the other never does.
 \propertyheading{Property 8: Fairness of request arbitration}
 
 \paragraph{RTL arbitration model.}
-The RTL property establishes the intended distinction between justice and
-strong fairness at the shared directory request arbiter. For cache $i$, with
-$A_i$ denoting its request handshake,
+For each cache $i$, the property is
 \[
-FG(\texttt{i\_cache\_req\_VALID}[i]) \Rightarrow GF(A_i)
+GF(\texttt{i\_cache\_req\_VALID}[i]) \Rightarrow GF(A_i),
+\qquad
+A_i=\texttt{i\_cache\_req\_VALID}[i]\land
+\texttt{o\_cache\_req\_READY}[i].
 \]
-is justice, while
-\[
-GF(\texttt{i\_cache\_req\_VALID}[i]) \Rightarrow GF(A_i)
-\]
-is strong fairness. The latter implies the former.
+The SVA model states the recurring-request premise as an assumption and the
+recurring request-acceptance event as the asserted property. The COI contains
+the shared request arbitration state and the ready/valid boundary. It assumes
+that response and snoop receivers eventually accept traffic.
 
-The formal environment is the control cone of the request arbiter. It retains
-the previous-winner state and the request ready/valid boundary, while omitting
-directory data, response, snoop, and bus-lock datapaths that cannot affect the
-arbitration decision. Both clients continuously request independent lines, so
-the proof checks that neither requester can starve. The injected
-\code{KILL\_FAIRNESS} variant selects client 1 every cycle. It can starve
-client 0 while client 1 remains serviceable, without necessarily violating a
-local coherence safety invariant.
+\paragraph{Injected arbitration fault: \code{KILL\_FAIRNESS}.}
+The fault fixes selection on client~1. With client~0 requesting repeatedly,
+the client-0 eventual-acceptance property fails, while client~1 remains
+serviceable. This is a progress failure: local safety invariants can still hold
+while one client never reaches the directory request handshake.
+
+\noindent Injected variants: \code{BREAK\_FAIRNESS=1}, \code{KILL\_JUSTICE}, \code{BREAK\_FAIRNESS\_ANVIL=1}.
 
 \paragraph{RTL formal reproduction.}
 \begin{lstlisting}[language=bash]
@@ -1179,20 +1289,62 @@ cd verification/formal/cache
 make fairness FORMAL_TOOL=hwc BREAK_FAIRNESS=0
 make fairness FORMAL_TOOL=hwc BREAK_FAIRNESS=1
 \end{lstlisting}
-This temporal liveness property is HWC-only in the current flow; the Makefile
-rejects \code{FORMAL\_TOOL=yosys} for this target.
+This temporal liveness property is checked by the temporal IC3/PDR flow; the
+Makefile rejects \code{FORMAL\_TOOL=yosys} for this target.
+
+\paragraph{Bounded service safety strengthening.}
+Property 8 is not a safety property: it is about fairness, which is outside the
+scope of the current SymbiYosys live flow. SymbiYosys supports BMC,
+$k$-induction, and ABC PDR for safety, but an ABC PDR live-mode attempt gives
+\begin{verbatim}
+ERROR: Invalid engine 'abc' for live mode.
+\end{verbatim}
+We can nevertheless check a weaker bounded-fairness condition by introducing a
+monitor. Define
+\[
+\mathit{wait}_i(t+1)=
+\begin{cases}
+0, & \mathit{service}_i(t),\\[4pt]
+\mathit{wait}_i(t)+1, & \mathit{request}_i(t)\land\neg\mathit{service}_i(t),\\[4pt]
+0, & \neg\mathit{request}_i(t).
+\end{cases}
+\]
+The original property is
+\[
+TS \models GF(\mathit{request}_i)\Rightarrow GF(\mathit{service}_i).
+\]
+It is not equivalent to a bounded property. For a finite bound $N=8$, we check
+instead
+\[
+TS \models G(\mathit{wait}_i<N).
+\]
+Because $N$ is bounded, reaching $\mathit{wait}_i=N$ gives a finite bad prefix,
+so this is a safety property. BMC, $k$-induction, and ABC PDR can therefore
+check it. It does not prove the original unbounded fairness property, but it
+gives a bounded starvation-freedom result: a continuously waiting request is
+serviced within eight cycles. The continuously asserted requests in this COI
+are exactly the condition under which this is useful.
+
+\begin{lstlisting}[language=bash]
+cd verification/formal/cache
+make fairness_bounded
+\end{lstlisting}
+The correct bounded monitor passes BMC through depth~16; the
+\code{KILL\_FAIRNESS} implementation fails the client-0 assertion at step~9.
+The correct monitor also has an unbounded safety proof by SymbiYosys
+$k$-induction and by ABC PDR. The concise reports are
+\code{property8\_bounded\_bmc\_correct.log},
+\code{property8\_bounded\_bmc\_broken.log},
+\code{property8\_bounded\_induction.log}, and
+\code{property8\_bounded\_abc\_pdr.log}. The failed native temporal attempt
+is retained as \code{property8\_abc\_pdr.log}; it records
+\code{ERROR: Invalid engine 'abc' for live mode}.
 
 \paragraph{RTL formal reports.}
-The correct result is:
-\begin{verbatim}
-cache_0_justice           PROVED
-cache_1_justice           PROVED
-cache_0_strong_fairness   PROVED
-cache_1_strong_fairness   PROVED
-\end{verbatim}
-The broken run fails \code{cache\_0\_justice} at bound 6. The logs are
-\code{property8\_formal\_correct.log} and
-\code{property8\_formal\_broken.log}.
+The correct run proves both client eventual-acceptance properties. The
+\code{KILL\_FAIRNESS} run fails the client-0 property and is recorded in
+\code{reports/hwc/property8\_formal\_broken.log}. The all-results log is
+\code{reports/hwc/property8\_formal\_fairness\_broken\_all.log}.
 
 \paragraph{RTL simulator reproduction.}
 \begin{lstlisting}[language=bash]
@@ -1205,7 +1357,9 @@ At \code{mem>}, issue concurrent requests, for example:
 load 0 0x100 & load 1 0x200
 \end{lstlisting}
 Repeat after rebuilding with \code{make BREAK\_FAIRNESS=1}. The broken
-arbiter may leave client 0 waiting without a directory grant or CPU response.
+arbiter leaves client 0 waiting without a directory grant or CPU response. The
+request can traverse the cache-side miss path, but it cannot complete the
+shared-directory request handshake, so no snoop, refill, or CPU response follows.
 
 \paragraph{Anvil implementation.}
 
@@ -1307,6 +1461,8 @@ the SVA temporal operators used by this harness.
   \item Broken RTL: \code{property9\_formal\_broken.log}: \code{FAILED}; liveness counterexample found at bound 14.
 \end{itemize}
 
+\noindent Injected variant: \code{BREAK\_REQUEST\_TYPE\_FAIRNESS=1}.
+
 The failure is starvation rather than coherence-state corruption: cacheable
 transactions continue to make progress, but the lower-priority serialized
 path can remain pending forever. A finite simulation can show a long or
@@ -1336,9 +1492,8 @@ The compiler cannot prove cacheable-versus-uncacheable fairness because the
 second request class does not exist in the Anvil program. Adding a synthetic
 uncacheable channel merely to run this property would verify an invented
 design, not the submitted port. No compiler report is required: there is
-no applicable source-level fault. No formal reports either: there is no
-uncacheable acceptance event in the generated RTL, so neither a correct nor
-an injected Property 9 liveness run is meaningful.
+no applicable source-level fault. The RTL Property 9 formal reports above are
+valid; only an Anvil Property 9 run is unavailable.
 
 \propertyheading{Property 10: Every accepted GETS/GETM request eventually receives its matching response}
 
@@ -1441,7 +1596,7 @@ interactive simulator times out with the request still waiting.
 
 \paragraph{Simulator reports.} \code{property10\_simulation\_correct.log}, \code{property10\_simulation\_broken.log}.
 
-\noindent Flags: \code{BREAK\_REQUEST\_RESPONSE\_PROGRESS=1}, \code{KILL\_REQUEST\_RESPONSE\_PROGRESS}; COI: one outstanding GETS/GETM and its matching response.
+\noindent Injected variants: \code{BREAK\_REQUEST\_RESPONSE\_PROGRESS=1}, \code{BREAK\_REQUEST\_PROGRESS\_ANVIL=1}; COI: one outstanding GETS/GETM and its matching response.
 
 \paragraph{Anvil applicability.}
 Property 10 applies to Anvil \code{coh\_get\_s} and \code{coh\_get\_m}
@@ -1533,8 +1688,8 @@ make reachability FORMAL_TOOL=hwc
 make reachability FORMAL_TOOL=yosys
 \end{lstlisting}
 
-\paragraph{Formal report.} \code{verification/formal/cache/reports/reachability\_cover.log}.
-The SymbiYosys run in \code{report\_sby/reachability} also passes and reaches
+\paragraph{Formal report.} \code{verification/formal/cache/reports/hwc/reachability\_cover.log}.
+The SymbiYosys run in \code{reports/sby/reachability} also passes and reaches
 all four cover statements.
 
 \paragraph{Results at BMC depth 12.}

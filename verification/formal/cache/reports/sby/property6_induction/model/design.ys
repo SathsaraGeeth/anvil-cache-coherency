@@ -1,0 +1,7 @@
+# running in reports/sby/property6_induction/src/
+read_slang --top cache_transient_state -D SYMBIYOSYS_COMPATIBLE -I . core_pkg.sv harness.sv
+prep -top cache_transient_state
+hierarchy -smtcheck
+rename -witness
+write_jny -no-connections ../model/design.json
+write_rtlil ../model/design.il

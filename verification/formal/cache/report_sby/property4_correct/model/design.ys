@@ -1,7 +1,0 @@
-# running in report_sby/property4_correct/src/
-read_slang --top directory_ack_match -D FORMAL -D FORMAL_MUEXC -D FORMAL_ACK_MATCH -D DUMB_COMPILER -D SYMBIYOSYS_COMPATIBLE -I . core_pkg.sv coherency_pkg.sv cache_pkg.sv interface_pkg.sv directory_pkg.sv directory.sv directory_ack_match.sv
-prep -top directory_ack_match
-hierarchy -smtcheck
-rename -witness
-write_jny -no-connections ../model/design.json
-write_rtlil ../model/design.il

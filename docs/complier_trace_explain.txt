@@ -1,0 +1,119 @@
+Anvil compiler trace for Property 1
+----
+as a Part 4 of the two-client coherence-controller assignment
+
+The trace is from an `anvil -verbose` compiler run in:
+
+    verification/formal/cache/reports/property1_anvil_compiler_broken.log
+
+The event graphs:
+---
+    docs/property1_anvil_compiler_correct_graph.pdf
+    docs/property1_anvil_compiler_broken_graph.pdf
+
+
+Source code:
+---
+
+In the correct code only one client request is selected
+
+    if ready cache0.req {
+        let request = recv cache0.req >>
+        ...
+    } else if ready cache1.req {
+        let request = recv cache1.req >>
+        ...
+    }
+
+    rtl/coherency/directory.sv
+
+
+The broken code let both client requests be selected independently
+
+    if ready cache0.req {
+        let request = recv cache0.req >>
+        ...
+    };
+
+    if ready cache1.req {
+        let request = recv cache1.req >>
+        ...
+    }
+
+    verification/formal/cache/env_anvil/__anvil/src/property1/broken/
+    coherency/directory.anvil
+
+
+The compiler reports:
+---
+
+    Borrow checking failed:
+    All paths must take at least one cycle to complete!
+
+
+
+Why all paths must take at least one cycle to complete:
+---
+The complier `lib/lifetimeCheck.ml`  compute the
+d = minimum{distance from the root event to the final recursive event for all paths}
+
+(final recursive event = the elipse with double border at the end of the graph)
+
+
+The complier calculate the minimum distance conservatively,
+it gives dynamic events = 0
+other events like G, B, L, and the preidcate outputs = 0
+(because these dont take time, they are to encode the control flow)
+#n edges +n cycles
+
+
+Now look at in the broken code's graph the most left and most right paths,
+they both have 0 cycles => min distance = 0 => All paths must take at least one cycle to complete!
+
+
+But in the correct code's graph,
+path1:= event60->event61 has #1
+path2:= event2->event3   has #1
+and every path must go through between either path1 or path2
+so the min distance >= 1
+=> no error about "All paths must take at least one cycle to complete!"
+
+
+Why this matter:
+---
+In synchronous RTL, combinational feedback should be avoided. 
+Anvil enforces this by requiring every recursive path 
+to cross at least one cycle boundary.
+
+
+try the example: docs/examples/comb_loop.sv
+
+always_comb begin
+    loop_signal = ~loop_signal;
+end
+
+with verialtor compling it give:
+%Warning-ALWCOMBORDER: Always_comb variable driven after use: 'loop_signal'
+%Warning-UNOPTFLAT: Signal unoptimizable: Circular combinational logic
+
+simulating and $displaying:
+%Error: docs/examples/comb_loop.sv:6: Settle region did not converge.
+Aborting...
+
+Becuase:
+a = ~a has no stable solution
+pf: assume a in B:={0,1}, and
+I. assume a = 0 => a = ~a = 1 => 0 = 1
+II. similarly => 1 = 0
+=> a contradiction, so a = ~a has no stable solution
+
+(
+this is different from a <= ~a
+pf: 
+assume a[0] = A, for some A in B:={0,1}. then assume a[t]=~a[t-1] for t>0 and t in N.
+then a[t+1] = ~a[t] = ~(~a[t-1]) ... = ~A if t is even, A if t is odd.
+=> {a[n]} = {A, ~A, A, ~A, ...}
+which is either {0,1,0,1,...} or {1,0,1,0,...}.
+in each cycle they have a stable solution, either 0 or 1.
+)
+

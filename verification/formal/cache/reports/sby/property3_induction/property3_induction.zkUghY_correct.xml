@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+<testsuite timestamp="2026-08-30T05:47:11" hostname="geeth" package="property3_induction.zkUghY" id="0" name="correct" tests="1" errors="0" failures="0" time="0" skipped="0">
+<properties>
+<property name="os" value="Linux"/>
+<property name="expect" value="PASS"/>
+<property name="status" value="PASS"/>
+</properties>
+<testcase classname="correct" name="build execution" time="0">
+</testcase>
+<testcase classname="correct" name="Property ASSERT in directory_exclusive_owner at property.sv:19.9-20.45" time="0" type="ASSERT" location="property.sv:19.9-20.45" id="directory_exclusive_owner_invariant_assert">
+</testcase>
+<system-out>SBY  5:47:11 [reports/sby/property3_induction] Removing directory '/mnt/fileserver/prj/memory_system/verification/formal/cache/reports/sby/property3_induction'.
+SBY  5:47:11 [reports/sby/property3_induction] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/../../../rtl/common/core_pkg.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/reports/sby/property3_induction/src/core_pkg.sv'.
+SBY  5:47:11 [reports/sby/property3_induction] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/../../../rtl/coherency/coherency_pkg.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/reports/sby/property3_induction/src/coherency_pkg.sv'.
+SBY  5:47:11 [reports/sby/property3_induction] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/../../../rtl/cache/cache_pkg.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/reports/sby/property3_induction/src/cache_pkg.sv'.
+SBY  5:47:11 [reports/sby/property3_induction] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/../../../rtl/common/interface_pkg.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/reports/sby/property3_induction/src/interface_pkg.sv'.
+SBY  5:47:11 [reports/sby/property3_induction] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/../../../rtl/coherency/directory_pkg.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/reports/sby/property3_induction/src/directory_pkg.sv'.
+SBY  5:47:11 [reports/sby/property3_induction] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/../../../rtl/coherency/directory.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/reports/sby/property3_induction/src/directory.sv'.
+SBY  5:47:11 [reports/sby/property3_induction] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/property3_exclusive_owner/sv/harness.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/reports/sby/property3_induction/src/harness.sv'.
+SBY  5:47:11 [reports/sby/property3_induction] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/property3_exclusive_owner/sv/environment.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/reports/sby/property3_induction/src/environment.sv'.
+SBY  5:47:11 [reports/sby/property3_induction] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/property3_exclusive_owner/property.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/reports/sby/property3_induction/src/property.sv'.
+SBY  5:47:11 [reports/sby/property3_induction] engine_0: smtbmc boolector
+SBY  5:47:11 [reports/sby/property3_induction] base: starting process &quot;cd reports/sby/property3_induction/src; yosys -ql ../model/design.log ../model/design.ys&quot;
+SBY  5:47:11 [reports/sby/property3_induction] base: finished (returncode=0)
+SBY  5:47:11 [reports/sby/property3_induction] prep: starting process &quot;cd reports/sby/property3_induction/model; yosys -ql design_prep.log design_prep.ys&quot;
+SBY  5:47:11 [reports/sby/property3_induction] prep: finished (returncode=0)
+SBY  5:47:11 [reports/sby/property3_induction] smt2: starting process &quot;cd reports/sby/property3_induction/model; yosys -ql design_smt2.log design_smt2.ys&quot;
+SBY  5:47:11 [reports/sby/property3_induction] smt2: finished (returncode=0)
+SBY  5:47:11 [reports/sby/property3_induction] engine_0.basecase: starting process &quot;cd reports/sby/property3_induction; yosys-smtbmc -s boolector --presat --unroll --noprogress -t 16  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2&quot;
+SBY  5:47:11 [reports/sby/property3_induction] engine_0.induction: starting process &quot;cd reports/sby/property3_induction; yosys-smtbmc -s boolector --presat --unroll -i --noprogress -t 16  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2&quot;
+SBY  5:47:11 [reports/sby/property3_induction] engine_0.basecase: ##   0:00:00  Solver: boolector
+SBY  5:47:11 [reports/sby/property3_induction] engine_0.induction: ##   0:00:00  Solver: boolector
+SBY  5:47:11 [reports/sby/property3_induction] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY  5:47:11 [reports/sby/property3_induction] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY  5:47:11 [reports/sby/property3_induction] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY  5:47:11 [reports/sby/property3_induction] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY  5:47:11 [reports/sby/property3_induction] engine_0.induction: ##   0:00:00  Trying induction in step 16..
+SBY  5:47:11 [reports/sby/property3_induction] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY  5:47:11 [reports/sby/property3_induction] engine_0.induction: ##   0:00:00  Trying induction in step 15..
+SBY  5:47:11 [reports/sby/property3_induction] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY  5:47:11 [reports/sby/property3_induction] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY  5:47:11 [reports/sby/property3_induction] engine_0.induction: ##   0:00:00  Status: passed
+SBY  5:47:11 [reports/sby/property3_induction] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
+SBY  5:47:11 [reports/sby/property3_induction] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
+SBY  5:47:11 [reports/sby/property3_induction] engine_0.basecase: ##   0:00:00  Checking assumptions in step 4..
+SBY  5:47:11 [reports/sby/property3_induction] engine_0.basecase: ##   0:00:00  Checking assertions in step 4..
+SBY  5:47:11 [reports/sby/property3_induction] engine_0.induction: finished (returncode=0)
+SBY  5:47:11 [reports/sby/property3_induction] engine_0.induction: Status returned by engine for induction: pass
+SBY  5:47:11 [reports/sby/property3_induction] engine_0.basecase: ##   0:00:00  Checking assumptions in step 5..
+SBY  5:47:11 [reports/sby/property3_induction] engine_0.basecase: ##   0:00:00  Checking assertions in step 5..
+SBY  5:47:11 [reports/sby/property3_induction] engine_0.basecase: ##   0:00:00  Checking assumptions in step 6..
+SBY  5:47:11 [reports/sby/property3_induction] engine_0.basecase: ##   0:00:00  Checking assertions in step 6..
+SBY  5:47:11 [reports/sby/property3_induction] engine_0.basecase: ##   0:00:00  Checking assumptions in step 7..
+SBY  5:47:11 [reports/sby/property3_induction] engine_0.basecase: ##   0:00:00  Checking assertions in step 7..
+SBY  5:47:11 [reports/sby/property3_induction] engine_0.basecase: ##   0:00:00  Checking assumptions in step 8..
+SBY  5:47:11 [reports/sby/property3_induction] engine_0.basecase: ##   0:00:00  Checking assertions in step 8..
+SBY  5:47:11 [reports/sby/property3_induction] engine_0.basecase: ##   0:00:00  Checking assumptions in step 9..
+SBY  5:47:11 [reports/sby/property3_induction] engine_0.basecase: ##   0:00:00  Checking assertions in step 9..
+SBY  5:47:11 [reports/sby/property3_induction] engine_0.basecase: ##   0:00:00  Checking assumptions in step 10..
+SBY  5:47:11 [reports/sby/property3_induction] engine_0.basecase: ##   0:00:00  Checking assertions in step 10..
+SBY  5:47:11 [reports/sby/property3_induction] engine_0.basecase: ##   0:00:00  Checking assumptions in step 11..
+SBY  5:47:11 [reports/sby/property3_induction] engine_0.basecase: ##   0:00:00  Checking assertions in step 11..
+SBY  5:47:11 [reports/sby/property3_induction] engine_0.basecase: ##   0:00:00  Checking assumptions in step 12..
+SBY  5:47:11 [reports/sby/property3_induction] engine_0.basecase: ##   0:00:00  Checking assertions in step 12..
+SBY  5:47:11 [reports/sby/property3_induction] engine_0.basecase: ##   0:00:00  Checking assumptions in step 13..
+SBY  5:47:11 [reports/sby/property3_induction] engine_0.basecase: ##   0:00:00  Checking assertions in step 13..
+SBY  5:47:11 [reports/sby/property3_induction] engine_0.basecase: ##   0:00:00  Checking assumptions in step 14..
+SBY  5:47:11 [reports/sby/property3_induction] engine_0.basecase: ##   0:00:00  Checking assertions in step 14..
+SBY  5:47:11 [reports/sby/property3_induction] engine_0.basecase: ##   0:00:00  Checking assumptions in step 15..
+SBY  5:47:11 [reports/sby/property3_induction] engine_0.basecase: ##   0:00:00  Checking assertions in step 15..
+SBY  5:47:11 [reports/sby/property3_induction] engine_0.basecase: ##   0:00:00  Status: passed
+SBY  5:47:11 [reports/sby/property3_induction] engine_0.basecase: finished (returncode=0)
+SBY  5:47:11 [reports/sby/property3_induction] engine_0.basecase: Status returned by engine for basecase: pass
+SBY  5:47:11 [reports/sby/property3_induction] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  5:47:11 [reports/sby/property3_induction] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  5:47:11 [reports/sby/property3_induction] summary: engine_0 (smtbmc boolector) returned pass for basecase
+SBY  5:47:11 [reports/sby/property3_induction] summary: engine_0 (smtbmc boolector) returned pass for induction
+SBY  5:47:11 [reports/sby/property3_induction] summary: engine_0 did not produce any traces
+SBY  5:47:11 [reports/sby/property3_induction] summary: successful proof by k-induction.
+SBY  5:47:11 [reports/sby/property3_induction] DONE (PASS, rc=0)
+</system-out>
+<system-err>
+</system-err>
+</testsuite>
+</testsuites>

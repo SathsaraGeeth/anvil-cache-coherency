@@ -2,12 +2,12 @@
 +define+FORMAL_MUEXC
 +define+FORMAL_STABILITY
 +define+DUMB_COMPILER
-+incdir+env
-+incdir+properties
++incdir+property5a_stability
 ../../../rtl/common/core_pkg.sv
 ../../../rtl/coherency/coherency_pkg.sv
 ../../../rtl/cache/cache_pkg.sv
 ../../../rtl/common/interface_pkg.sv
 ../../../rtl/coherency/directory_pkg.sv
 ../../../rtl/coherency/directory.sv
-env/directory_stability.sv
+property5a_stability/sv/harness.sv
++incdir+property5a_stability

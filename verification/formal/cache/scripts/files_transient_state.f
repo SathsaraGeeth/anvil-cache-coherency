@@ -1,4 +1,4 @@
-+incdir+env
-+incdir+properties
++incdir+property6_transient_state
 ../../../rtl/common/core_pkg.sv
-env/cache_transient_state.sv
+property6_transient_state/sv/harness.sv
++incdir+property6_transient_state

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+<testsuite timestamp="2026-08-30T05:47:09" hostname="geeth" package="property5b_writable_state" id="0" name="broken" tests="1" errors="0" failures="2" time="0" skipped="0">
+<properties>
+<property name="os" value="Linux"/>
+<property name="expect" value="PASS"/>
+<property name="status" value="FAIL"/>
+</properties>
+<testcase classname="broken" name="build execution" time="0">
+<failure type="FAIL" message="Task returned status FAIL." />
+</testcase>
+<testcase classname="broken" name="Property ASSERT in cache_writable_state at property.sv:19.9-20.58" time="0" type="ASSERT" location="property.sv:19.9-20.58" id="write_requires_writable_state_assert" tracefile="engine_0/trace.vcd">
+<failure type="ASSERT" message="Property ASSERT in cache_writable_state at property.sv:19.9-20.58 failed. Trace file: engine_0/trace.vcd" />
+</testcase>
+<system-out>SBY  5:47:09 [reports/sby/property5b_broken] Removing directory '/mnt/fileserver/prj/memory_system/verification/formal/cache/reports/sby/property5b_broken'.
+SBY  5:47:09 [reports/sby/property5b_broken] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/../../../rtl/common/core_pkg.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/reports/sby/property5b_broken/src/core_pkg.sv'.
+SBY  5:47:09 [reports/sby/property5b_broken] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/../../../rtl/coherency/coherency_pkg.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/reports/sby/property5b_broken/src/coherency_pkg.sv'.
+SBY  5:47:09 [reports/sby/property5b_broken] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/property5b_writable_state/sv/harness.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/reports/sby/property5b_broken/src/harness.sv'.
+SBY  5:47:09 [reports/sby/property5b_broken] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/property5b_writable_state/sv/environment.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/reports/sby/property5b_broken/src/environment.sv'.
+SBY  5:47:09 [reports/sby/property5b_broken] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/property5b_writable_state/property.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/reports/sby/property5b_broken/src/property.sv'.
+SBY  5:47:09 [reports/sby/property5b_broken] engine_0: smtbmc boolector
+SBY  5:47:09 [reports/sby/property5b_broken] base: starting process &quot;cd reports/sby/property5b_broken/src; yosys -ql ../model/design.log ../model/design.ys&quot;
+SBY  5:47:09 [reports/sby/property5b_broken] base: finished (returncode=0)
+SBY  5:47:09 [reports/sby/property5b_broken] prep: starting process &quot;cd reports/sby/property5b_broken/model; yosys -ql design_prep.log design_prep.ys&quot;
+SBY  5:47:09 [reports/sby/property5b_broken] prep: finished (returncode=0)
+SBY  5:47:09 [reports/sby/property5b_broken] smt2: starting process &quot;cd reports/sby/property5b_broken/model; yosys -ql design_smt2.log design_smt2.ys&quot;
+SBY  5:47:09 [reports/sby/property5b_broken] smt2: finished (returncode=0)
+SBY  5:47:09 [reports/sby/property5b_broken] engine_0: starting process &quot;cd reports/sby/property5b_broken; yosys-smtbmc -s boolector --presat --unroll --noprogress -t 24  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2&quot;
+SBY  5:47:09 [reports/sby/property5b_broken] engine_0: ##   0:00:00  Solver: boolector
+SBY  5:47:09 [reports/sby/property5b_broken] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY  5:47:09 [reports/sby/property5b_broken] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY  5:47:09 [reports/sby/property5b_broken] engine_0: ##   0:00:00  Checking assumptions in step 1..
+SBY  5:47:09 [reports/sby/property5b_broken] engine_0: ##   0:00:00  Checking assertions in step 1..
+SBY  5:47:09 [reports/sby/property5b_broken] engine_0: ##   0:00:00  BMC failed!
+SBY  5:47:09 [reports/sby/property5b_broken] engine_0: ##   0:00:00  Assert failed in cache_writable_state: write_requires_writable_state_assert
+SBY  5:47:09 [reports/sby/property5b_broken] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace.vcd
+SBY  5:47:09 [reports/sby/property5b_broken] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace_tb.v
+SBY  5:47:09 [reports/sby/property5b_broken] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace.smtc
+SBY  5:47:09 [reports/sby/property5b_broken] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace.yw
+SBY  5:47:09 [reports/sby/property5b_broken] engine_0: ##   0:00:00  Status: failed
+SBY  5:47:09 [reports/sby/property5b_broken] engine_0: finished (returncode=1)
+SBY  5:47:09 [reports/sby/property5b_broken] engine_0: Status returned by engine: FAIL
+SBY  5:47:09 [reports/sby/property5b_broken] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  5:47:09 [reports/sby/property5b_broken] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  5:47:09 [reports/sby/property5b_broken] summary: engine_0 (smtbmc boolector) returned FAIL
+SBY  5:47:09 [reports/sby/property5b_broken] summary: counterexample trace: reports/sby/property5b_broken/engine_0/trace.vcd
+SBY  5:47:09 [reports/sby/property5b_broken] summary:   failed assertion cache_writable_state.write_requires_writable_state_assert at property.sv:19.9-20.58 step 1
+SBY  5:47:09 [reports/sby/property5b_broken] DONE (FAIL, rc=2)
+</system-out>
+<system-err>
+</system-err>
+</testsuite>
+</testsuites>

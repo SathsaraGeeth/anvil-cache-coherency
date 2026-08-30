@@ -1,0 +1,7 @@
+# running in reports/sby/property7_correct/src/
+read_slang --top cache_latest_write -D SYMBIYOSYS_COMPATIBLE -I . core_pkg.sv harness.sv
+prep -top cache_latest_write
+hierarchy -smtcheck
+rename -witness
+write_jny -no-connections ../model/design.json
+write_rtlil ../model/design.il

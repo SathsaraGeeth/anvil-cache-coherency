@@ -1,0 +1,38 @@
+SBY  5:47:08 [reports/sby/property3_broken] Removing directory '/mnt/fileserver/prj/memory_system/verification/formal/cache/reports/sby/property3_broken'.
+SBY  5:47:08 [reports/sby/property3_broken] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/../../../rtl/common/core_pkg.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/reports/sby/property3_broken/src/core_pkg.sv'.
+SBY  5:47:08 [reports/sby/property3_broken] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/../../../rtl/coherency/coherency_pkg.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/reports/sby/property3_broken/src/coherency_pkg.sv'.
+SBY  5:47:08 [reports/sby/property3_broken] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/../../../rtl/cache/cache_pkg.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/reports/sby/property3_broken/src/cache_pkg.sv'.
+SBY  5:47:08 [reports/sby/property3_broken] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/../../../rtl/common/interface_pkg.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/reports/sby/property3_broken/src/interface_pkg.sv'.
+SBY  5:47:08 [reports/sby/property3_broken] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/../../../rtl/coherency/directory_pkg.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/reports/sby/property3_broken/src/directory_pkg.sv'.
+SBY  5:47:08 [reports/sby/property3_broken] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/../../../rtl/coherency/directory.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/reports/sby/property3_broken/src/directory.sv'.
+SBY  5:47:08 [reports/sby/property3_broken] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/property3_exclusive_owner/sv/harness.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/reports/sby/property3_broken/src/harness.sv'.
+SBY  5:47:08 [reports/sby/property3_broken] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/property3_exclusive_owner/sv/environment.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/reports/sby/property3_broken/src/environment.sv'.
+SBY  5:47:08 [reports/sby/property3_broken] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/property3_exclusive_owner/property.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/reports/sby/property3_broken/src/property.sv'.
+SBY  5:47:08 [reports/sby/property3_broken] engine_0: smtbmc boolector
+SBY  5:47:08 [reports/sby/property3_broken] base: starting process "cd reports/sby/property3_broken/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  5:47:08 [reports/sby/property3_broken] base: finished (returncode=0)
+SBY  5:47:08 [reports/sby/property3_broken] prep: starting process "cd reports/sby/property3_broken/model; yosys -ql design_prep.log design_prep.ys"
+SBY  5:47:08 [reports/sby/property3_broken] prep: finished (returncode=0)
+SBY  5:47:08 [reports/sby/property3_broken] smt2: starting process "cd reports/sby/property3_broken/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY  5:47:08 [reports/sby/property3_broken] smt2: finished (returncode=0)
+SBY  5:47:08 [reports/sby/property3_broken] engine_0: starting process "cd reports/sby/property3_broken; yosys-smtbmc -s boolector --presat --unroll --noprogress -t 16  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY  5:47:08 [reports/sby/property3_broken] engine_0: ##   0:00:00  Solver: boolector
+SBY  5:47:08 [reports/sby/property3_broken] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY  5:47:08 [reports/sby/property3_broken] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY  5:47:08 [reports/sby/property3_broken] engine_0: ##   0:00:00  Checking assumptions in step 1..
+SBY  5:47:08 [reports/sby/property3_broken] engine_0: ##   0:00:00  Checking assertions in step 1..
+SBY  5:47:08 [reports/sby/property3_broken] engine_0: ##   0:00:00  BMC failed!
+SBY  5:47:08 [reports/sby/property3_broken] engine_0: ##   0:00:00  Assert failed in directory_exclusive_owner: directory_exclusive_owner_invariant_assert
+SBY  5:47:08 [reports/sby/property3_broken] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace.vcd
+SBY  5:47:08 [reports/sby/property3_broken] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace_tb.v
+SBY  5:47:08 [reports/sby/property3_broken] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace.smtc
+SBY  5:47:08 [reports/sby/property3_broken] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace.yw
+SBY  5:47:08 [reports/sby/property3_broken] engine_0: ##   0:00:00  Status: failed
+SBY  5:47:08 [reports/sby/property3_broken] engine_0: finished (returncode=1)
+SBY  5:47:08 [reports/sby/property3_broken] engine_0: Status returned by engine: FAIL
+SBY  5:47:08 [reports/sby/property3_broken] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  5:47:08 [reports/sby/property3_broken] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  5:47:08 [reports/sby/property3_broken] summary: engine_0 (smtbmc boolector) returned FAIL
+SBY  5:47:08 [reports/sby/property3_broken] summary: counterexample trace: reports/sby/property3_broken/engine_0/trace.vcd
+SBY  5:47:08 [reports/sby/property3_broken] summary:   failed assertion directory_exclusive_owner.directory_exclusive_owner_invariant_assert at property.sv:19.9-20.45 step 1
+SBY  5:47:08 [reports/sby/property3_broken] DONE (FAIL, rc=2)

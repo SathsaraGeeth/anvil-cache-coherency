@@ -1,7 +1,0 @@
-# running in report_sby/property3_broken/src/
-read_slang --top directory_exclusive_owner -D FORMAL -D FORMAL_EXCLUSIVE_OWNER -D FORMAL_SCOREBOARD -D DUMB_COMPILER -D SYMBIYOSYS_COMPATIBLE -D KILL_EXCLUSIVE_OWNER -I . core_pkg.sv coherency_pkg.sv cache_pkg.sv interface_pkg.sv directory_pkg.sv directory.sv directory_exclusive_owner.sv
-prep -top directory_exclusive_owner
-hierarchy -smtcheck
-rename -witness
-write_jny -no-connections ../model/design.json
-write_rtlil ../model/design.il

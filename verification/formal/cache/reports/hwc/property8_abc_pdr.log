@@ -1,0 +1,6 @@
+SBY 15:21:50 [report_sby/property8_abc_pdr] Removing directory '/mnt/fileserver/prj/memory_system/verification/formal/cache/report_sby/property8_abc_pdr'.
+SBY 15:21:50 [report_sby/property8_abc_pdr] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/../../../rtl/common/core_pkg.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/report_sby/property8_abc_pdr/src/core_pkg.sv'.
+SBY 15:21:50 [report_sby/property8_abc_pdr] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/env/directory_fair_coi.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/report_sby/property8_abc_pdr/src/directory_fair_coi.sv'.
+SBY 15:21:50 [report_sby/property8_abc_pdr] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/properties/directory_fair_properties.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/report_sby/property8_abc_pdr/src/directory_fair_properties.sv'.
+SBY 15:21:50 [report_sby/property8_abc_pdr] engine_0: abc pdr
+SBY 15:21:50 [report_sby/property8_abc_pdr] ERROR: Invalid engine 'abc' for live mode.

@@ -1,7 +1,6 @@
 # Optional HWC Docker environment
 
-This image is the delivery mechanism for the optional, non-open-source HWC
-formal route. It packages HWC, Pono/Spot, OSS CAD Suite (SymbiYosys, Yosys with
+This packages HWC, Pono/Spot, OSS CAD Suite (SymbiYosys, Yosys with
 `read_slang`, Boolector, and `yosys-smtbmc`), Verilator, Icarus, Python/Cocotb,
 compilers, and LaTeX. Project-specific tools are vendored in
 `tools/docker/vendor/`.

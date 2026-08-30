@@ -1,0 +1,17 @@
+[options]
+# Property 8 is an unbounded temporal fairness property, so this is the only
+# semantically valid SymbiYosys mode for the experiment.
+mode live
+depth 80
+
+[engines]
+abc pdr
+
+[script]
+read_slang --top directory_fair_coi -D FORMAL -D FORMAL_FAIR -D SYMBIYOSYS_COMPATIBLE -I . core_pkg.sv directory_fair_coi.sv
+prep -top directory_fair_coi
+
+[files]
+../../../rtl/common/core_pkg.sv
+env/directory_fair_coi.sv
+properties/directory_fair_properties.sv

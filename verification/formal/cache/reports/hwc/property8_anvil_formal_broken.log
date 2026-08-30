@@ -1,0 +1,95 @@
+Top level design units:
+    fairness_anvil
+
+[formal] task: liveness
+[formal] route: pdr (validated manual override)
+[formal] engine: IC3/PDR
+[formal] property: client0_service_fairness_anvil
+[formal] solver: Pono over generated BTOR2
+[formal] transition system: /tmp/eirc-formal-Xxhdzh.btor2
+Starting static cone-of-influence (COI) analysis:
+  - input variables: 0
+  - state variables: 22
+  - constraints: 5
+COI analysis
+COI analysis: constraints
+COI analysis: next-state functions, iteration 1
+COI analysis: next-state functions, iteration 2
+COI analysis completed: 0 remaining input variables, 0 original
+COI analysis completed: 20 remaining state variables, 22 original
+COI analysis note: state variables occurring in init will not be removed from system
+k-liveness counter 1
+Checking if initial states satisfy property
+Checking if property can be violated in one-step
+Blocking phase at frame 2
+Propagation phase at frame 2
+Blocking phase at frame 3
+Propagation phase at frame 3
+Blocking phase at frame 4
+Propagation phase at frame 4
+Blocking phase at frame 5
+BMC bound_start_: 0 
+BMC bound_step_: 1 
+
+BMC checking at bound: 0
+  BMC check at bound 0 unsatisfiable
+
+BMC checking at bound: 1
+  BMC check at bound 1 unsatisfiable
+
+BMC checking at bound: 2
+  BMC check at bound 2 unsatisfiable
+
+BMC checking at bound: 3
+  BMC check at bound 3 unsatisfiable
+
+BMC checking at bound: 4
+  BMC check at bound 4 unsatisfiable
+
+BMC checking at bound: 5
+  BMC check at bound 5 unsatisfiable
+
+BMC checking at bound: 6
+  BMC check at bound 6 unsatisfiable
+k-liveness counter 2
+Checking if initial states satisfy property
+Checking if property can be violated in one-step
+Blocking phase at frame 2
+Propagation phase at frame 2
+Blocking phase at frame 3
+Propagation phase at frame 3
+Blocking phase at frame 4
+Propagation phase at frame 4
+Blocking phase at frame 5
+Propagation phase at frame 5
+Blocking phase at frame 6
+Propagation phase at frame 6
+Blocking phase at frame 7
+Propagation phase at frame 7
+Blocking phase at frame 8
+BMC bound_start_: 0 
+BMC bound_step_: 1 
+
+BMC checking at bound: 0
+
+BMC checking at bound: 1
+
+BMC checking at bound: 2
+
+BMC checking at bound: 3
+
+BMC checking at bound: 4
+
+BMC checking at bound: 5
+
+BMC checking at bound: 6
+
+BMC checking at bound: 7
+  BMC check at bound 7 unsatisfiable
+
+BMC checking at bound: 8
+  BMC check at bound 8 satisfiable
+sat
+j0
+[formal] result: FAILED (depth 80)
+hwc: /mnt/fileserver/prj/memory_system/verification/formal/cache/scripts/run_fairness_anvil.tcl:7: prove failed

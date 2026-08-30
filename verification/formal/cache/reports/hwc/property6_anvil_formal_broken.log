@@ -1,0 +1,117 @@
+Top level design units:
+    transient_state_anvil
+
+[formal] task: safety
+[formal] route: bmc (validated manual override)
+[formal] engine: BMC
+[formal] property: retained_transaction_stable_anvil
+[formal] solver: Pono over generated BTOR2
+[formal] transition system: /tmp/eirc-formal-4owMcu.btor2
+Solving property: term240
+Starting static cone-of-influence (COI) analysis:
+  - input variables: 1
+  - state variables: 21
+  - constraints: 5
+COI analysis
+COI analysis: constraints
+COI analysis: next-state functions, iteration 1
+COI analysis: next-state functions, iteration 2
+COI analysis completed: 1 remaining input variables, 1 original
+COI analysis completed: 20 remaining state variables, 21 original
+COI analysis note: state variables occurring in init will not be removed from system
+BMC bound_start_: 0 
+BMC bound_step_: 16 
+
+BMC checking at bound: 0
+  BMC check at bound 0 unsatisfiable
+
+BMC checking at bound: 16
+  BMC check at bound 16 satisfiable
+sat
+b0
+#0
+1 0 transient_state_anvil.f_past_valid@0
+2 0 transient_state_anvil.f_issued@0
+3 0 transient_state_anvil.i_clk_prev@0
+4 0 transient_state_anvil.i_rst_n_prev@0
+5 0 transient_state_anvil.dut._thread_0_event_syncstate_6_q@0
+6 0 transient_state_anvil.dut._thread_0_event_syncstate_8_q@0
+7 0 transient_state_anvil.dut._thread_0_event_counter_11_1_q@0
+8 0 transient_state_anvil.dut.waiting_q@0
+10 0 transient_state_anvil.dut._thread_0_event_counter_10_1_q@0
+11 0000000000000000000000000000000000000000000000000000000000000000000000000 transient_state_anvil.dut.current_request_q@0
+12 0 transient_state_anvil.dut._init_0@0
+13 0 transient_state_anvil.dut.clk_i_prev@0
+14 0 transient_state_anvil.dut.rst_ni_prev@0
+15 0 retained_transaction_stable_anvil.clock_previous@0
+@0
+0 0 i_clk@0
+1 0 i_rst_n@0
+2 0000000000000000000000000000000000000000000000000000000000000000000000000 f_req@0
+@1
+0 1 i_clk@1
+1 0 i_rst_n@1
+2 0000000000000000000000000000000000000000000000000000000000000000000000000 f_req@1
+@2
+0 0 i_clk@2
+1 1 i_rst_n@2
+2 0000000000000000000000000000000000000000000000000000000000000000000000000 f_req@2
+@3
+0 1 i_clk@3
+1 1 i_rst_n@3
+2 0000000000000000000000000000000000000000000000000000000000000000000000000 f_req@3
+@4
+0 0 i_clk@4
+1 1 i_rst_n@4
+2 0000000000000000000000000000000000000000000000000000000000000000000000000 f_req@4
+@5
+0 1 i_clk@5
+1 1 i_rst_n@5
+2 0000000000000000000000000000000000000000000000000000000000000000000000000 f_req@5
+@6
+0 0 i_clk@6
+1 1 i_rst_n@6
+2 0000000000000000000000000000000000000000000000000000000000000000000000000 f_req@6
+@7
+0 1 i_clk@7
+1 1 i_rst_n@7
+2 0000000000000000000000000000000000000000000000000000000000000000000000000 f_req@7
+@8
+0 0 i_clk@8
+1 1 i_rst_n@8
+2 0000000000000000000000000000000000000000000000000000000000000000000000000 f_req@8
+@9
+0 1 i_clk@9
+1 1 i_rst_n@9
+2 0000000000000000000000000000000000000000000000000000000000000000000000000 f_req@9
+@10
+0 0 i_clk@10
+1 1 i_rst_n@10
+2 0000000000000000000000000000000000000000000000000000000000000000000000000 f_req@10
+@11
+0 1 i_clk@11
+1 1 i_rst_n@11
+2 0000000000000000000000000000000000000000000000000000000000000000000000000 f_req@11
+@12
+0 0 i_clk@12
+1 1 i_rst_n@12
+2 0000000000000000000000000000000000000000000000000000000000000000000000000 f_req@12
+@13
+0 1 i_clk@13
+1 1 i_rst_n@13
+2 0000000000000000000000000000000000000000000000000000000000000000000000000 f_req@13
+@14
+0 0 i_clk@14
+1 1 i_rst_n@14
+2 0000000000000000000000000000000000000000000000000000000000000000000000000 f_req@14
+@15
+0 1 i_clk@15
+1 1 i_rst_n@15
+2 0000000000000000000000000000000000000000000000000000000000000000000000000 f_req@15
+@16
+0 0 i_clk@16
+1 1 i_rst_n@16
+2 0000000000000000000000000000000000000000000000000000000000000000000000000 f_req@16
+.
+[formal] result: FAILED (depth 16)
+hwc: /mnt/fileserver/prj/memory_system/verification/formal/cache/scripts/run_transient_state_anvil.tcl:7: prove failed

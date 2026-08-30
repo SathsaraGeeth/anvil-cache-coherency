@@ -116,9 +116,9 @@ CPURequest(client=0, address=0x900)
 cycle   1: cache.p0.s1 request [line=I]
 cycle   3: cache.p0.s3 hit/miss [line=I]
 cycle   7: directory.p0.s1 lookup [hit=1, snoop=1]
-cycle   8: directory.p1.s1 snoop
-cycle   9: directory.p1.s2 wait ack
-cycle  13: directory.p1.s3 grant
+cycle   8: directory.p0.s3 snoop
+cycle   9: directory.p0.s4 wait ack
+cycle  13: directory.p0.s5 snoop grant
 cycle  14: cache.p4 coherence response
 cycle  19: cache.p6 CPU response         Latency: 19 cycles
 \end{lstlisting}
@@ -129,16 +129,17 @@ Writing the other word transfers ownership back:
 CPURequest(client=1, address=0x908)
 cycle   3: cache.p0.s3 hit/miss [line=I]
 cycle   7: directory.p0.s1 lookup [hit=1, snoop=1]
-cycle   8: directory.p1.s1 snoop
-cycle   9: directory.p1.s2 wait ack
-cycle  13: directory.p1.s3 grant
+cycle   8: directory.p0.s3 snoop
+cycle   9: directory.p0.s4 wait ack
+cycle  13: directory.p0.s5 snoop grant
 cycle  19: cache.p6 CPU response          Latency: 19 cycles
 \end{lstlisting}
 
-After this, client 0 owns the line again:
+Client 1 now owns the line in M state. Client 0's read causes read sharing:
 
 \begin{lstlisting}[language={}]
-CPURequest(client=0, address=0x908)   Latency: 4 cycles
+load 0 0x900 -> 0x33   (M -> S in client 1; client 0 receives S)
+load 0 0x908 -> 0x44   (shared-cache hit)
 \end{lstlisting}
 
 This is \emph{false sharing}. The clients modify independent words, but because coherence is tracked at line granularity, the complete 64-byte line repeatedly changes ownership. This creates unnecessary snoops, invalidations, and ownership transfers, and can substantially reduce performance in highly parallel and HPC workloads.
@@ -315,62 +316,112 @@ and type system and what does not. That discussion is not repeated here.
 For complete formal verification details, read this document~\cite{full_formal}.
 Formal proof results, simulation results for deliberately broken designs, 
 and reproduction information are collected in ~\cite{formal_reports,sim_reports}.
-Property-specific cone-of-influence reductions and abstractions are implemented in
-the property-specific files under \texttt{env/} and \texttt{env\_anvil/}.
-Environmental assumptions and formal harnesses are kept alongside those reduced
-models. Assertions and cover properties are under \texttt{properties/}. The
-exact filenames for each property are listed in the formal README.
+Property-specific cone-of-influence reductions, assumptions, harnesses, and
+assertions are kept together in the corresponding \texttt{property*/}
+directory. The exact filenames for each property are listed in the formal README.
 For complete reproduction details, see this README~\cite{formal_readme}.
 
 \subsection{Safety Specification and Fault Experiments}
 
-Four representative safety properties from~\cite{full_formal} are summarized
-below.
+The ten checked properties from~\cite{full_formal} are summarized below.
 
-1. Property 3: Directory exclusive owner invariant
+\begin{enumerate}
+\item \textbf{Property 1: request mutual exclusion}
+\[
+G\bigl(\neg(accept_0 \land accept_1)\bigr).
+\]
+The shared directory admits at most one cache request in a cycle.
+
+\item \textbf{Property 2: unique outstanding-line reservation}
+\[
+G\bigl(\neg(reserve_0 \land reserve_1)\bigr).
+\]
+Two concurrent transactions cannot reserve the same cache line.
+
+\item \textbf{Property 3: directory exclusive-owner invariant}
 \[
 G\left(\bigwedge_e \neg(owner_e \land sharers_e)\right).
 \]
-where \(e\) ranges over all directory entries. A valid directory entry cannot
+Here, \(e\) ranges over all directory entries. A valid directory entry cannot
 simultaneously name an exclusive owner and one or more sharers.
 
-
-2. Property 5b
-\[
-G\bigl(write\_commit \Rightarrow
-      (line\_state=M \lor line\_state=E)\bigr).
-\]
-Only the Modified and Exclusive states grant write permission.
-
-
-3. Property 5a
+\item \textbf{Property 4: matching snoop acknowledgement}
 \[
 \begin{aligned}
-G\bigl((valid \land \neg ready)
-&\Rightarrow X(valid \\
+G(snoop\_complete &\Rightarrow ack\_match) \\
+{}\land\ G(conflicting\_grant &\Rightarrow Y\,ack\_match).
+\end{aligned}
+\]
+A snoop completes only on its matching acknowledgement, and a conflicting
+grant follows that acknowledgement.
+
+\item \textbf{Property 5a: interface stability}
+\[
+\begin{aligned}
+G\bigl((valid \land \neg ready) \Rightarrow {}&X(valid \\
 &\land payload_{next}=payload)\bigr).
 \end{aligned}
 \]
 A stalled ready/valid channel retains its valid bit and complete payload.
 
-
-4. Property 7
+\item \textbf{Property 5b: writable-state permission}
 \[
 \begin{aligned}
-G\bigl((read\_complete \land latest\_write\_valid)
-&\Rightarrow read\_data \\
-&= latest\_write\bigr).
+G\bigl(write\_commit \Rightarrow {}&
+      (line\_state=M \\
+      &\lor line\_state=E)\bigr).
+\end{aligned}
+\]
+Only the Modified and Exclusive states grant write permission.
+
+\item \textbf{Property 6: transient-state stability}
+\[
+G(stalled\_transaction \Rightarrow X\,same\_transaction).
+\]
+An in-flight cache transaction keeps its address, requester, and transaction ID
+until it advances.
+
+\item \textbf{Property 7: latest coherent read}
+\[
+\begin{aligned}
+G\bigl((read\_complete
+&\land latest\_write\_valid) \\
+&\Rightarrow read\_data=latest\_write\bigr).
 \end{aligned}
 \]
 Once an observed line has been written, a completed read of that line returns
-the latest coherent value.
+the latest coherent value. A shadow register tracks the latest write.
 
-These four cover the following aspects of the coherency controller:
-directory ownership state, local cache permission, handshake synchronization,
-behavior, and end-to-end data. Transaction-level ACK/grant ordering is checked
-separately by Property 4.
+\item \textbf{Property 8: arbitration fairness}
+\[
+GF(request_i)\Rightarrow GF(accept_i).
+\]
 
-These properties are safety properties / invariants: any violating trace has a
+\item \textbf{Property 9: request-type justice}
+\[
+\begin{aligned}
+FG(uncacheable\_request)
+&\Rightarrow {}\\
+&GF(uncacheable\_accept).
+\end{aligned}
+\]
+A continuously pending uncacheable request is eventually admitted.
+
+\item \textbf{Property 10: GETS/GETM response progress}
+\[
+G(accepted\_get \Rightarrow F\,matching\_response).
+\]
+Every accepted coherent read or ownership request receives its matching response.
+\end{enumerate}
+
+
+Together, these cover admission, line reservation, ownership, snoop ordering,
+interface stability, write permission, transient state, read data, fairness,
+and response progress.
+
+
+
+Safety properties / invariants: any violating trace has a
 finite bad prefix after which the violation cannot be repaired. 
 
 For a safety property \(P_{\mathrm{safe}}\),
@@ -381,59 +432,114 @@ TS \models P_{\mathrm{safe}}
 \mathrm{BadPref}(P_{\mathrm{safe}}) = \varnothing.
 \]
 
-These safety properties can be checked efficiently with bounded model checking
-(BMC).
+These safety properties can be disproved efficiently with bounded model checking
+(BMC), but to prove need something like k-induction or IC3.
+
+That is in practice, BMC is useful as an initial bug finding step before attempting a full proof.
+
+
+Properties 1--7 are safety properties. Property 8 is a fairness property and
+its unbounded form is outside the scope of the current SymbiYosys live flow.
+SymbiYosys supports BMC, $k$-induction, and ABC-PDR for safety, but not
+ABC-PDR in live mode:
+
+\begin{verbatim}
+ERROR: Invalid engine 'abc' for live mode.
+\end{verbatim}
+
+Still, we can check a bounded version using a monitor.
+
+\[
+wait_i(t+1)=
+\begin{cases}
+0, & service_i(t)\lor \neg request_i(t),\\
+wait_i(t)+1, & request_i(t)\land \neg service_i(t).
+\end{cases}
+\]
+
+Instead of the original unbounded property
+
+\[
+TS \models GF(request_i)\Rightarrow GF(service_i),
+\]
+
+for some finite bound $N$, say $N=8$, we check
+
+\[
+TS \models G(wait_i < N).
+\]
+
+This is not equivalent to the original fairness property, but it is a safety property because $wait_i=N$ gives a finite bad prefix. We can therefore use BMC, $k$-induction, or ABC-PDR. In English, a continuously waiting request must be serviced within $N=8$ cycles.
+
+A PDR-based run for this bounded property is recorded with the other formal
+results~\cite{bounded_pdr_report}.
+
 
 \begin{table*}[!t]
 \caption{Summarized results: fault-injection experiments for all checked properties}
 \label{tab:property-summary}
 \centering
-\scriptsize
-\renewcommand{\arraystretch}{0.88}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.09\textwidth}Y Y Y Y Y@{}}
+\footnotesize
+\renewcommand{\arraystretch}{0.84}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.10\textwidth}Y Y Y Y Y@{}}
 \toprule
 \textbf{Property} & \textbf{Fault 1} & \textbf{Fault 2} &
 \textbf{Fault 3} & \textbf{Detects} & \textbf{Anvil compiler} \\
 \midrule
 1: mutual exclusion & Allows both request ports to handshake (failed, depth
 8). & Not used. & Not used. & Double admission and response loss. & Rejects fault 1 \\
+\midrule
 2: same-line reservation & Admits a request for an occupied line (failed,
 depth 8). & Not used. & Not used. & Same-line races and stale permissions. & Does not reject \\
+\midrule
 3: exclusive owner & Leaves sharers set on exclusive grant (failed, depth
 16). & Re-adds requester as a sharer (failed, depth 16). & Writes the sharer
-record twice (compiler rejected). & Owner/sharer conflicts and stale copies.
+record twice. & Owner/sharer conflicts and stale copies.
 & Rejects fault 3 \\
+\midrule
 4: matching ACK & Drops ACK identity checks (failed, depth 8). & Grants before
 ACK in Anvil (failed, depth 12). & Not used. & Wrong ACK completes a transaction.
 & Does not reject \\
+\midrule
 5a: interface stability & Changes payload while stalled (failed, depth 8).
 & Drops \texttt{VALID} while stalled (failed, depth 8). & Writes a borrowed
-response register (compiler rejected). & Backpressure corruption and dropped
+response register. & Backpressure corruption and dropped
 transactions. & Rejects fault 3 \\
+\midrule
 5b: writable state & Removes the E/M write-permission gate (failed, depth 24).
 & Commits a write in Shared state (failed, depth 24). & Bypasses the permission
-path (compiler rejected). & Illegal writes, missed invalidations, divergent
+path. & Illegal writes, missed invalidations, divergent
 copies. & Rejects fault 3 \\
+\midrule
 6: transient state & Changes a held snoop ID (failed, depth 8). & Changes the
 held Anvil ID (failed, depth 16). & Not used. & Wrong response correlation and routing.
 & Does not reject \\
+\midrule
 7: latest coherent read & Flips a forwarded-data bit (failed, depth 8).
 & Returns the previous write value (failed, depth 8). & Allows unordered
-same-cycle read/write service (compiler rejected). & Stale or corrupted reads.
+same-cycle read/write service. & Stale or corrupted reads.
 & Rejects fault 3 \\
+\midrule
 8: arbitration fairness & Replaces round-robin with bias (failed, depth 80).
 & Uses fixed priority in Anvil (failed, bound 8). & Not used. & Client starvation.
 & Does not reject \\
-9: request-type fairness & Lets cacheable traffic bypass a pending lock
+\midrule
+9: request-type justice & Lets cacheable traffic bypass a pending lock
 (failed, bound 14). & Not used. & Not used. & Bus-lock starvation. & Not applicable \\
+\midrule
 10: request progress & Suppresses directory response \texttt{VALID}
 (failed, bound 6). & Suppresses Anvil GETS/GETM response (failed, bound 8).
 & Not used. & Lost responses and stalled transactions. & Does not reject \\
 \bottomrule
 \end{tabularx}
+\vspace{-6pt}
 \end{table*}
 
-\subsection{Can Anvil Type and Borrow Checking Detect These Faults?}
+
+
+
+\subsection{Can Anvil Type and Borrow Checking Detect These Property Violations?}
 Not in general. These properties describe protocol semantics, which are outside
 the scope of Anvil's type and borrow rules. The relevant question is whether a
 particular faulty implementation also violates a language-level ownership or
@@ -443,34 +549,43 @@ checking is required, as summarized in Table~\ref{tab:property-summary}.
 
 
 
-
-
-
-
 \subsection{Performance Considerations}
 
-The control paths are intentionally conservative and use explicit handshakes and backpressure throughout the SV design. This simplifies reasoning and verification, but it may introduce unnecessary synchronization and long combinational READY paths. If the design were taken through synthesis, static timing analysis, and performance optimization, some of these handshakes could be simplified or retimed once their safety has been formally established.
-The current channels between the cache, directory, and top-level components behave as cap(0) channels, i.e., synchronization occurs directly through the handshake, with no intermediate storage. For long interconnects, these combinational paths should be broken by inserting cap(1) or cap(2) elastic buffers. A common implementation is a skid buffer, which temporarily captures a transaction while backpressure propagates upstream and therefore breaks the long combinational READY chain.
-When two communicating processes have substantially different production and consumption rates, a deeper finite capacity channel can absorb temporary or bursty rate mismatch. A FIFO with capacity greater than zero is therefore commonly used in decoupled interfaces such as AXI.
-These transformations change the channel capacity and timing but not its logical transaction semantics. Consequently, most of the safety and transaction-level properties remain applicable, although properties that depend on exact cycle relationships may require corresponding timing adjustments.
+The SV design uses conservative handshakes and backpressure, which simplifies 
+verification but can create long combinational READY paths. 
+The current interfaces effectively behave as cap(0) channels, 
+with direct synchronization and no intermediate storage. 
+For longer interconnects, cap(1) or cap(2) elastic buffers, such as skid buffers, 
+can break these READY chains, while deeper FIFOs can absorb temporary rate mismatches.
 
 
 \section{Anvil}
+Anvil provides a safe timing model
+\cite{anvil_paper}
+that can catch many timing errors
+before formal verification,
+often with much lower cost than proving
+the same properties on large RTL models.
+Early timing checks can also reduce
+unnecessary synchronization and buffering.
 
-Anvil provides a source-level timing model as described in
-\cite{anvil_paper}. This allows many timing errors to be identified well before
-the formal-verification stage and at much lower computational cost. Proving the
-same properties formally in a large RTL design can require careful
-cone-of-influence reduction, abstraction design, and significant memory,
-especially when the problem becomes a liveness or fairness property. Early
-timing checking can also avoid unnecessarily conservative synchronization or
-buffering decisions and the associated performance cost.
+% Anvil provides a safte timing model as described in
+% \cite{anvil_paper}. This allows many timing errors to be identified well before
+% the formal-verification stage and at much lower computational cost, compared
+% to 
+% Proving the
+% same properties formally in a large RTL design can require careful
+% cone-of-influence reduction, abstraction design, and significant memory,
+% especially when the problem becomes a liveness or fairness property. 
+% Early
+% timing checking can also avoid unnecessarily conservative synchronization or
+% buffering decisions and the associated performance cost.
 
 The channel--process--thread model is also elegant and maps naturally to
 hardware structures such as queues, decoupled pipelines, and interconnect
 transactions. However, expecting the type system to detect arbitrary
-high-level protocol violations is unrealistic. Semantic properties still require explicit
-verification.
+high-level protocol violations is unrealistic. 
+Semantic properties still require explicit verification.
 
 \subsection{Limitations}
 
@@ -478,8 +593,7 @@ The current toolchain is not seamless when integrating Anvil with an existing
 SystemVerilog design. The generated ready/valid handshakes must first be
 understood from the channel declaration and then connected using an adapter
 around the generated RTL. This is workable, but moves part of the interface
-design outside the Anvil program. Compiler diagnostics could also be more
-verbose when a timing or borrow error occurs.
+design outside the Anvil program.
 
 Several fundamental hardware constructs are currently missing or fixed:
 tri-state values, level-sensitive latches, and explicit positive- or
@@ -493,50 +607,45 @@ asynchronous reset.
 \subsection{Possible Improvements}
 
 A useful extension would be to make the clocking event explicit at the process
-or channel boundary. Two processes currently communicate using a channel such
-as:
+or channel boundary. 
 
-\begin{lstlisting}[language={}]
-chan cache_directory_ch {
-    left  from_top : (req@#1) @dyn-@dyn,
-    right to_inner : (rsp@#1) @#1-@dyn
-}
-\end{lstlisting}
+% Two processes currently communicate using a channel such
+% as:
 
-Conceptually, this could be extended with an explicit synchronization event:
+% \begin{lstlisting}[language={}]
+% chan cache_directory_ch {
+%     left  from_top : (req@#1) @dyn-@dyn,
+%     right to_inner : (rsp@#1) @#1-@dyn
+% }
+% \end{lstlisting}
 
-\begin{lstlisting}[language={}]
-type clk_edge_t = logic[1];
+% Conceptually, this could be extended with an explicit synchronization event:
 
-chan cache_directory_ch(sync_event: clk_edge_t) {
-    left  from_top : (req@#1) @dyn-@dyn,
-    right to_inner : (rsp@#1) @#1-@dyn
-}
-\end{lstlisting}
+% \begin{lstlisting}[language={}]
+% type clk_edge_t = logic[1];
 
-The compiler currently effectively chooses the positive clock edge
-automatically. Making the event explicit would allow posedge,
-negedge, and different clock-domain processes to be represented directly.
-A single process could still belong to one event domain; behavior on both edges
-could be expressed using separate communicating processes.
+% chan cache_directory_ch(sync_event: clk_edge_t) {
+%     left  from_top : (req@#1) @dyn-@dyn,
+%     right to_inner : (rsp@#1) @#1-@dyn
+% }
+% \end{lstlisting}
 
-The main cost is increased event-graph complexity. Clock events and
-cross-domain relationships would become part of the timing graph, so compiler
-passes would be needed to simplify the graph where possible.
+% The compiler currently effectively chooses the positive clock edge
+% automatically. Making the event explicit would allow posedge,
+% negedge, and different clock-domain processes to be represented directly.
+% A single process could still belong to one event domain; behavior on both edges
+% could be expressed using separate communicating processes.
 
-Synchronous reset is comparatively straightforward: reset or enable can be
-made an explicit process input instead of being inferred. Asynchronous reset is
-more difficult.
+% The main cost is increased event-graph complexity. Clock events and
+% cross-domain relationships would become part of the timing graph, so compiler
+% passes would be needed to simplify the graph where possible.
 
-
-
-
-
-
-
+% Synchronous reset is comparatively straightforward: reset or enable can be
+% made an explicit process input instead of being inferred. Asynchronous reset is
+% more difficult.
 \begin{thebibliography}{10}
 \raggedright
-\scriptsize
+\fontsize{5.4pt}{5.8pt}\selectfont
 
 \bibitem{amd_apm_vol2}
 AMD,
@@ -589,6 +698,12 @@ UVM reports:
 \bibitem{formal_reports}
 Formal-verification reports:
 \url{verification/formal/cache/reports/}.
+
+\bibitem{bounded_pdr_report}
+SymbiYosys ABC-PDR report for the bounded Property~8 monitor:
+\url{verification/formal/cache/reports/property8_bounded_abc_pdr.log};
+the corresponding work directory is under
+\url{verification/formal/cache/report_sby/}.
 
 \bibitem{formal_workspace}
 Formal-verification workspace:

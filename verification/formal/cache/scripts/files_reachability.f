@@ -1,8 +1,8 @@
 +incdir+../../../../rtl/coherency
-+incdir+../env
-+incdir+../properties
++incdir+../reachability
++incdir+../reachability/sv
 ../../../../rtl/common/core_pkg.sv
 ../../../../rtl/coherency/coherency_pkg.sv
 ../../../../rtl/cache/cache_pkg.sv
 ../../../../rtl/common/interface_pkg.sv
-../env/directory_reachability.sv
+../reachability/sv/harness.sv

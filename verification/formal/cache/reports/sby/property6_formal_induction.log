@@ -1,0 +1,50 @@
+=== property6: SymbiYosys k-induction ===
+SBY  5:47:12 [reports/sby/property6_induction] Removing directory '/mnt/fileserver/prj/memory_system/verification/formal/cache/reports/sby/property6_induction'.
+SBY  5:47:12 [reports/sby/property6_induction] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/../../../rtl/common/core_pkg.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/reports/sby/property6_induction/src/core_pkg.sv'.
+SBY  5:47:12 [reports/sby/property6_induction] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/property6_transient_state/sv/harness.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/reports/sby/property6_induction/src/harness.sv'.
+SBY  5:47:12 [reports/sby/property6_induction] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/property6_transient_state/sv/environment.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/reports/sby/property6_induction/src/environment.sv'.
+SBY  5:47:12 [reports/sby/property6_induction] Copy '/mnt/fileserver/prj/memory_system/verification/formal/cache/property6_transient_state/property.sv' to '/mnt/fileserver/prj/memory_system/verification/formal/cache/reports/sby/property6_induction/src/property.sv'.
+SBY  5:47:12 [reports/sby/property6_induction] engine_0: smtbmc boolector
+SBY  5:47:12 [reports/sby/property6_induction] base: starting process "cd reports/sby/property6_induction/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  5:47:12 [reports/sby/property6_induction] base: finished (returncode=0)
+SBY  5:47:12 [reports/sby/property6_induction] prep: starting process "cd reports/sby/property6_induction/model; yosys -ql design_prep.log design_prep.ys"
+SBY  5:47:12 [reports/sby/property6_induction] prep: finished (returncode=0)
+SBY  5:47:12 [reports/sby/property6_induction] smt2: starting process "cd reports/sby/property6_induction/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY  5:47:12 [reports/sby/property6_induction] smt2: finished (returncode=0)
+SBY  5:47:12 [reports/sby/property6_induction] engine_0.basecase: starting process "cd reports/sby/property6_induction; yosys-smtbmc -s boolector --presat --unroll --noprogress -t 8  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY  5:47:12 [reports/sby/property6_induction] engine_0.induction: starting process "cd reports/sby/property6_induction; yosys-smtbmc -s boolector --presat --unroll -i --noprogress -t 8  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY  5:47:12 [reports/sby/property6_induction] engine_0.basecase: ##   0:00:00  Solver: boolector
+SBY  5:47:12 [reports/sby/property6_induction] engine_0.induction: ##   0:00:00  Solver: boolector
+SBY  5:47:12 [reports/sby/property6_induction] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY  5:47:12 [reports/sby/property6_induction] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY  5:47:12 [reports/sby/property6_induction] engine_0.induction: ##   0:00:00  Trying induction in step 8..
+SBY  5:47:12 [reports/sby/property6_induction] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY  5:47:12 [reports/sby/property6_induction] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY  5:47:12 [reports/sby/property6_induction] engine_0.induction: ##   0:00:00  Trying induction in step 7..
+SBY  5:47:12 [reports/sby/property6_induction] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY  5:47:12 [reports/sby/property6_induction] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY  5:47:12 [reports/sby/property6_induction] engine_0.induction: ##   0:00:00  Trying induction in step 6..
+SBY  5:47:12 [reports/sby/property6_induction] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
+SBY  5:47:12 [reports/sby/property6_induction] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY  5:47:12 [reports/sby/property6_induction] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
+SBY  5:47:12 [reports/sby/property6_induction] engine_0.induction: ##   0:00:00  Status: passed
+SBY  5:47:12 [reports/sby/property6_induction] engine_0.basecase: ##   0:00:00  Checking assumptions in step 4..
+SBY  5:47:12 [reports/sby/property6_induction] engine_0.basecase: ##   0:00:00  Checking assertions in step 4..
+SBY  5:47:12 [reports/sby/property6_induction] engine_0.basecase: ##   0:00:00  Checking assumptions in step 5..
+SBY  5:47:12 [reports/sby/property6_induction] engine_0.basecase: ##   0:00:00  Checking assertions in step 5..
+SBY  5:47:12 [reports/sby/property6_induction] engine_0.induction: finished (returncode=0)
+SBY  5:47:12 [reports/sby/property6_induction] engine_0.induction: Status returned by engine for induction: pass
+SBY  5:47:12 [reports/sby/property6_induction] engine_0.basecase: ##   0:00:00  Checking assumptions in step 6..
+SBY  5:47:12 [reports/sby/property6_induction] engine_0.basecase: ##   0:00:00  Checking assertions in step 6..
+SBY  5:47:12 [reports/sby/property6_induction] engine_0.basecase: ##   0:00:00  Checking assumptions in step 7..
+SBY  5:47:12 [reports/sby/property6_induction] engine_0.basecase: ##   0:00:00  Checking assertions in step 7..
+SBY  5:47:12 [reports/sby/property6_induction] engine_0.basecase: ##   0:00:00  Status: passed
+SBY  5:47:12 [reports/sby/property6_induction] engine_0.basecase: finished (returncode=0)
+SBY  5:47:12 [reports/sby/property6_induction] engine_0.basecase: Status returned by engine for basecase: pass
+SBY  5:47:12 [reports/sby/property6_induction] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  5:47:12 [reports/sby/property6_induction] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  5:47:12 [reports/sby/property6_induction] summary: engine_0 (smtbmc boolector) returned pass for basecase
+SBY  5:47:12 [reports/sby/property6_induction] summary: engine_0 (smtbmc boolector) returned pass for induction
+SBY  5:47:12 [reports/sby/property6_induction] summary: engine_0 did not produce any traces
+SBY  5:47:12 [reports/sby/property6_induction] summary: successful proof by k-induction.
+SBY  5:47:12 [reports/sby/property6_induction] DONE (PASS, rc=0)

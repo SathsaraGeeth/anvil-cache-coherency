@@ -1,0 +1,24 @@
+{
+  "version": "Yosys Witness Aiger map",
+  "gennerator": "Yosys 0.67+92 (git sha1 30fe16c7f-dirty, Release, Clang /usr/bin/clang++ 18.1.8)",
+  "latch_count": 13,
+  "input_count": 3,
+  "clocks": [
+    {"edge": "posedge", "input": 1, "offset": 0, "path": ["\\i_clk"]}
+  ],
+  "inputs": [
+    {"input": 0, "offset": 0, "path": ["\\i_rst_n"]},
+    {"input": 1, "offset": 0, "path": ["\\i_clk"]}
+  ],
+  "seqs": [],
+  "inits": [
+    {"input": 2, "offset": 0, "path": ["\\r_previous_winner"]}
+  ],
+  "asserts": [
+    ["\\cache_0_service_within_bound_compatible_assert"],
+    ["\\cache_1_service_within_bound_compatible_assert"]
+  ],
+  "assumes": [
+    ["$auto$formalff.cc:987:execute$54"]
+  ]
+}

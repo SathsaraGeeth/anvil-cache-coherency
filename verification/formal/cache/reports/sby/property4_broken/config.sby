@@ -1,0 +1,18 @@
+[options]
+mode bmc
+depth 8
+[engines]
+smtbmc boolector
+[script]
+read_slang --top directory_ack_match -D FORMAL -D FORMAL_MUEXC -D FORMAL_ACK_MATCH -D DUMB_COMPILER -D SYMBIYOSYS_COMPATIBLE -D KILL_SNOOP_ACK_MATCH -I . core_pkg.sv coherency_pkg.sv cache_pkg.sv interface_pkg.sv directory_pkg.sv directory.sv harness.sv
+prep -top directory_ack_match
+[files]
+../../../rtl/common/core_pkg.sv
+../../../rtl/coherency/coherency_pkg.sv
+../../../rtl/cache/cache_pkg.sv
+../../../rtl/common/interface_pkg.sv
+../../../rtl/coherency/directory_pkg.sv
+../../../rtl/coherency/directory.sv
+property4_ack_match/sv/harness.sv
+property4_ack_match/sv/environment.sv
+property4_ack_match/property.sv

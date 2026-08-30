@@ -158,8 +158,10 @@ class MemorySubsystem:
         try:
             for part in path.split("."):
                 if "[" in part:
-                    name, index = part[:-1].split("[")
-                    handle = getattr(handle, name)[int(index)]
+                    name, indexes = part.split("[", 1)
+                    handle = getattr(handle, name)
+                    for index in indexes.rstrip("]").split("]["):
+                        handle = handle[int(index)]
                 else:
                     handle = getattr(handle, part)
             return int(handle.value)
@@ -261,6 +263,53 @@ class MemorySubsystem:
 
         return ", ".join(active) if active else "waiting"
 
+    def cache_line_states(self, address):
+        """Return the MESI state of *address* in both SV caches.
+
+        The trace previously showed only the pipeline stage currently active.
+        Looking up the requested line in the cache metadata lets it also show
+        coherence transitions such as ``c0=M, c1=I`` to ``c0=I, c1=S``.
+        """
+        if self.rtl_impl == "anvil":
+            return None
+
+        # cache_pkg.sv: 64-byte lines, 64 sets, and four ways.
+        line_bytes = 64
+        num_sets = 64
+        num_ways = 4
+        set_index = (address // line_bytes) % num_sets
+        tag = address // (line_bytes * num_sets)
+        states = []
+
+        for client in range(2):
+            cache = f"dut.g_cache[{client}].u_cache"
+            state = "I"
+            for way in range(num_ways):
+                meta = f"{cache}.r_cache_meta[{set_index}][{way}]"
+                # Verilator exports the packed cache_meta_t as one 59-bit
+                # vector: valid | tag[51:0] | state[3:0] | rrpv[1:0].
+                value = self.read_internal(meta)
+                valid = (value >> 58) & 1
+                meta_tag = (value >> 6) & ((1 << 52) - 1)
+                if valid and meta_tag == tag:
+                    state = LINE_STATES.get((value >> 2) & 0xf, "?")
+                    break
+            states.append(f"c{client}={state}")
+        return ", ".join(states)
+
+    def trace_state(self, request):
+        path = self.active_path(request.client)
+        line_states = self.cache_line_states(request.address)
+        if line_states is None:
+            return path
+        return f"{path}; cache-line states [{line_states}]"
+
+    def accepted_trace(self, request):
+        line_states = self.cache_line_states(request.address)
+        if line_states is None:
+            return "CPU request accepted"
+        return f"CPU request accepted; cache-line states [{line_states}]"
+
     def drive_request(self, request, valid):
         client = request.client
         values = {"addr": request.address, "id": request.request_id,
@@ -297,15 +346,15 @@ class MemorySubsystem:
                 outstanding[key] = {
                     "request": active,
                     "start": self.cycle,
-                    "trace": [(0, "CPU request accepted")],
-                    "previous": "CPU request accepted",
+                    "trace": [(0, self.accepted_trace(active))],
+                    "previous": None,
                 }
                 self.signal(active.client, "valid").value = 0
                 active = None
                 wait_start = self.cycle
 
             for item in outstanding.values():
-                state = self.active_path(item["request"].client)
+                state = self.trace_state(item["request"])
                 if state != item["previous"]:
                     item["trace"].append((self.cycle - item["start"], state))
                     item["previous"] = state
@@ -367,12 +416,12 @@ class MemorySubsystem:
                     outstanding[key] = {
                         "request": request,
                         "start": self.cycle,
-                        "trace": [(0, "CPU request accepted")],
-                        "previous": "CPU request accepted",
+                        "trace": [(0, self.accepted_trace(request))],
+                        "previous": None,
                     }
                     self.signal(request.client, "valid").value = 0
             for item in outstanding.values():
-                state = self.active_path(item["request"].client)
+                state = self.trace_state(item["request"])
                 if state != item["previous"]:
                     item["trace"].append((self.cycle - item["start"], state))
                     item["previous"] = state

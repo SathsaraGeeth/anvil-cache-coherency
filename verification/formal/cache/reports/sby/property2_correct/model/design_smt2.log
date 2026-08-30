@@ -1,0 +1,63 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.67+92 (git sha1 30fe16c7f-dirty, Release, Clang /usr/bin/clang++ 18.1.8)
+
+-- Executing script file `design_smt2.ys' --
+
+1. Executing RTLIL frontend.
+Input filename: design_prep.il
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `directory_scoreboard'. Setting top module to directory_scoreboard.
+
+2.1. Analyzing design hierarchy..
+Top module:  \directory_scoreboard
+
+2.2. Analyzing design hierarchy..
+Top module:  \directory_scoreboard
+Removed 0 unused modules.
+Module directory_scoreboard directly or indirectly contains formal properties -> setting "keep" attribute.
+
+3. Executing FORMALFF pass.
+
+4. Executing DFFUNMAP pass (unmap clock enable and synchronous reset from FFs).
+
+5. Printing statistics.
+
+=== directory_scoreboard ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      129 wires
+     7147 wire bits
+       96 public wires
+     6676 public wire bits
+        9 ports
+        9 port bits
+       57 cells
+       13   $anyseq
+        1   $assert
+        1   $assume
+        3   $eq
+        2   $ff
+        8   $logic_and
+        8   $logic_not
+        5   $logic_or
+        1   $mem_v2
+       14   $mux
+        1   $not
+
+6. Executing SMT2 backend.
+
+6.1. Executing BMUXMAP pass.
+
+6.2. Executing DEMUXMAP pass.
+Creating SMT-LIBv2 representation of module directory_scoreboard.
+
+End of script. Logfile hash: 6ea94f8879, time: 0.00s, user: 0.01s, system: 0.00s, MEM: 17.74 MB peak
+Yosys 0.67+92 (git sha1 30fe16c7f-dirty, Release, Clang /usr/bin/clang++ 18.1.8)
+Time spent: 59% 2x write_smt2 (0 sec), 13% 2x read_rtlil (0 sec), ...

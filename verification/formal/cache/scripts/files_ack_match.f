@@ -2,12 +2,12 @@
 +define+FORMAL_MUEXC
 +define+FORMAL_ACK_MATCH
 +define+DUMB_COMPILER
-+incdir+env
-+incdir+properties
++incdir+property4_ack_match
 ../../../rtl/common/core_pkg.sv
 ../../../rtl/coherency/coherency_pkg.sv
 ../../../rtl/cache/cache_pkg.sv
 ../../../rtl/common/interface_pkg.sv
 ../../../rtl/coherency/directory_pkg.sv
 ../../../rtl/coherency/directory.sv
-env/directory_ack_match.sv
+property4_ack_match/sv/harness.sv
++incdir+property4_ack_match

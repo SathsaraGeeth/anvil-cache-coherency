@@ -1,0 +1,32 @@
+Top level design units:
+    write_state_anvil
+
+[formal] task: safety
+[formal] route: bmc (validated manual override)
+[formal] engine: BMC
+[formal] property: write_requires_writable_state_anvil
+[formal] solver: Pono over generated BTOR2
+[formal] transition system: /tmp/eirc-formal-FDYQsd.btor2
+Solving property: term168
+Starting static cone-of-influence (COI) analysis:
+  - input variables: 2
+  - state variables: 16
+  - constraints: 3
+COI analysis
+COI analysis: constraints
+COI analysis: next-state functions, iteration 1
+COI analysis: next-state functions, iteration 2
+COI analysis completed: 2 remaining input variables, 2 original
+COI analysis completed: 15 remaining state variables, 16 original
+COI analysis note: state variables occurring in init will not be removed from system
+BMC bound_start_: 0 
+BMC bound_step_: 12 
+
+BMC checking at bound: 0
+  BMC check at bound 0 unsatisfiable
+
+BMC checking at bound: 12
+  BMC check at bound 12 unsatisfiable
+unknown
+b0
+[formal] result: PASSED_BOUND (depth 12)

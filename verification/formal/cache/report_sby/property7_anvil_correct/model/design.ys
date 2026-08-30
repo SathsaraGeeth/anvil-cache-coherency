@@ -1,8 +1,0 @@
-# running in report_sby/property7_anvil_correct/src/
-read_slang --top latest_write_anvil -D FORMAL -D SYMBIYOSYS_COMPATIBLE -I . latest_write.sv.anvil.sv latest_write_anvil.sv
-prep -top latest_write_anvil
-
-hierarchy -smtcheck
-rename -witness
-write_jny -no-connections ../model/design.json
-write_rtlil ../model/design.il

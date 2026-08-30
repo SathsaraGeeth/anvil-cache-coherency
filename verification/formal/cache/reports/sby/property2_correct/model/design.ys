@@ -1,0 +1,7 @@
+# running in reports/sby/property2_correct/src/
+read_slang --top directory_scoreboard -D FORMAL -D FORMAL_SCOREBOARD -D DUMB_COMPILER -D SYMBIYOSYS_COMPATIBLE -I . core_pkg.sv coherency_pkg.sv cache_pkg.sv interface_pkg.sv directory_pkg.sv directory.sv harness.sv
+prep -top directory_scoreboard
+hierarchy -smtcheck
+rename -witness
+write_jny -no-connections ../model/design.json
+write_rtlil ../model/design.il

@@ -1,0 +1,28 @@
+=== property5_write_state_formal: HWC IC3/PDR ===
+Top level design units:
+    cache_writable_state
+
+[formal] task: safety
+[formal] route: pdr (validated manual override)
+[formal] engine: IC3/PDR
+[formal] property: write_requires_writable_state
+[formal] solver: Pono over generated BTOR2
+[formal] transition system: /tmp/eirc-formal-zH5dHQ.btor2
+Solving property: term55
+Starting static cone-of-influence (COI) analysis:
+  - input variables: 0
+  - state variables: 8
+  - constraints: 4
+COI analysis
+COI analysis: constraints
+COI analysis: next-state functions, iteration 1
+COI analysis completed: 0 remaining input variables, 0 original
+COI analysis completed: 8 remaining state variables, 8 original
+COI analysis note: state variables occurring in init will not be removed from system
+Checking if initial states satisfy property
+Checking if property can be violated in one-step
+Blocking phase at frame 2
+Propagation phase at frame 2
+unsat
+b0
+[formal] result: PROVED (depth 24)

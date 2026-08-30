@@ -1,0 +1,18 @@
+[options]
+mode bmc
+depth 16
+[engines]
+smtbmc boolector
+[script]
+read_slang --top directory_exclusive_owner -D FORMAL -D FORMAL_EXCLUSIVE_OWNER -D FORMAL_SCOREBOARD -D DUMB_COMPILER -D SYMBIYOSYS_COMPATIBLE -I . core_pkg.sv coherency_pkg.sv cache_pkg.sv interface_pkg.sv directory_pkg.sv directory.sv harness.sv
+prep -top directory_exclusive_owner
+[files]
+../../../rtl/common/core_pkg.sv
+../../../rtl/coherency/coherency_pkg.sv
+../../../rtl/cache/cache_pkg.sv
+../../../rtl/common/interface_pkg.sv
+../../../rtl/coherency/directory_pkg.sv
+../../../rtl/coherency/directory.sv
+property3_exclusive_owner/sv/harness.sv
+property3_exclusive_owner/sv/environment.sv
+property3_exclusive_owner/property.sv

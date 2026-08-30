@@ -2,12 +2,12 @@
 +define+FORMAL_FAIR
 +define+FORMAL_TYPE_FAIR
 +define+DUMB_COMPILER
-+incdir+env
-+incdir+properties
++incdir+property9_type_fair
 ../../../rtl/common/core_pkg.sv
 ../../../rtl/coherency/coherency_pkg.sv
 ../../../rtl/cache/cache_pkg.sv
 ../../../rtl/common/interface_pkg.sv
 ../../../rtl/coherency/directory_pkg.sv
 ../../../rtl/coherency/directory.sv
-env/directory_type_fair.sv
+property9_type_fair/sv/harness.sv
++incdir+property9_type_fair
