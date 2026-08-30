@@ -28,20 +28,7 @@
 \begin{document}
 \maketitle
 
-\section*{Trace Source}
 
-The trace is from an \texttt{anvil -verbose} compiler run in:
-
-\begin{lstlisting}
-verification/formal/cache/reports/hwc/property1_anvil_compiler_broken.log
-\end{lstlisting}
-
-\section*{Event Graphs}
-
-\begin{lstlisting}
-docs/property1_anvil_compiler_correct_graph.pdf
-docs/property1_anvil_compiler_broken_graph.pdf
-\end{lstlisting}
 
 \section*{Source Code}
 
@@ -171,6 +158,48 @@ Aborting...
 % \{a[n]\} = \{A, \lnot A, A, \lnot A, \ldots\}
 % \]
 % which is either $\{0,1,0,1,\ldots\}$ or $\{1,0,1,0,\ldots\}$. In each clock cycle, the signal has a stable solution, either $0$ or $1$. $\blacksquare$
+
+
+
+\section*{Conclusion}
+
+This compiler rejection should not be interpreted as a proof of Property~1,
+request mutual exclusion. The property being checked by Anvil here is a
+\emph{timing-safety} condition: every recursive path must cross at least one
+cycle boundary.
+
+The broken code happens to introduce a zero-cycle recursive
+path, so Anvil rejects it.
+
+Therefore, the compiler catches this particular bug because the bug also happens
+to violate Anvil's timing discipline, not because Anvil semantically proves that
+at most one client request can be selected.
+
+In conclusion, Anvil provides timing-safety guarantees, but not semantic
+correctness for a given application.
+
+
+\section*{Trace Source}
+
+The trace is from an \texttt{anvil -verbose} compiler run in:
+
+\begin{lstlisting}
+verification/formal/cache/reports/hwc/property1_anvil_compiler_broken.log
+\end{lstlisting}
+
+\section*{Event Graphs}
+
+\begin{lstlisting}
+docs/property1_anvil_compiler_correct_graph.pdf
+docs/property1_anvil_compiler_broken_graph.pdf
+\end{lstlisting}
+
+
+
+
+
+
+
 
 \clearpage
 \section*{Appendix: Compiler Event Graphs}
