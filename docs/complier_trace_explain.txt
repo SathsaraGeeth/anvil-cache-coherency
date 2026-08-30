@@ -67,8 +67,8 @@ other events like G, B, L, and the preidcate outputs = 0
 #n edges +n cycles
 
 
-Now look at in the broken code's graph the most left and most right paths,
-they both have 0 cycles => min distance = 0 => All paths must take at least one cycle to complete!
+Now look at in the broken code's graph the most left path,
+it have 0 cycles => min distance = 0 => All paths must take at least one cycle to complete!
 
 
 But in the correct code's graph,

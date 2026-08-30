@@ -87,7 +87,7 @@ The compiler calculates the minimum distance conservatively:
     \item An edge with $n$ cycles contributes $+n$ to the distance along that path.
 \end{itemize}
 
-Looking at the broken code's graph, the leftmost and rightmost paths both accumulate $0$ cycles:
+Looking at the broken code's graph, the leftmost path accumulates $0$ cycles:
 \[
 \text{min distance} = 0 \quad\Longrightarrow\quad \text{``All paths must take at least one cycle to complete!''}
 \]
@@ -177,6 +177,16 @@ at most one client request can be selected.
 
 In conclusion, Anvil provides timing-safety guarantees, but not semantic
 correctness for a given application.
+
+
+\section*{Errata and Corrections}
+
+In the previously submitted versions of this document, the broken event
+graph was incorrectly described as having zero-cycle paths on both the
+leftmost and rightmost sides of the graph.
+
+The corrected statement is that only the \emph{leftmost} path has a
+distance of zero cycles.
 
 
 \section*{Trace Source}
