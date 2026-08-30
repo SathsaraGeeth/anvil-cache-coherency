@@ -59,6 +59,9 @@ export MEMORY_SUBSYSTEM=$PWD
 docker run --rm -it -v "$MEMORY_SUBSYSTEM:/work" \
     memory-subsystem-tools:local formal muexc FORMAL_TOOL=hwc BREAK_MUEXC_CACHE_REQ=0
 docker run --rm -it -v "$MEMORY_SUBSYSTEM:/work" \
+    memory-subsystem-tools:local formal fairness FORMAL_TOOL=hwc \
+    PROOF_BACKEND=liveness BREAK_FAIRNESS=0
+docker run --rm -it -v "$MEMORY_SUBSYSTEM:/work" \
     memory-subsystem-tools:local formal muexc FORMAL_TOOL=yosys BREAK_MUEXC_CACHE_REQ=0
 docker run --rm -it -v "$MEMORY_SUBSYSTEM:/work" \
     memory-subsystem-tools:local simulation
@@ -78,6 +81,11 @@ tools/docker/verify-image.sh
 simulation Makefile, `anvil` runs the Anvil Makefile, and `shell` opens Bash in
 the mounted checkout. The project is mounted read/write because simulations and
 formal runs produce reports and build products under `/work`.
+
+Mount the repository root at `/work`. If a container shell shows the formal
+property directories directly under `/work`, the formal-cache subdirectory was
+mounted instead; run `make` there directly, or recreate the container with the
+repository root mounted.
 
 The formal Makefile uses the packaged `anvil` executable directly for both
 successful type checks and expected compiler-rejection experiments. No external

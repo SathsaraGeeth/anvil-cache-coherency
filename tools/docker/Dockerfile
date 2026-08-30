@@ -19,13 +19,15 @@ COPY vendor/z3/libz3.so.4 /opt/memory-tools/lib/
 COPY vendor/spot/libspot.so.0.0.0 /opt/memory-tools/lib/
 COPY vendor/spot/libbddx.so.0.0.0 /opt/memory-tools/lib/
 COPY vendor/pono/pono /opt/memory-tools/bin/pono
-COPY vendor/pono/libpono.so /opt/memory-tools/lib/
+COPY vendor/pono/libpono.so /usr/local/lib/
 COPY vendor/pono/pono /mnt/fileserver/prj/dmctp/EDA/external/pono/build/pono
 COPY vendor/anvil/anvil /opt/memory-tools/bin/anvil
 COPY entrypoint.sh /opt/memory-tools/entrypoint.sh
 
 RUN ln -sf libspot.so.0.0.0 /opt/memory-tools/lib/libspot.so.0 \
  && ln -sf libbddx.so.0.0.0 /opt/memory-tools/lib/libbddx.so.0 \
+ && ldconfig \
+ && mkdir -p /mnt/fileserver/prj/dmctp/EDA/emul/compiler/vir/runtime/include \
  && chmod +x /opt/memory-tools/bin/hwc /opt/memory-tools/bin/pono /opt/memory-tools/bin/anvil /opt/memory-tools/entrypoint.sh \
  && /opt/oss-cad-suite/bin/yosys -Q -p 'help read_slang' >/dev/null \
  && /opt/oss-cad-suite/bin/sby --version >/dev/null \
